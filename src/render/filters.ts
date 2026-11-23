@@ -281,7 +281,7 @@ function convexHullArea(points: number[], stride: number): number {
 }
 
 /** classify connected dark shapes as beta, so each accepted shape is toned as a whole */
-function largeBetaMask(core: Uint8Array, lines: Uint8Array, w: number, h: number, size: number): { mask: Uint8Array; clearance: Float64Array } {
+function largeBetaMask(core: Uint8Array, lines: Uint8Array, w: number, h: number, size: number, cutRadius: number): { mask: Uint8Array; clearance: Float64Array } {
   const n = w * h;
   const outside = new Uint8Array(n);
   for (let i = 0; i < n; i++) outside[i] = lines[i] ? 0 : 1;
@@ -293,7 +293,6 @@ function largeBetaMask(core: Uint8Array, lines: Uint8Array, w: number, h: number
   // merely touch. The seeds are then grown back through the original dark
   // mask by nearest-neighbour flood fill, partitioning those thin connections
   // instead of erasing the accepted shape's own outline.
-  const cutRadius = Math.max(1.5, size * 0.06);
   const cutSq = cutRadius * cutRadius;
   const owner = new Int32Array(n).fill(-1);
   const queue = new Int32Array(n);
@@ -605,9 +604,38 @@ function mangaFilter(data: Uint8Array, w: number, h: number, mmPerPx: number, f:
   const paper = histogram ? mangaPaperCutoff(histogram, visible) : clamp01(numberOpt("paper", 9, 0.15));
   const lines = new Uint8Array(n);
   for (let i = 0; i < n; i++) lines[i] = data[i * 4 + 3] && lum01[i] < line ? 1 : 0;
-  const betaMask = largeBetaMask(dark, lines, w, h, betaSize);
+  const tophatDiameter = Math.ceil(0.22 / mmPerPx) + 2;
+  const tophatRadius = Math.min(12, Math.max(1, Math.ceil((tophatDiameter - 1) / 2)));
+  // Fine bright ridges such as overhead wires punch holes through a dark
+  // background. Close only those narrow gaps before measuring solidity, then
+  // intersect the accepted shape with the original mask so the ridges
+  // themselves are not swallowed by the beta shape. Hair gaps are wider than
+  // this radius and remain open, so spiky hair is still rejected as a mass.
+  const closeRadius = Math.max(1, tophatRadius - 1);
+  const closeInput = new Float32Array(n);
+  for (let i = 0; i < n; i++) closeInput[i] = lines[i];
+  const closedGray = grayClosing(closeInput, w, h, closeRadius);
+  const closedLines = new Uint8Array(n);
+  for (let i = 0; i < n; i++) closedLines[i] = closedGray[i] >= 0.5 ? 1 : 0;
+  const betaMask = largeBetaMask(dark, closedLines, w, h, betaSize, Math.max(2.1, 0.12 / mmPerPx));
   const large = betaMask.mask;
+  for (let i = 0; i < n; i++) if (!lines[i]) large[i] = 0;
   const grad = betaTone === "gradient" ? betaGradient(large, w, h) : null;
+  // Thin bright strokes inside a dark mass are detail, not the silhouette of a
+  // broad paper area. Only broad light regions seed the quarter-millimetre
+  // rim; otherwise that rim floods the gaps between dense wires or hatching.
+  const bright = new Uint8Array(n);
+  const notBright = new Uint8Array(n);
+  const paperLum = 1 - paper;
+  for (let i = 0; i < n; i++) {
+    bright[i] = data[i * 4 + 3] && lum01[i] >= paperLum ? 1 : 0;
+    notBright[i] = bright[i] ? 0 : 1;
+  }
+  const brightClearance = distanceSquared(notBright, w, h);
+  const rimFeatureSq = tophatRadius * tophatRadius;
+  const brightCore = new Uint8Array(n);
+  for (let i = 0; i < n; i++) brightCore[i] = bright[i] && brightClearance[i] >= rimFeatureSq ? 1 : 0;
+  const brightOpenDistance = distanceSquared(brightCore, w, h);
   const rimOutside = new Uint8Array(n);
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
     const i = y * w + x;
@@ -616,7 +644,7 @@ function mangaFilter(data: Uint8Array, w: number, h: number, mmPerPx: number, f:
       const xx = x + dx, yy = y + dy;
       if (xx < 0 || xx >= w || yy < 0 || yy >= h) continue;
       const j = yy * w + xx;
-      if (!large[j] && (!data[j * 4 + 3] || lum01[j] - lum01[i] > 0.12)) rimOutside[j] = 1;
+      if (!large[j] && (!data[j * 4 + 3] || (bright[j] && brightOpenDistance[j] <= rimFeatureSq && lum01[j] - lum01[i] > 0.12))) rimOutside[j] = 1;
     }
   }
   const rimDistance = distanceSquared(rimOutside, w, h);
@@ -626,13 +654,9 @@ function mangaFilter(data: Uint8Array, w: number, h: number, mmPerPx: number, f:
   // fill. No dilation is applied: dense hatching keeps the gaps drawn by the
   // source art, while broad smooth gradients have too little local contrast
   // to become ink.
-  const tophatDiameter = Math.ceil(0.22 / mmPerPx) + 2;
-  const tophatRadius = Math.min(12, Math.max(1, Math.ceil((tophatDiameter - 1) / 2)));
-  const smallRadius = Math.max(1, tophatRadius - 1);
   const closingInput = new Float32Array(n);
   for (let i = 0; i < n; i++) closingInput[i] = data[i * 4 + 3] ? lum01[i] : 1;
   const closing = grayClosing(closingInput, w, h, tophatRadius);
-  const smallClosing = grayClosing(closingInput, w, h, smallRadius);
   const gradient = new Float32Array(n);
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
     const i = y * w + x;
@@ -649,9 +673,8 @@ function mangaFilter(data: Uint8Array, w: number, h: number, mmPerPx: number, f:
     if (!dark[i] || !lines[i]) continue;
     const local = closing[i];
     const topHat = local - lum01[i];
-    const smallTopHat = smallClosing[i] - lum01[i];
     const sharp = gradientLocal[i] >= 0.08;
-    if (topHat >= 0.045 && lum01[i] <= local * 0.55 && sharp) strokes[i] = 1;
+    if (topHat >= 0.045 && lum01[i] <= local * 0.55 && local <= line + 0.15 && sharp) strokes[i] = 1;
   }
 
   const sr = image?.sourceRect;

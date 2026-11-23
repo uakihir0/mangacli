@@ -315,6 +315,30 @@ describe("manga finish filter", () => {
     expect(auto.data).toEqual(fixed.data);
   });
 
+  it("does not flood gaps between thin bright lines inside a beta mass", async () => {
+    const px = sourcePixels();
+    for (let y = 15; y < 62; y++) for (const x of [20, 21, 27, 28]) {
+      const j = (y * px.width + x) * 4;
+      px.data[j] = px.data[j + 1] = px.data[j + 2] = 255;
+    }
+    const out = await applyFilters(px, [{ name: "manga", args: [], opts: { betaMinSize: 1, lpi: 30 } }], 0.05);
+    let black = 0;
+    let count = 0;
+    for (let y = 20; y < 55; y++) for (let x = 16; x < 33; x++) {
+      if (out.data[(y * px.width + x) * 4] === 0) black++;
+      count++;
+    }
+    expect(black / count).toBeLessThan(0.85);
+    let gapBlack = 0;
+    let gapCount = 0;
+    for (let y = 20; y < 55; y++) for (let x = 23; x <= 26; x++) {
+      if (out.data[(y * px.width + x) * 4] === 0) gapBlack++;
+      gapCount++;
+    }
+    expect(gapBlack).toBeGreaterThan(0);
+    expect(gapBlack / gapCount).toBeLessThan(0.75);
+  });
+
   it("screens a soft background edge without an ink rim but keeps a hard edge inked", async () => {
     const px = sourcePixels();
     for (let i = 0; i < px.data.length; i += 4) {
