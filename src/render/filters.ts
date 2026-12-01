@@ -771,123 +771,6 @@ function softInkIslands(lines: Uint8Array, large: Uint8Array, sourceSoft: Float3
   for (let i = 0; i < n; i++) if (comp[i] >= 0 && remove[comp[i]]) out[i] = 1;
 }
 
-function coverageSoftHatches(lum: Float32Array, opaque: Uint8Array, w: number, h: number, mmPerPx: number, line: number, tones: number[]): { blocked: Uint8Array; area: Uint8Array; density: Float32Array } {
-  const n = w * h;
-  const stride = w + 1;
-  const prefixLength = stride * h;
-  const visiblePrefix = new Uint32Array(prefixLength);
-  const greyPrefix = new Uint32Array(prefixLength);
-  const darkPrefix = new Uint32Array(prefixLength);
-  const luminancePrefix = new Float32Array(prefixLength);
-  for (let y = 0; y < h; y++) {
-    const row = y * stride;
-    let visible = 0;
-    let grey = 0;
-    let dark = 0;
-    let totalLum = 0;
-    for (let x = 0; x < w; x++) {
-      const i = y * w + x;
-      if (opaque[i]) {
-        const value = lum[i];
-        visible++;
-        if (value >= line && value < 0.85) grey++;
-        if (value < line) dark++;
-        totalLum += value;
-      }
-      visiblePrefix[row + x + 1] = visible;
-      greyPrefix[row + x + 1] = grey;
-      darkPrefix[row + x + 1] = dark;
-      luminancePrefix[row + x + 1] = totalLum;
-    }
-  }
-  const offsetsFor = (radius: number) => {
-    const offsets: [number, number][] = [];
-    for (let dy = -radius; dy <= radius; dy++) {
-      const remainder = radius * radius - dy * dy;
-      if (remainder >= 0) offsets.push([dy, Math.floor(Math.sqrt(remainder))]);
-    }
-    return offsets;
-  };
-  const coverageOffsets = offsetsFor(Math.ceil(0.6 / mmPerPx));
-  const inkOffsets = offsetsFor(Math.ceil(0.15 / mmPerPx));
-  const rangeSum = (prefix: Uint32Array | Float32Array, x: number, y: number, offsets: [number, number][]) => {
-    let sum = 0;
-    for (const [dy, halfWidth] of offsets) {
-      const yy = y + dy;
-      if (yy < 0 || yy >= h) continue;
-      const x0 = Math.max(0, x - halfWidth);
-      const x1 = Math.min(w, x + halfWidth + 1);
-      const row = yy * stride;
-      sum += prefix[row + x1] - prefix[row + x0];
-    }
-    return sum;
-  };
-  const blocked = new Uint8Array(n);
-  const candidates = new Uint8Array(n);
-  const means = new Float32Array(n);
-  const isolation = 0.25;
-  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
-    const i = y * w + x;
-    if (!opaque[i]) continue;
-    const visible = rangeSum(visiblePrefix, x, y, coverageOffsets);
-    if (!visible) continue;
-    const grey = rangeSum(greyPrefix, x, y, coverageOffsets);
-    if (grey / visible < isolation) continue;
-    blocked[i] = 1;
-    const mean = rangeSum(luminancePrefix, x, y, coverageOffsets) / visible;
-    if (mean < 0.6 || rangeSum(darkPrefix, x, y, inkOffsets)) continue;
-    candidates[i] = 1;
-    means[i] = mean;
-  }
-  const area = new Uint8Array(n);
-  const density = new Float32Array(n);
-  const queue = new Int32Array(n);
-  const minAreaPixels = 4 / (mmPerPx * mmPerPx);
-  const quantize = (value: number) => {
-    let best = 0;
-    let distance = Math.abs(value);
-    for (const tone of tones) {
-      const current = Math.abs(value - tone);
-      if (current < distance) {
-        best = tone;
-        distance = current;
-      }
-    }
-    return best;
-  };
-  for (let start = 0; start < n; start++) {
-    if (!candidates[start]) continue;
-    let head = 0;
-    let tail = 0;
-    let sumMean = 0;
-    candidates[start] = 0;
-    queue[tail++] = start;
-    while (head < tail) {
-      const current = queue[head++];
-      sumMean += means[current];
-      const x = current % w;
-      const y = Math.floor(current / w);
-      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
-        if (!dx && !dy) continue;
-        const xx = x + dx;
-        const yy = y + dy;
-        if (xx < 0 || yy < 0 || xx >= w || yy >= h) continue;
-        const next = yy * w + xx;
-        if (!candidates[next]) continue;
-        candidates[next] = 0;
-        queue[tail++] = next;
-      }
-    }
-    const fill = tail < minAreaPixels ? 0 : quantize(1 - sumMean / tail);
-    for (let i = 0; i < tail; i++) {
-      const pixel = queue[i];
-      area[pixel] = 1;
-      density[pixel] = fill;
-    }
-  }
-  return { blocked, area, density };
-}
-
 function promoteThinFeatures(large: Uint8Array, seeds: Uint8Array, growthEligible: Uint8Array, w: number, h: number, mmPerPx: number): Uint8Array {
   const n = w * h;
   const eligible = new Uint8Array(n);
@@ -1433,13 +1316,13 @@ function mangaFilter(data: Uint8Array, w: number, h: number, mmPerPx: number, f:
   const promotedInk = new Uint8Array(n);
   const promotionSeeds = new Uint8Array(n);
   const promotionEligible = new Uint8Array(n);
-  const hatchCoverage = coverageSoftHatches(lum01, opaque, w, h, mmPerPx, line, tones);
+  const promotionBlocked = new Uint8Array(n);
   for (let i = 0; i < n; i++) {
     const local = closing[i];
     const topHat = local - lum01[i];
     const sharp = gradientLocal[i] >= 0.08;
-    if (opaque[i] && !hatchCoverage.blocked[i] && lum01[i] >= line && lum01[i] < 0.8 && topHat >= 0.2) promotionEligible[i] = 1;
-    if (opaque[i] && !hatchCoverage.blocked[i] && lum01[i] >= line && lum01[i] < 0.6 && topHat >= 0.3 && sharp) promotionSeeds[i] = 1;
+    if (opaque[i] && !promotionBlocked[i] && lum01[i] >= line && lum01[i] < 0.8 && topHat >= 0.2) promotionEligible[i] = 1;
+    if (opaque[i] && !promotionBlocked[i] && lum01[i] >= line && lum01[i] < 0.6 && topHat >= 0.3 && sharp) promotionSeeds[i] = 1;
     if (opaque[i] && dark[i] && lines[i] && topHat >= 0.045 && lum01[i] <= local * 0.55 && sharp) {
       sharpInk[i] = 1;
       if (local <= line + 0.15) strokes[i] = 1;
@@ -1455,7 +1338,7 @@ function mangaFilter(data: Uint8Array, w: number, h: number, mmPerPx: number, f:
   const softHatchCandidates = new Uint8Array(n);
   for (let i = 0; i < n; i++) {
     const topHat = closing[i] - lum01[i];
-    if (!hatchCoverage.area[i] && opaque[i] && !large[i] && lum01[i] >= 0.6 && lum01[i] < 0.98 && topHat >= 0.02 && topHat <= 0.45 && gradientLocal[i] >= 0.02) softHatchCandidates[i] = 1;
+    if (opaque[i] && !large[i] && lum01[i] >= 0.6 && lum01[i] < 0.98 && topHat >= 0.02 && topHat <= 0.45 && gradientLocal[i] >= 0.02) softHatchCandidates[i] = 1;
   }
   const softHatchInk = parallelSoftHatches(softHatchCandidates, large, lum01, w, h, mmPerPx, 256, Math.PI / 2);
   for (let i = 0; i < n; i++) if (softHatchInk[i]) hatchInk[i] = 1;
@@ -1589,13 +1472,6 @@ function mangaFilter(data: Uint8Array, w: number, h: number, mmPerPx: number, f:
   }
   const protectedSoftInk = Uint8Array.from(softInk);
   for (let i = 0; i < n; i++) if (promotedInk[i] && !protectedSoftInk[i]) softInk[i] = 0;
-  for (let i = 0; i < n; i++) if (hatchCoverage.area[i]) {
-    softInk[i] = 0;
-    strokes[i] = 0;
-    sharpInk[i] = 0;
-    promotedInk[i] = 0;
-    hatchInk[i] = 0;
-  }
   const toneSteps = [...new Set([0, ...tones])].sort((a, b) => a - b);
   const boundaries: number[] = [];
   for (let i = 0; i + 1 < toneSteps.length; i++) boundaries.push((toneSteps[i] + toneSteps[i + 1]) / 2);
@@ -1657,10 +1533,6 @@ function mangaFilter(data: Uint8Array, w: number, h: number, mmPerPx: number, f:
   }
   removeToneIslands(density, midtone, large, strokes, lum01, line, softInk, w, h, mmPerPx);
   paperSmallSoftShadeIslands(density, lum01, closing, gradientLocal, large, strokes, softInk, w, h, mmPerPx);
-  for (let i = 0; i < n; i++) if (hatchCoverage.area[i]) {
-    density[i] = hatchCoverage.density[i];
-    midtone[i] = hatchCoverage.density[i] > 0 ? 1 : 0;
-  }
 
   const target = { mmPerPx, toMm: (x: number, y: number): [number, number] => [(x + 0.5) * mmPerPx, (y + 0.5) * mmPerPx] };
   const sampler = makeToneSampler({ density: 0, lpi, angle, dot: "round", grain: 0.08, invert: false, offset: [0, 0], seed }, target, (xm, ym) => {
