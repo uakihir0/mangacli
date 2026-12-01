@@ -1371,26 +1371,67 @@ function mangaFilter(data: Uint8Array, w: number, h: number, mmPerPx: number, f:
   const oy = sr?.y ?? 0;
   const rawKeep = o.keepBeta;
   const keepInput = rawKeep === undefined ? [] : Array.isArray(rawKeep) ? rawKeep : [rawKeep];
-  const keepRects: [number, number, number, number][] = [];
+  const keepMask = keepInput.length ? new Uint8Array(n) : null;
   for (const entry of keepInput) {
     const rr = typeof entry === "string" ? image?.regions?.[entry] : entry;
-    if (!Array.isArray(rr) || rr.length < 4) continue;
-    const [rx, ry, rw, rh] = rr.slice(0, 4).map(Number);
-    if (![rx, ry, rw, rh].every(Number.isFinite) || rw <= 0 || rh <= 0) continue;
-    const x0 = (rx - ox) * sx;
-    const y0 = (ry - oy) * sy;
-    const x1 = x0 + rw * sx;
-    const y1 = y0 + rh * sy;
-    const xa = Math.max(0, Math.ceil(x0 - 0.5));
-    const ya = Math.max(0, Math.ceil(y0 - 0.5));
-    const xb = Math.min(w, Math.ceil(x1 - 0.5));
-    const yb = Math.min(h, Math.ceil(y1 - 0.5));
-    if (xa < xb && ya < yb) keepRects.push([xa, ya, xb, yb]);
+    if (!Array.isArray(rr)) continue;
+    if (rr.length >= 4 && !Array.isArray(rr[0])) {
+      const [rx, ry, rw, rh] = rr.slice(0, 4).map(Number);
+      if (![rx, ry, rw, rh].every(Number.isFinite) || rw <= 0 || rh <= 0) continue;
+      const x0 = (rx - ox) * sx;
+      const y0 = (ry - oy) * sy;
+      const x1 = x0 + rw * sx;
+      const y1 = y0 + rh * sy;
+      const xa = Math.max(0, Math.ceil(x0 - 0.5));
+      const ya = Math.max(0, Math.ceil(y0 - 0.5));
+      const xb = Math.min(w, Math.ceil(x1 - 0.5));
+      const yb = Math.min(h, Math.ceil(y1 - 0.5));
+      if (keepMask) for (let y = ya; y < yb; y++) for (let x = xa; x < xb; x++) keepMask[y * w + x] = 1;
+      continue;
+    }
+    if (rr.length < 3) continue;
+    const polygon: [number, number][] = [];
+    let valid = true;
+    let minX = Infinity;
+    let maxX = -Infinity;
+    let minY = Infinity;
+    let maxY = -Infinity;
+    for (const point of rr) {
+      if (!Array.isArray(point) || point.length !== 2) {
+        valid = false;
+        break;
+      }
+      const [px, py] = point.map(Number);
+      if (!Number.isFinite(px) || !Number.isFinite(py)) {
+        valid = false;
+        break;
+      }
+      const x = (px - ox) * sx;
+      const y = (py - oy) * sy;
+      polygon.push([x, y]);
+      minX = Math.min(minX, x);
+      maxX = Math.max(maxX, x);
+      minY = Math.min(minY, y);
+      maxY = Math.max(maxY, y);
+    }
+    if (!valid) continue;
+    const xa = Math.max(0, Math.ceil(minX - 0.5));
+    const xb = Math.min(w, Math.floor(maxX - 0.5) + 1);
+    const ya = Math.max(0, Math.ceil(minY - 0.5));
+    const yb = Math.min(h, Math.floor(maxY - 0.5) + 1);
+    for (let y = ya; y < yb; y++) for (let x = xa; x < xb; x++) {
+      const px = x + 0.5;
+      const py = y + 0.5;
+      let inside = false;
+      for (let i = 0, j = polygon.length - 1; i < polygon.length; j = i++) {
+        const [xi, yi] = polygon[i];
+        const [xj, yj] = polygon[j];
+        if ((yi > py) !== (yj > py) && px < ((xj - xi) * (py - yi)) / (yj - yi) + xi) inside = !inside;
+      }
+      if (inside && keepMask) keepMask[y * w + x] = 1;
+    }
   }
-  const inKeep = (x: number, y: number) => {
-    for (const [xa, ya, xb, yb] of keepRects) if (x >= xa && x < xb && y >= ya && y < yb) return true;
-    return false;
-  };
+  const inKeep = (x: number, y: number) => keepMask?.[y * w + x] === 1;
   const softInk = closedLines;
   softInkIslands(lines, large, softLum, lum01, line, w, h, mmPerPx, inKeep, softInk);
   for (let i = 0; i < n; i++) if (hatchDistance && hatchDistance[i] <= hatchFringeSq && !large[i] && !inKeep(i % w, Math.floor(i / w)) && (hatchInk[i] || (lum01[i] >= line && !strokes[i]))) softInk[i] = 1;

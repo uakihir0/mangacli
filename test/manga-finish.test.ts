@@ -92,6 +92,21 @@ describe("manga finish filter", () => {
     }
   });
 
+  it("keeps a triangular beta region black and tones pixels outside it", async () => {
+    const px = sourcePixels();
+    for (let y = 5; y < 75; y++) for (let x = 5; x < 115; x++) {
+      const i = (y * px.width + x) * 4;
+      px.data[i] = px.data[i + 1] = px.data[i + 2] = 0;
+    }
+    const opts = { betaMinSize: 1, lpi: 30, keepBeta: [[[5, 10], [20, 10], [5, 35]]] };
+    const context = { sourceRect: { x: 0, y: 0, w: 60, h: 40 } };
+    const kept = await applyFilters(px, [{ name: "manga", args: [], opts }], 0.05, context);
+    expect(kept.data[(30 * px.width + 15) * 4]).toBe(0);
+    let outsidePaper = 0;
+    for (let y = 20; y < 60; y++) for (let x = 70; x < 110; x++) if (kept.data[(y * px.width + x) * 4] === 255) outsidePaper++;
+    expect(outsidePaper).toBeGreaterThan(0);
+  });
+
   it("keeps the dark-grey part of a beta mass solid without inking the rest of the keep rectangle", async () => {
     const px = sourcePixels();
     for (let y = 10; y < 70; y++) for (let x = 25; x < 50; x++) {
