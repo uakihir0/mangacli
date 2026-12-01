@@ -557,6 +557,53 @@ describe("manga finish filter", () => {
     for (const x of [30, 35, 40, 45, 50]) for (let y = 32; y < 48; y++) expect(out.data[(y * width + x) * 4]).toBe(255);
   });
 
+  it("clears a short hatch stroke linked to two removable hatch groups", async () => {
+    const width = 120;
+    const height = 80;
+    const data = new Uint8Array(width * height * 4);
+    for (let i = 0; i < width * height; i++) {
+      data[i * 4] = data[i * 4 + 1] = data[i * 4 + 2] = 255;
+      data[i * 4 + 3] = 255;
+    }
+    for (const x of [30, 35, 40, 60, 65, 70]) for (let y = 30; y < 52; y++) {
+      const i = (y * width + x) * 4;
+      data[i] = data[i + 1] = data[i + 2] = 204;
+    }
+    for (let x = 48; x < 53; x++) {
+      const i = (41 * width + x) * 4;
+      data[i] = data[i + 1] = data[i + 2] = 204;
+    }
+    const out = await applyFilters({ data, width, height }, [{ name: "manga", args: [], opts: { line: 0.3, paper: 0.15, lpi: 30, seed: 9 } }], 0.05);
+    for (const x of [30, 35, 40, 60, 65, 70]) for (let y = 32; y < 50; y++) expect(out.data[(y * width + x) * 4]).toBe(255);
+    for (let x = 48; x < 53; x++) expect(out.data[(41 * width + x) * 4]).toBe(255);
+  });
+
+  it("merges hatch groups linked by a short stroke before deciding what to paper", async () => {
+    const width = 160;
+    const height = 150;
+    const data = new Uint8Array(width * height * 4);
+    for (let i = 0; i < width * height; i++) {
+      data[i * 4] = data[i * 4 + 1] = data[i * 4 + 2] = 255;
+      data[i * 4 + 3] = 255;
+    }
+    for (const x of [30, 40, 50, 60, 70, 80, 90, 100]) for (let y = 10; y < 131; y++) {
+      const i = (y * width + x) * 4;
+      data[i] = data[i + 1] = data[i + 2] = 128;
+    }
+    for (const x of [120, 124, 128]) for (let y = 55; y < 86; y++) {
+      const i = (y * width + x) * 4;
+      data[i] = data[i + 1] = data[i + 2] = 128;
+    }
+    for (let y = 68; y < 73; y++) for (let x = 108; x < 113; x++) {
+      const i = (y * width + x) * 4;
+      data[i] = data[i + 1] = data[i + 2] = 128;
+    }
+    const out = await applyFilters({ data, width, height }, [{ name: "manga", args: [], opts: { line: 0.3, paper: 0.15, lpi: 30, seed: 9 } }], 0.05);
+    for (const x of [30, 40, 50, 60, 70, 80, 90, 100]) expect(out.data[(70 * width + x) * 4]).toBe(0);
+    for (const x of [120, 124, 128]) expect(out.data[(70 * width + x) * 4]).toBe(0);
+    for (let x = 108; x < 113; x++) expect(out.data[(70 * width + x) * 4]).toBe(0);
+  });
+
   it("papers low-contrast parallel hatches inside a light blush patch", async () => {
     const width = 200;
     const height = 160;

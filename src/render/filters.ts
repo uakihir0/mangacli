@@ -892,11 +892,11 @@ function parallelSoftHatches(candidates: Uint8Array, large: Uint8Array, lum: Flo
     const thickness = Math.sqrt(12 * minor + 1);
     eligible.push(area * mmPerPx * mmPerPx <= 2 && length >= 6 && thickness <= 3.5 && length / thickness >= 2.5);
   }
-  const parent = new Int32Array(areas.length).fill(-1);
+  const parent = new Int32Array(areas.length);
+  for (let i = 0; i < areas.length; i++) parent[i] = i;
   const cells = new Map<string, number[]>();
   const clusterRadius = Math.max(3, Math.round(0.6 / mmPerPx));
   for (let i = 0; i < eligible.length; i++) if (eligible[i]) {
-    parent[i] = i;
     const key = `${Math.floor(centersX[i] / clusterRadius)},${Math.floor(centersY[i] / clusterRadius)}`;
     const cell = cells.get(key) ?? [];
     cell.push(i);
@@ -930,38 +930,43 @@ function parallelSoftHatches(candidates: Uint8Array, large: Uint8Array, lum: Flo
     }
   }
   for (let i = 0; i < eligible.length; i++) if (eligible[i]) sizes[find(i)]++;
-  const clusters = new Map<number, { minX: number; maxX: number; minY: number; maxY: number }>();
   const componentCluster = new Int32Array(areas.length).fill(-1);
   for (let i = 0; i < eligible.length; i++) if (eligible[i] && sizes[find(i)] >= 3) {
-    const root = find(i);
-    componentCluster[i] = root;
+    componentCluster[i] = find(i);
+  }
+  const union = (a: number, b: number) => {
+    const rootA = find(a);
+    const rootB = find(b);
+    if (rootA !== rootB) parent[rootB] = rootA;
+  };
+  const radiusSquared = clusterRadius * clusterRadius;
+  for (let i = 0; i < eligible.length; i++) if (!eligible[i] && areas[i] * mmPerPx * mmPerPx <= 2) {
+    const cx = Math.floor(centersX[i] / clusterRadius);
+    const cy = Math.floor(centersY[i] / clusterRadius);
+    const linkedRoots = new Set<number>();
+    for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+      for (const j of cells.get(`${cx + dx},${cy + dy}`) ?? []) {
+        const cluster = componentCluster[j];
+        if (cluster < 0) continue;
+        const ddx = centersX[i] - centersX[j];
+        const ddy = centersY[i] - centersY[j];
+        if (ddx * ddx + ddy * ddy > radiusSquared) continue;
+        linkedRoots.add(find(cluster));
+      }
+    }
+    if (!linkedRoots.size) continue;
+    componentCluster[i] = i;
+    for (const root of linkedRoots) union(i, root);
+  }
+  const clusters = new Map<number, { minX: number; maxX: number; minY: number; maxY: number }>();
+  for (let i = 0; i < componentCluster.length; i++) if (componentCluster[i] >= 0) {
+    const root = find(componentCluster[i]);
     const bounds = clusters.get(root) ?? { minX: w, maxX: -1, minY: h, maxY: -1 };
     bounds.minX = Math.min(bounds.minX, minXs[i]);
     bounds.maxX = Math.max(bounds.maxX, maxXs[i]);
     bounds.minY = Math.min(bounds.minY, minYs[i]);
     bounds.maxY = Math.max(bounds.maxY, maxYs[i]);
     clusters.set(root, bounds);
-  }
-  const radiusSquared = clusterRadius * clusterRadius;
-  for (let i = 0; i < eligible.length; i++) if (!eligible[i] && areas[i] * mmPerPx * mmPerPx <= 2) {
-    const cx = Math.floor(centersX[i] / clusterRadius);
-    const cy = Math.floor(centersY[i] / clusterRadius);
-    for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
-      for (const j of cells.get(`${cx + dx},${cy + dy}`) ?? []) {
-        if (sizes[find(j)] < 3) continue;
-        const ddx = centersX[i] - centersX[j];
-        const ddy = centersY[i] - centersY[j];
-        if (ddx * ddx + ddy * ddy > radiusSquared) continue;
-        const bounds = clusters.get(find(j));
-        if (!bounds) continue;
-        if (componentCluster[i] < 0) componentCluster[i] = find(j);
-        bounds.minX = Math.min(bounds.minX, minXs[i]);
-        bounds.maxX = Math.max(bounds.maxX, maxXs[i]);
-        bounds.minY = Math.min(bounds.minY, minYs[i]);
-        bounds.maxY = Math.max(bounds.maxY, maxYs[i]);
-        break;
-      }
-    }
   }
   const out = new Uint8Array(n);
   const maxPatchArea = maxPatchAreaMm2 / (mmPerPx * mmPerPx);
@@ -976,7 +981,7 @@ function parallelSoftHatches(candidates: Uint8Array, large: Uint8Array, lum: Flo
   }
   for (let i = 0; i < n; i++) {
     const label = comp[i];
-    if (label >= 0 && componentCluster[label] >= 0 && accepted.has(componentCluster[label])) out[i] = 1;
+    if (label >= 0 && componentCluster[label] >= 0 && accepted.has(find(componentCluster[label]))) out[i] = 1;
   }
   return out;
 }
