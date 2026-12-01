@@ -1901,13 +1901,14 @@ function mangaFilter(data: Uint8Array, w: number, h: number, mmPerPx: number, f:
     }
     if (d < paperCutoff) {
       density[i] = 0;
+      midtone[i] = 1;
     } else if (regionTone && regionTone.mask[i] && !inKeep(x, y) && !brightDetail[i]) {
       density[i] = regionTone.density[i];
       if (gradientPixels && regionTone.isGradient[i]) gradientPixels[i] = 1;
     } else {
       density[i] = quantize(d);
+      midtone[i] = 1;
     }
-    midtone[i] = 1;
   }
   removeToneIslands(density, midtone, large, strokes, brightDetail, lum01, line, softInk, w, h, mmPerPx);
   paperSmallSoftShadeIslands(density, lum01, closing, gradientLocal, large, strokes, softInk, w, h, mmPerPx);

@@ -2155,4 +2155,70 @@ pages:
     expect(frac(42, 172, 58, 188)).toBe(0);
     expect(frac(130, 200, 210, 203)).toBeGreaterThan(0.9);
   });
+
+  it("preserves diagonal regionTones gradients and small regionTones rectangles over uniform midtones without island absorption", async () => {
+    const w = 256;
+    const h = 256;
+    const mmPerPx = 25.4 / 600;
+    const gray = new Uint8Array(w * h * 4);
+    for (let i = 0; i < w * h; i++) {
+      gray[i * 4] = 82;
+      gray[i * 4 + 1] = 82;
+      gray[i * 4 + 2] = 82;
+      gray[i * 4 + 3] = 255;
+    }
+
+    // Diagonal gradient over the entire uniform gray image must not be wiped to paper white by removeToneIslands
+    const diagOut = await applyFilters(
+      { data: gray, width: w, height: h },
+      [{
+        name: "manga",
+        args: [],
+        opts: {
+          regionTones: [{ region: [0, 0, w, h], tone: { from: 0.55, to: 0.2, angle: "135deg" } }],
+        },
+      }],
+      mmPerPx,
+      { sourceRect: { x: 0, y: 0, w, h } },
+    );
+    const diagFrac = (x0: number, y0: number, x1: number, y1: number) => {
+      let b = 0, c = 0;
+      for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) {
+        if (diagOut.data[(y * w + x) * 4] === 0) b++;
+        c++;
+      }
+      return b / c;
+    };
+    const topLeft = diagFrac(16, 16, 96, 96);
+    const bottomRight = diagFrac(160, 160, 240, 240);
+    expect(topLeft).toBeGreaterThan(0.35);
+    expect(bottomRight).toBeGreaterThan(0.12);
+    expect(bottomRight).toBeLessThan(topLeft - 0.12);
+
+    // Small rectangle (< 0.5 mm^2 = ~279 px at 600 dpi) over uniform gray must keep its requested tone
+    const smallOut = await applyFilters(
+      { data: gray, width: w, height: h },
+      [{
+        name: "manga",
+        args: [],
+        opts: {
+          regionTones: [{ region: [120, 120, 16, 16], tone: 0.1 }],
+        },
+      }],
+      mmPerPx,
+      { sourceRect: { x: 0, y: 0, w, h } },
+    );
+    const smallFrac = (x0: number, y0: number, x1: number, y1: number) => {
+      let b = 0, c = 0;
+      for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) {
+        if (smallOut.data[(y * w + x) * 4] === 0) b++;
+        c++;
+      }
+      return b / c;
+    };
+    const insideRect = smallFrac(121, 121, 135, 135);
+    const outsideRect = smallFrac(20, 20, 80, 80);
+    expect(outsideRect).toBeGreaterThan(0.5);
+    expect(insideRect).toBeLessThan(0.25);
+  });
 });
