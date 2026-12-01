@@ -1586,6 +1586,7 @@ function mangaFilter(data: Uint8Array, w: number, h: number, mmPerPx: number, f:
   const thinPromotion = promoteThinFeatures(lum01, closing, large, sharpSeeds, softRamp, w, h, mmPerPx, line, tophatRadius);
   for (let i = 0; i < n; i++) if (thinPromotion[i]) {
     promotedInk[i] = 1;
+    if (!softRamp[i]) sharpSeeds[i] = 1;
     sharpInk[i] = 1;
     strokes[i] = 1;
   }
