@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import sharp from "sharp";
 import { render } from "../src/api.js";
 import { applyFilters, betaGradient, mangaOutputFilters, mangaTempScale, parseFilter } from "../src/render/filters.js";
+import { Document } from "../src/schema/schema.js";
 import type { ImageFilter } from "../src/render/ir.js";
 import type { Node } from "../src/render/ir.js";
 
@@ -28,6 +29,113 @@ const mangaOpts = { betaMinSize: 1, tones: [0.2], lpi: 30, cut: 0.4, grain: 0.3,
 const mangaFilter: ImageFilter = { name: "manga", args: [], opts: mangaOpts };
 
 describe("manga finish filter", () => {
+  it("accepts paper region names, rectangles, polygons, and a paper cutoff in the schema", () => {
+    const finish = { style: "manga", paper: ["face", [1, 2, 3, 4], [[1, 1], [5, 1], [3, 5]]], paperCutoff: 0.15 };
+    const doc = { mangacli: 1, page: { finish }, pages: [{ panels: [] }] };
+    expect(Document.safeParse(doc).success).toBe(true);
+    expect(Document.safeParse({ ...doc, page: { finish: { style: "manga", paper: 0.15 } } }).success).toBe(false);
+  });
+
+  it("papers light shading and parallel hatches inside named, rectangular, and polygon regions only", async () => {
+    const width = 64;
+    const height = 64;
+    const data = new Uint8Array(width * height * 4);
+    for (let i = 0; i < width * height; i++) {
+      data[i * 4] = data[i * 4 + 1] = data[i * 4 + 2] = 255;
+      data[i * 4 + 3] = 255;
+    }
+    for (let y = 8; y < 56; y++) for (let x = 8; x < 56; x++) {
+      const i = (y * width + x) * 4;
+      data[i] = data[i + 1] = data[i + 2] = 180;
+    }
+    for (let y = 10; y < 54; y += 4) for (let x = 10; x < 54; x++) {
+      const i = (y * width + x) * 4;
+      data[i] = data[i + 1] = data[i + 2] = 128;
+    }
+    const source = { data, width, height };
+    const context = { sourceRect: { x: 0, y: 0, w: width, h: height }, regions: { face: [8, 8, 48, 48] as [number, number, number, number] } };
+    const unpapered = await applyFilters(source, [{ name: "manga", args: [], opts: { paperCutoff: 0.15, lpi: 30 } }], 0.05, context);
+    for (const paper of [["face"], [[8, 8, 48, 48]], [[[8, 8], [56, 8], [56, 56], [8, 56]]]]) {
+      const out = await applyFilters(source, [{ name: "manga", args: [], opts: { paper, paperCutoff: 0.15, lpi: 30 } }], 0.05, context);
+      for (let y = 16; y < 48; y++) for (let x = 16; x < 48; x++) expect(out.data[(y * width + x) * 4]).toBe(255);
+      for (let y = 0; y < 6; y++) for (let x = 0; x < width; x++) expect(out.data[(y * width + x) * 4]).toBe(unpapered.data[(y * width + x) * 4]);
+    }
+    const missing = await applyFilters(source, [{ name: "manga", args: [], opts: { paper: ["missing"], paperCutoff: 0.15, lpi: 30 } }], 0.05, context);
+    expect(missing.data).toEqual(unpapered.data);
+  });
+
+  it("keeps true ink and connected grey line growth inside paper while clearing unrelated strokes", async () => {
+    const width = 80;
+    const height = 48;
+    const data = new Uint8Array(width * height * 4);
+    for (let i = 0; i < width * height; i++) {
+      data[i * 4] = data[i * 4 + 1] = data[i * 4 + 2] = 255;
+      data[i * 4 + 3] = 255;
+    }
+    const set = (x: number, y: number, value: number) => {
+      const i = (y * width + x) * 4;
+      data[i] = data[i + 1] = data[i + 2] = value;
+    };
+    for (let x = 5; x < 75; x++) set(x, 12, 128);
+    for (let x = 8; x < 28; x++) set(x, 28, 0);
+    for (let x = 28; x < 52; x++) set(x, 28, 194);
+    for (let x = 52; x < 72; x++) set(x, 28, 0);
+    for (let y = 33; y <= 43; y++) for (let x = 35; x <= 45; x++) {
+      if (((x - 40) / 5) ** 2 + ((y - 38) / 5) ** 2 <= 1) set(x, y, 0);
+    }
+    const out = await applyFilters({ data, width, height }, [{ name: "manga", args: [], opts: { paper: [[0, 0, width, height]], paperCutoff: 0.15, lpi: 30 } }], 0.05);
+    for (let x = 5; x < 75; x++) expect(out.data[(12 * width + x) * 4]).toBe(255);
+    for (let x = 8; x < 72; x++) expect(out.data[(28 * width + x) * 4]).toBe(0);
+    for (let y = 33; y <= 43; y++) for (let x = 35; x <= 45; x++) {
+      if (((x - 40) / 5) ** 2 + ((y - 38) / 5) ** 2 <= 1) expect(out.data[(y * width + x) * 4]).toBe(0);
+    }
+  });
+
+  it("lets keepBeta regions preserve ink where they overlap paper regions", async () => {
+    const width = 48;
+    const height = 48;
+    const data = new Uint8Array(width * height * 4);
+    for (let i = 0; i < width * height; i++) {
+      data[i * 4] = data[i * 4 + 1] = data[i * 4 + 2] = 255;
+      data[i * 4 + 3] = 255;
+    }
+    for (let y = 10; y < 38; y++) for (let x = 10; x < 38; x++) {
+      const i = (y * width + x) * 4;
+      data[i] = data[i + 1] = data[i + 2] = 0;
+    }
+    const out = await applyFilters(
+      { data, width, height },
+      [{ name: "manga", args: [], opts: { paper: [[8, 8, 32, 32]], keepBeta: [[8, 8, 32, 32]], betaMinSize: 1, lpi: 30 } }],
+      0.05,
+    );
+    expect(out.data[(24 * width + 24) * 4]).toBe(0);
+  });
+
+  it("papers isolated small true-ink dots in grey shade but keeps larger connected ink", async () => {
+    const width = 48;
+    const height = 36;
+    const data = new Uint8Array(width * height * 4);
+    for (let i = 0; i < width * height; i++) {
+      data[i * 4] = data[i * 4 + 1] = data[i * 4 + 2] = 180;
+      data[i * 4 + 3] = 255;
+    }
+    const setBlack = (x: number, y: number) => {
+      const i = (y * width + x) * 4;
+      data[i] = data[i + 1] = data[i + 2] = 0;
+    };
+    setBlack(20, 12);
+    for (let x = 4; x < 44; x++) setBlack(x, 26);
+    setBlack(4, 25);
+    const out = await applyFilters(
+      { data, width, height },
+      [{ name: "manga", args: [], opts: { paper: [[0, 0, width, height]], paperCutoff: 0.15, lpi: 30 } }],
+      0.05,
+    );
+    expect(out.data[(12 * width + 20) * 4]).toBe(255);
+    expect(out.data[(25 * width + 4) * 4]).toBe(0);
+    for (let x = 4; x < 44; x++) expect(out.data[(26 * width + x) * 4]).toBe(0);
+  });
+
   it("parses string and object filter forms", () => {
     expect(parseFilter("manga")).toEqual({ name: "manga", args: [] });
     expect(parseFilter({ manga: { tones: [0.1, 0.2, 0.3], lpi: 60 } })).toEqual({ name: "manga", args: [], opts: { tones: [0.1, 0.2, 0.3], lpi: 60 } });
@@ -452,7 +560,7 @@ describe("manga finish filter", () => {
       const i = (40 * width + x) * 4;
       data[i] = data[i + 1] = data[i + 2] = 115;
     }
-    const out = await applyFilters({ data, width, height }, [{ name: "manga", args: [], opts: { line: 0.3, beta: 0.15, paper: 0.15, lpi: 30, seed: 9 } }], 0.05);
+    const out = await applyFilters({ data, width, height }, [{ name: "manga", args: [], opts: { line: 0.3, beta: 0.15, paperCutoff: 0.15, lpi: 30, seed: 9 } }], 0.05);
     for (let x = 12; x < 30; x++) expect(out.data[(40 * width + x) * 4]).toBe(0);
     let black = 0;
     for (let y = 28; y < 52; y++) for (let x = 38; x < 62; x++) if (out.data[(y * width + x) * 4] === 0) black++;
@@ -475,7 +583,7 @@ describe("manga finish filter", () => {
       data[i] = data[i + 1] = data[i + 2] = value;
       data[i + 3] = 255;
     }
-    const out = await applyFilters({ data, width, height }, [{ name: "manga", args: [], opts: { line: 0.3, beta: 0.15, paper: 0.15, lpi: 30, seed: 9 } }], 0.05);
+    const out = await applyFilters({ data, width, height }, [{ name: "manga", args: [], opts: { line: 0.3, beta: 0.15, paperCutoff: 0.15, lpi: 30, seed: 9 } }], 0.05);
     const blackFraction = (x0: number, y0: number, x1: number, y1: number) => {
       let black = 0;
       for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) if (out.data[(y * width + x) * 4] === 0) black++;
@@ -499,7 +607,7 @@ describe("manga finish filter", () => {
       const i = (y * width + x) * 4;
       data[i] = data[i + 1] = data[i + 2] = 204;
     }
-    const out = await applyFilters({ data, width, height }, [{ name: "manga", args: [], opts: { paper: 0.15, line: 0.15, lpi: 30, seed: 9 } }], 0.05);
+    const out = await applyFilters({ data, width, height }, [{ name: "manga", args: [], opts: { paperCutoff: 0.15, line: 0.15, lpi: 30, seed: 9 } }], 0.05);
     for (let y = 25; y < 55; y++) for (let x = 25; x < 61; x++) expect(out.data[(y * width + x) * 4]).toBe(255);
   });
 
@@ -516,7 +624,7 @@ describe("manga finish filter", () => {
       const value = x >= 45 && x < 50 ? 138 : 115;
       data[i] = data[i + 1] = data[i + 2] = value;
     }
-    const out = await applyFilters({ data, width, height }, [{ name: "manga", args: [], opts: { line: 0.3, paper: 0.15, lpi: 30, seed: 9 } }], 0.05);
+    const out = await applyFilters({ data, width, height }, [{ name: "manga", args: [], opts: { line: 0.3, paperCutoff: 0.15, lpi: 30, seed: 9 } }], 0.05);
     for (let x = 20; x < 80; x++) expect(out.data[(40 * width + x) * 4]).toBe(0);
   });
 
@@ -532,7 +640,7 @@ describe("manga finish filter", () => {
       const i = (y * width + x) * 4;
       data[i] = data[i + 1] = data[i + 2] = 115;
     }
-    const out = await applyFilters({ data, width, height }, [{ name: "manga", args: [], opts: { line: 0.3, paper: 0.15, lpi: 30, seed: 9 } }], 0.05);
+    const out = await applyFilters({ data, width, height }, [{ name: "manga", args: [], opts: { line: 0.3, paperCutoff: 0.15, lpi: 30, seed: 9 } }], 0.05);
     for (let y = 25; y < 55; y++) for (let x = 35; x < 58; x++) expect(out.data[(y * width + x) * 4]).toBe(255);
   });
 
@@ -552,7 +660,7 @@ describe("manga finish filter", () => {
       const i = (y * width + 53) * 4;
       data[i] = data[i + 1] = data[i + 2] = 115;
     }
-    const out = await applyFilters({ data, width, height }, [{ name: "manga", args: [], opts: { line: 0.3, paper: 0.15, lpi: 30, seed: 9 } }], 0.05);
+    const out = await applyFilters({ data, width, height }, [{ name: "manga", args: [], opts: { line: 0.3, paperCutoff: 0.15, lpi: 30, seed: 9 } }], 0.05);
     for (let y = 32; y < 48; y++) expect(out.data[(y * width + 53) * 4]).toBe(0);
     for (const x of [30, 35, 40, 45, 50]) for (let y = 32; y < 48; y++) expect(out.data[(y * width + x) * 4]).toBe(255);
   });
@@ -573,7 +681,7 @@ describe("manga finish filter", () => {
       const i = (41 * width + x) * 4;
       data[i] = data[i + 1] = data[i + 2] = 204;
     }
-    const out = await applyFilters({ data, width, height }, [{ name: "manga", args: [], opts: { line: 0.3, paper: 0.15, lpi: 30, seed: 9 } }], 0.05);
+    const out = await applyFilters({ data, width, height }, [{ name: "manga", args: [], opts: { line: 0.3, paperCutoff: 0.15, lpi: 30, seed: 9 } }], 0.05);
     for (const x of [30, 35, 40, 60, 65, 70]) for (let y = 32; y < 50; y++) expect(out.data[(y * width + x) * 4]).toBe(255);
     for (let x = 48; x < 53; x++) expect(out.data[(41 * width + x) * 4]).toBe(255);
   });
@@ -598,7 +706,7 @@ describe("manga finish filter", () => {
       const i = (y * width + x) * 4;
       data[i] = data[i + 1] = data[i + 2] = 128;
     }
-    const out = await applyFilters({ data, width, height }, [{ name: "manga", args: [], opts: { line: 0.3, paper: 0.15, lpi: 30, seed: 9 } }], 0.05);
+    const out = await applyFilters({ data, width, height }, [{ name: "manga", args: [], opts: { line: 0.3, paperCutoff: 0.15, lpi: 30, seed: 9 } }], 0.05);
     for (const x of [30, 40, 50, 60, 70, 80, 90, 100]) expect(out.data[(70 * width + x) * 4]).toBe(0);
     for (const x of [120, 124, 128]) expect(out.data[(70 * width + x) * 4]).toBe(0);
     for (let x = 108; x < 113; x++) expect(out.data[(70 * width + x) * 4]).toBe(0);
@@ -621,7 +729,7 @@ describe("manga finish filter", () => {
       const i = (y * width + x) * 4;
       data[i] = data[i + 1] = data[i + 2] = 174;
     }
-    const filter: ImageFilter = { name: "manga", args: [], opts: { line: 0.3, paper: 0.15, lpi: 30, seed: 9 } };
+    const filter: ImageFilter = { name: "manga", args: [], opts: { line: 0.3, paperCutoff: 0.15, lpi: 30, seed: 9 } };
     const [out, baseline] = await Promise.all([
       applyFilters({ data, width, height }, [filter], 0.1),
       applyFilters({ data: flat, width, height }, [filter], 0.1),
@@ -646,7 +754,7 @@ describe("manga finish filter", () => {
       const i = (y * width + 34) * 4;
       data[i] = data[i + 1] = data[i + 2] = 0;
     }
-    const out = await applyFilters({ data, width, height }, [{ name: "manga", args: [], opts: { line: 0.3, paper: 0.15, lpi: 30, seed: 9 } }], 0.05);
+    const out = await applyFilters({ data, width, height }, [{ name: "manga", args: [], opts: { line: 0.3, paperCutoff: 0.15, lpi: 30, seed: 9 } }], 0.05);
     for (let y = 36; y < 47; y++) expect(out.data[(y * width + 34) * 4]).toBe(0);
   });
 
@@ -671,7 +779,7 @@ describe("manga finish filter", () => {
       const down = (52 - offset) * width + 48 + offset;
       for (const i of [up, down]) data[i * 4] = data[i * 4 + 1] = data[i * 4 + 2] = 174;
     }
-    const out = await applyFilters({ data, width, height }, [{ name: "manga", args: [], opts: { line: 0.3, paper: 0.15, lpi: 30, seed: 9 } }], 0.05);
+    const out = await applyFilters({ data, width, height }, [{ name: "manga", args: [], opts: { line: 0.3, paperCutoff: 0.15, lpi: 30, seed: 9 } }], 0.05);
     for (let y = 32; y <= 48; y++) expect(out.data[(y * width + 44) * 4]).toBe(255);
     for (let offset = 0; offset <= 8; offset++) {
       const up = (31 + offset) * width + 48 + offset;
@@ -854,7 +962,7 @@ describe("manga finish filter", () => {
       }
       return data;
     };
-    const filter: ImageFilter = { name: "manga", args: [], opts: { line: 0.3, paper: 0.15, lpi: 30, betaMinSize: 1, seed: 9 } };
+    const filter: ImageFilter = { name: "manga", args: [], opts: { line: 0.3, paperCutoff: 0.15, lpi: 30, betaMinSize: 1, seed: 9 } };
     const [greyRing, whiteRing] = await Promise.all([
       applyFilters({ data: makeImage(128), width, height }, [filter], 0.05),
       applyFilters({ data: makeImage(255), width, height }, [filter], 0.05),
@@ -884,7 +992,7 @@ describe("manga finish filter", () => {
       const i = (y * width + x) * 4;
       data[i] = data[i + 1] = data[i + 2] = shade;
     }
-    const out = await applyFilters({ data, width, height }, [{ name: "manga", args: [], opts: { paper: 0.15, lpi: 30, seed: 9 } }], 0.05);
+    const out = await applyFilters({ data, width, height }, [{ name: "manga", args: [], opts: { paperCutoff: 0.15, lpi: 30, seed: 9 } }], 0.05);
     let black = 0;
     for (let y = 34; y < 46; y++) for (let x = 54; x < 66; x++) if (out.data[(y * width + x) * 4] === 0) black++;
     expect(black).toBe(0);
@@ -988,7 +1096,7 @@ describe("manga finish filter", () => {
       const i = (y * width + x) * 4;
       data[i] = data[i + 1] = data[i + 2] = 55;
     }
-    const out = await applyFilters({ data, width, height }, [{ name: "manga", args: [], opts: { paper: 0.15, line: 0.3, lpi: 30 } }], 0.05);
+    const out = await applyFilters({ data, width, height }, [{ name: "manga", args: [], opts: { paperCutoff: 0.15, line: 0.3, lpi: 30 } }], 0.05);
     for (let y = 37; y < 42; y++) for (let x = 57; x < 62; x++) {
       expect(out.data[(y * width + x) * 4]).toBe(0);
     }
@@ -1010,7 +1118,7 @@ describe("manga finish filter", () => {
         data[edge] = data[edge + 1] = data[edge + 2] = 115;
       }
     }
-    const out = await applyFilters({ data, width, height }, [{ name: "manga", args: [], opts: { paper: 0.15, line: 0.15, lpi: 30, seed: 9 } }], 0.05);
+    const out = await applyFilters({ data, width, height }, [{ name: "manga", args: [], opts: { paperCutoff: 0.15, line: 0.15, lpi: 30, seed: 9 } }], 0.05);
     for (let y = 30; y < 47; y++) for (let x = 27; x < 45; x++) {
       expect(out.data[(y * width + x) * 4]).toBe(255);
     }
@@ -1059,7 +1167,7 @@ describe("manga finish filter", () => {
         data[i] = data[i + 1] = data[i + 2] = 0;
       }
     }
-    const out = await applyFilters({ data, width, height }, [{ name: "manga", args: [], opts: { paper: 0.15, lpi: 30 } }], 0.05);
+    const out = await applyFilters({ data, width, height }, [{ name: "manga", args: [], opts: { paperCutoff: 0.15, lpi: 30 } }], 0.05);
     for (let x = 25; x <= 60; x += 5) for (let y = 25; y < 55; y++) {
       expect(out.data[(y * width + x) * 4]).toBe(255);
     }
@@ -1090,7 +1198,7 @@ describe("manga finish filter", () => {
         mark(43 + step + dx, 32 + step);
       }
     }
-    const out = await applyFilters({ data, width, height }, [{ name: "manga", args: [], opts: { paper: 0.15, lpi: 30 } }], 0.05);
+    const out = await applyFilters({ data, width, height }, [{ name: "manga", args: [], opts: { paperCutoff: 0.15, lpi: 30 } }], 0.05);
     if (orientation === "vertical") {
       for (let y = 32; y <= 44; y++) for (const x of [28, 29, 38, 39]) expect(out.data[(y * width + x) * 4]).toBe(255);
     } else {
@@ -1123,7 +1231,7 @@ describe("manga finish filter", () => {
     }
     const filter: ImageFilter = { name: "manga", args: [], opts: { lpi: 60 } };
     const auto = await applyFilters(px, [filter], 0.08);
-    const fixed = await applyFilters(px, [{ ...filter, opts: { ...filter.opts, paper: 0.15 } }], 0.08);
+    const fixed = await applyFilters(px, [{ ...filter, opts: { ...filter.opts, paperCutoff: 0.15 } }], 0.08);
     const shadesAt = (out: typeof auto, start: number, end: number) => new Set(Array.from({ length: (end - start) * 60 }, (_, i) => {
       const x = start + i % (end - start);
       const y = 10 + Math.floor(i / (end - start));
@@ -1186,7 +1294,7 @@ describe("manga finish filter", () => {
     }
     const f: ImageFilter = { name: "manga", args: [], opts: { lpi: 60 } };
     const auto = await applyFilters(px, [f], 0.08);
-    const fixed = await applyFilters(px, [{ ...f, opts: { ...f.opts, paper: 0.15 } }], 0.08);
+    const fixed = await applyFilters(px, [{ ...f, opts: { ...f.opts, paperCutoff: 0.15 } }], 0.08);
     expect(auto.data).toEqual(fixed.data);
   });
 

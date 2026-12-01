@@ -817,6 +817,232 @@ function promoteThinFeatures(lum: Float32Array, large: Uint8Array, seeds: Uint8A
   return promoted;
 }
 
+function regionMask(entries: unknown, image: MangaFilterContext | undefined, w: number, h: number): Uint8Array {
+  const mask = new Uint8Array(w * h);
+  if (!Array.isArray(entries) || !entries.length) return mask;
+  const source = image?.sourceRect;
+  const sx = source ? w / Math.max(1e-9, source.w) : 1;
+  const sy = source ? h / Math.max(1e-9, source.h) : 1;
+  const ox = source?.x ?? 0;
+  const oy = source?.y ?? 0;
+  for (const entry of entries) {
+    const rect = typeof entry === "string" ? image?.regions?.[entry] : entry;
+    if (!Array.isArray(rect)) continue;
+    if (rect.length >= 4 && !Array.isArray(rect[0])) {
+      const [x, y, width, height] = rect.slice(0, 4).map(Number);
+      if (![x, y, width, height].every(Number.isFinite) || width <= 0 || height <= 0) continue;
+      const x0 = (x - ox) * sx;
+      const y0 = (y - oy) * sy;
+      const x1 = x0 + width * sx;
+      const y1 = y0 + height * sy;
+      const xa = Math.max(0, Math.ceil(x0 - 0.5));
+      const ya = Math.max(0, Math.ceil(y0 - 0.5));
+      const xb = Math.min(w, Math.ceil(x1 - 0.5));
+      const yb = Math.min(h, Math.ceil(y1 - 0.5));
+      for (let y = ya; y < yb; y++) for (let x = xa; x < xb; x++) mask[y * w + x] = 1;
+      continue;
+    }
+    if (rect.length < 3) continue;
+    const polygon: [number, number][] = [];
+    let valid = true;
+    for (const point of rect) {
+      if (!Array.isArray(point) || point.length !== 2) {
+        valid = false;
+        break;
+      }
+      const [x, y] = point.map(Number);
+      if (!Number.isFinite(x) || !Number.isFinite(y)) {
+        valid = false;
+        break;
+      }
+      polygon.push([(x - ox) * sx, (y - oy) * sy]);
+    }
+    if (!valid) continue;
+    const minX = Math.min(...polygon.map(([x]) => x));
+    const maxX = Math.max(...polygon.map(([x]) => x));
+    const minY = Math.min(...polygon.map(([, y]) => y));
+    const maxY = Math.max(...polygon.map(([, y]) => y));
+    const xa = Math.max(0, Math.ceil(minX - 0.5));
+    const xb = Math.min(w, Math.floor(maxX - 0.5) + 1);
+    const ya = Math.max(0, Math.ceil(minY - 0.5));
+    const yb = Math.min(h, Math.floor(maxY - 0.5) + 1);
+    for (let y = ya; y < yb; y++) for (let x = xa; x < xb; x++) {
+      const px = x + 0.5;
+      const py = y + 0.5;
+      let inside = false;
+      for (let i = 0, j = polygon.length - 1; i < polygon.length; j = i++) {
+        const [xi, yi] = polygon[i];
+        const [xj, yj] = polygon[j];
+        if ((yi > py) !== (yj > py) && px < ((xj - xi) * (py - yi)) / (yj - yi) + xi) inside = !inside;
+      }
+      if (inside) mask[y * w + x] = 1;
+    }
+  }
+  return mask;
+}
+
+function paperPromotionMask(lum: Float32Array, opaque: Uint8Array, paper: Uint8Array, large: Uint8Array, closing: Float32Array, mmPerPx: number, line: number, w: number, h: number): { promoted: Uint8Array; paperInk: Uint8Array } {
+  const n = w * h;
+  const stride = w + 1;
+  const visiblePrefix = new Uint32Array(stride * h);
+  const greyPrefix = new Uint32Array(stride * h);
+  for (let y = 0; y < h; y++) {
+    const row = y * stride;
+    let visible = 0;
+    let grey = 0;
+    for (let x = 0; x < w; x++) {
+      const i = y * w + x;
+      if (opaque[i]) {
+        visible++;
+        if (lum[i] >= line && lum[i] < 0.85) grey++;
+      }
+      visiblePrefix[row + x + 1] = visible;
+      greyPrefix[row + x + 1] = grey;
+    }
+  }
+  const radius = Math.ceil(0.6 / mmPerPx);
+  const offsets: [number, number][] = [];
+  for (let dy = -radius; dy <= radius; dy++) {
+    const halfWidth = Math.floor(Math.sqrt(radius * radius - dy * dy));
+    offsets.push([dy, halfWidth]);
+  }
+  const coverage = new Float32Array(n);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    let visible = 0;
+    let grey = 0;
+    for (const [dy, halfWidth] of offsets) {
+      const yy = y + dy;
+      if (yy < 0 || yy >= h) continue;
+      const x0 = Math.max(0, x - halfWidth);
+      const x1 = Math.min(w, x + halfWidth + 1);
+      const row = yy * stride;
+      visible += visiblePrefix[row + x1] - visiblePrefix[row + x0];
+      grey += greyPrefix[row + x1] - greyPrefix[row + x0];
+    }
+    coverage[y * w + x] = visible ? grey / visible : 0;
+  }
+  const eligible = new Uint8Array(n);
+  const seeds = new Uint8Array(n);
+  for (let i = 0; i < n; i++) {
+    if (!paper[i] || !opaque[i] || large[i]) continue;
+    if (lum[i] < line) {
+      eligible[i] = 1;
+      seeds[i] = 1;
+    } else if (lum[i] < 0.8 && closing[i] - lum[i] >= 0.2) {
+      eligible[i] = 1;
+    }
+  }
+  const outside = new Uint8Array(n);
+  for (let i = 0; i < n; i++) outside[i] = eligible[i] ? 0 : 1;
+  for (let x = 0; x < w; x++) {
+    outside[x] = 1;
+    outside[(h - 1) * w + x] = 1;
+  }
+  for (let y = 0; y < h; y++) {
+    outside[y * w] = 1;
+    outside[y * w + w - 1] = 1;
+  }
+  const widthDistance = distanceSquared(outside, w, h);
+  const maxLineWidth = Math.ceil(0.22 / mmPerPx) + 2;
+  const maxRadiusSquared = ((maxLineWidth + 1) / 2) ** 2;
+  const visited = new Uint8Array(n);
+  const queue = new Int32Array(n);
+  const promoted = new Uint8Array(n);
+  for (let start = 0; start < n; start++) {
+    if (!seeds[start] || visited[start] || widthDistance[start] > maxRadiusSquared) continue;
+    let head = 0;
+    let tail = 0;
+    visited[start] = 1;
+    queue[tail++] = start;
+    while (head < tail) {
+      const i = queue[head++];
+      promoted[i] = 1;
+      const x = i % w;
+      const y = Math.floor(i / w);
+      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+        if (!dx && !dy) continue;
+        const xx = x + dx;
+        const yy = y + dy;
+        if (xx < 0 || yy < 0 || xx >= w || yy >= h) continue;
+        const j = yy * w + xx;
+        if (!eligible[j] || visited[j] || widthDistance[j] > maxRadiusSquared) continue;
+        visited[j] = 1;
+        queue[tail++] = j;
+      }
+    }
+  }
+  const allowed = new Uint8Array(n);
+  visited.fill(0);
+  for (let start = 0; start < n; start++) {
+    if (!promoted[start] || visited[start]) continue;
+    let head = 0;
+    let tail = 0;
+    queue[tail++] = start;
+    visited[start] = 1;
+    const component: number[] = [];
+    while (head < tail) {
+      const i = queue[head++];
+      component.push(i);
+      const x = i % w;
+      const y = Math.floor(i / w);
+      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+        if (!dx && !dy) continue;
+        const xx = x + dx;
+        const yy = y + dy;
+        if (xx < 0 || yy < 0 || xx >= w || yy >= h) continue;
+        const j = yy * w + xx;
+        if (!promoted[j] || visited[j]) continue;
+        visited[j] = 1;
+        queue[tail++] = j;
+      }
+    }
+    const values = component.map((i) => coverage[i]).sort((a, b) => a - b);
+    const median = values[Math.floor((values.length - 1) / 2)];
+    if (median < 0.25) for (const i of component) allowed[i] = 1;
+  }
+  const trueInk = new Uint8Array(n);
+  for (let i = 0; i < n; i++) if (opaque[i] && lum[i] < line) trueInk[i] = 1;
+  const paperInk = new Uint8Array(n);
+  visited.fill(0);
+  for (let start = 0; start < n; start++) {
+    if (!trueInk[start] || visited[start]) continue;
+    let head = 0;
+    let tail = 0;
+    queue[tail++] = start;
+    visited[start] = 1;
+    const component: number[] = [];
+    let minX = w;
+    let maxX = -1;
+    let minY = h;
+    let maxY = -1;
+    while (head < tail) {
+      const i = queue[head++];
+      component.push(i);
+      const x = i % w;
+      const y = Math.floor(i / w);
+      minX = Math.min(minX, x);
+      maxX = Math.max(maxX, x);
+      minY = Math.min(minY, y);
+      maxY = Math.max(maxY, y);
+      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+        if (!dx && !dy) continue;
+        const xx = x + dx;
+        const yy = y + dy;
+        if (xx < 0 || yy < 0 || xx >= w || yy >= h) continue;
+        const j = yy * w + xx;
+        if (!trueInk[j] || visited[j]) continue;
+        visited[j] = 1;
+        queue[tail++] = j;
+      }
+    }
+    if (Math.hypot(maxX - minX + 1, maxY - minY + 1) * mmPerPx > 1.5) continue;
+    const values = component.map((i) => coverage[i]).sort((a, b) => a - b);
+    if (values[Math.floor((values.length - 1) / 2)] < 0.25) continue;
+    for (const i of component) if (paper[i]) paperInk[i] = 1;
+  }
+  return { promoted: allowed, paperInk };
+}
+
 function parallelSoftHatches(candidates: Uint8Array, large: Uint8Array, lum: Float32Array, w: number, h: number, mmPerPx: number, maxPatchAreaMm2 = 16, maxAngleDifference = Math.PI / 12): Uint8Array {
   const n = w * h;
   const comp = new Int32Array(n).fill(-1);
@@ -1208,7 +1434,7 @@ function mangaFilter(data: Uint8Array, w: number, h: number, mmPerPx: number, f:
   const betaSize = Math.max(1, Math.round(len(o.betaMinSize ?? f.args[4], 6)));
   const rawBetaTone = o.betaTone ?? f.args[5] ?? 0.7;
   const betaTone = rawBetaTone === "gradient" ? "gradient" : Math.max(0.6, Math.min(0.8, numberOpt("betaTone", 5, 0.7)));
-  const autoPaper = o.paper == null && f.args[9] == null;
+  const autoPaper = o.paperCutoff == null && f.args[9] == null;
   const cut = clamp01(numberOpt("cut", 6, 0));
   const grain = clamp01(numberOpt("grain", 7, 0));
   const seed = Math.floor(numberOpt("seed", 8, 1)) >>> 0;
@@ -1231,7 +1457,11 @@ function mangaFilter(data: Uint8Array, w: number, h: number, mmPerPx: number, f:
       visible++;
     }
   }
-  const paper = histogram ? mangaPaperCutoff(histogram, visible) : clamp01(numberOpt("paper", 9, 0.15));
+  const paperCutoff = histogram ? mangaPaperCutoff(histogram, visible) : clamp01(numberOpt("paperCutoff", 9, 0.15));
+  const keepMask = regionMask(o.keepBeta, image, w, h);
+  const paperMask = regionMask(o.paper, image, w, h);
+  const paperActive = new Uint8Array(n);
+  for (let i = 0; i < n; i++) if (paperMask[i] && !keepMask[i]) paperActive[i] = 1;
   const lines = new Uint8Array(n);
   for (let i = 0; i < n; i++) lines[i] = data[i * 4 + 3] && lum01[i] < line ? 1 : 0;
   const tophatDiameter = Math.ceil(0.22 / mmPerPx) + 2;
@@ -1362,78 +1592,14 @@ function mangaFilter(data: Uint8Array, w: number, h: number, mmPerPx: number, f:
   }
   const gradientMask = betaGradientMask(large, sharpInk, w, h);
   const grad = betaTone === "gradient" ? betaGradient(gradientMask, largeTone, large, w, h) : null;
-  const sr = image?.sourceRect;
-  const sx = sr ? w / Math.max(1e-9, sr.w) : 1;
-  const sy = sr ? h / Math.max(1e-9, sr.h) : 1;
-  const ox = sr?.x ?? 0;
-  const oy = sr?.y ?? 0;
-  const rawKeep = o.keepBeta;
-  const keepInput = rawKeep === undefined ? [] : Array.isArray(rawKeep) ? rawKeep : [rawKeep];
-  const keepMask = keepInput.length ? new Uint8Array(n) : null;
-  for (const entry of keepInput) {
-    const rr = typeof entry === "string" ? image?.regions?.[entry] : entry;
-    if (!Array.isArray(rr)) continue;
-    if (rr.length >= 4 && !Array.isArray(rr[0])) {
-      const [rx, ry, rw, rh] = rr.slice(0, 4).map(Number);
-      if (![rx, ry, rw, rh].every(Number.isFinite) || rw <= 0 || rh <= 0) continue;
-      const x0 = (rx - ox) * sx;
-      const y0 = (ry - oy) * sy;
-      const x1 = x0 + rw * sx;
-      const y1 = y0 + rh * sy;
-      const xa = Math.max(0, Math.ceil(x0 - 0.5));
-      const ya = Math.max(0, Math.ceil(y0 - 0.5));
-      const xb = Math.min(w, Math.ceil(x1 - 0.5));
-      const yb = Math.min(h, Math.ceil(y1 - 0.5));
-      if (keepMask) for (let y = ya; y < yb; y++) for (let x = xa; x < xb; x++) keepMask[y * w + x] = 1;
-      continue;
-    }
-    if (rr.length < 3) continue;
-    const polygon: [number, number][] = [];
-    let valid = true;
-    let minX = Infinity;
-    let maxX = -Infinity;
-    let minY = Infinity;
-    let maxY = -Infinity;
-    for (const point of rr) {
-      if (!Array.isArray(point) || point.length !== 2) {
-        valid = false;
-        break;
-      }
-      const [px, py] = point.map(Number);
-      if (!Number.isFinite(px) || !Number.isFinite(py)) {
-        valid = false;
-        break;
-      }
-      const x = (px - ox) * sx;
-      const y = (py - oy) * sy;
-      polygon.push([x, y]);
-      minX = Math.min(minX, x);
-      maxX = Math.max(maxX, x);
-      minY = Math.min(minY, y);
-      maxY = Math.max(maxY, y);
-    }
-    if (!valid) continue;
-    const xa = Math.max(0, Math.ceil(minX - 0.5));
-    const xb = Math.min(w, Math.floor(maxX - 0.5) + 1);
-    const ya = Math.max(0, Math.ceil(minY - 0.5));
-    const yb = Math.min(h, Math.floor(maxY - 0.5) + 1);
-    for (let y = ya; y < yb; y++) for (let x = xa; x < xb; x++) {
-      const px = x + 0.5;
-      const py = y + 0.5;
-      let inside = false;
-      for (let i = 0, j = polygon.length - 1; i < polygon.length; j = i++) {
-        const [xi, yi] = polygon[i];
-        const [xj, yj] = polygon[j];
-        if ((yi > py) !== (yj > py) && px < ((xj - xi) * (py - yi)) / (yj - yi) + xi) inside = !inside;
-      }
-      if (inside && keepMask) keepMask[y * w + x] = 1;
-    }
-  }
-  const inKeep = (x: number, y: number) => keepMask?.[y * w + x] === 1;
+  const inKeep = (x: number, y: number) => keepMask[y * w + x] === 1;
+  const paperInk = paperActive.some(Boolean)
+    ? paperPromotionMask(lum01, opaque, paperActive, large, closing, mmPerPx, line, w, h)
+    : { promoted: new Uint8Array(n), paperInk: new Uint8Array(n) };
   const softInk = closedLines;
   softInkIslands(lines, large, softLum, lum01, line, w, h, mmPerPx, inKeep, softInk);
   const maxFringeDistance = tophatRadius * 2;
-  const nonPaperLuminance = 1 - paper;
+  const nonPaperLuminance = 1 - paperCutoff;
   let hasFringeSeed = false;
   for (let i = 0; i < n; i++) if ((hatchInk[i] || softInk[i]) && opaque[i] && lum01[i] <= nonPaperLuminance) {
     hasFringeSeed = true;
@@ -1528,11 +1694,15 @@ function mangaFilter(data: Uint8Array, w: number, h: number, mmPerPx: number, f:
         d += rough * cut * 0.05 * (1 - nearest / width);
       }
     }
-    density[i] = d < paper ? 0 : quantize(d);
+    density[i] = d < paperCutoff ? 0 : quantize(d);
     midtone[i] = 1;
   }
   removeToneIslands(density, midtone, large, strokes, lum01, line, softInk, w, h, mmPerPx);
   paperSmallSoftShadeIslands(density, lum01, closing, gradientLocal, large, strokes, softInk, w, h, mmPerPx);
+  for (let i = 0; i < n; i++) if (paperActive[i]) {
+    density[i] = 0;
+    midtone[i] = 0;
+  }
 
   const target = { mmPerPx, toMm: (x: number, y: number): [number, number] => [(x + 0.5) * mmPerPx, (y + 0.5) * mmPerPx] };
   const sampler = makeToneSampler({ density: 0, lpi, angle, dot: "round", grain: 0.08, invert: false, offset: [0, 0], seed }, target, (xm, ym) => {
@@ -1574,7 +1744,9 @@ function mangaFilter(data: Uint8Array, w: number, h: number, mmPerPx: number, f:
   }
 
   for (let i = 0; i < n; i++) {
-    const v = !softInk[i] && (strokes[i] || ink[i]) ? 0 : 255;
+    const inPaper = paperActive[i] === 1;
+    const preservePaperInk = opaque[i] && ((lum01[i] < line && !paperInk.paperInk[i]) || paperInk.promoted[i]);
+    const v = inPaper ? (preservePaperInk ? 0 : 255) : (!softInk[i] && (strokes[i] || ink[i]) ? 0 : 255);
     const j = i * 4;
     data[j] = data[j + 1] = data[j + 2] = v;
   }

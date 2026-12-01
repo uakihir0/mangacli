@@ -322,7 +322,12 @@ const MangaFinish = z.union([
       beta: z.number().min(0).max(1).optional(),
       betaMinSize: Length.optional(),
       betaTone: z.union([z.number().min(0.6).max(0.8), z.literal("gradient")]).optional(),
-      paper: z.number().min(0).max(1).optional(),
+      paper: z.array(z.union([
+        z.string(),
+        z.tuple([z.number(), z.number(), z.number(), z.number()]),
+        z.array(z.tuple([z.number(), z.number()])).min(3),
+      ])).optional(),
+      paperCutoff: z.number().min(0).max(1).optional(),
       keepBeta: z.array(z.union([
         z.string(),
         z.tuple([z.number(), z.number(), z.number(), z.number()]),
