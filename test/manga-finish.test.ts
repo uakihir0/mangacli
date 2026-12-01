@@ -140,6 +140,30 @@ describe("manga finish filter", () => {
     for (let x = 10; x < 65; x++) expect(out.data[(20 * width + x) * 4]).toBe(0);
   });
 
+  it("keeps a grey paper line connected to a sub-beta dark bar", async () => {
+    const width = 112;
+    const height = 64;
+    const data = new Uint8Array(width * height * 4);
+    for (let i = 0; i < width * height; i++) {
+      data[i * 4] = data[i * 4 + 1] = data[i * 4 + 2] = 255;
+      data[i * 4 + 3] = 255;
+    }
+    for (let y = 27; y <= 36; y++) for (let x = 20; x < 40; x++) {
+      const i = (y * width + x) * 4;
+      data[i] = data[i + 1] = data[i + 2] = 0;
+    }
+    for (let x = 40; x < 104; x++) {
+      const i = (31 * width + x) * 4;
+      data[i] = data[i + 1] = data[i + 2] = 166;
+    }
+    const out = await applyFilters(
+      { data, width, height },
+      [{ name: "manga", args: [], opts: { betaMinSize: 6, paper: [[40, 8, 64, 48]], paperCutoff: 0.15, lpi: 30 } }],
+      0.05,
+    );
+    for (let x = 40; x < 104; x++) expect(out.data[(31 * width + x) * 4], `x=${x}`).toBe(0);
+  });
+
   it("traverses an inactive shadow to promote a grey line on active skin", async () => {
     const width = 120;
     const height = 64;

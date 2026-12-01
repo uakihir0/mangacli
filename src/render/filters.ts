@@ -943,7 +943,7 @@ function paperPromotionMask(lum: Float32Array, opaque: Uint8Array, paper: Uint8A
     }
   }
   const outside = new Uint8Array(n);
-  for (let i = 0; i < n; i++) outside[i] = eligible[i] ? 0 : 1;
+  for (let i = 0; i < n; i++) outside[i] = eligible[i] && paperActive[i] ? 0 : 1;
   for (let x = 0; x < w; x++) {
     outside[x] = 1;
     outside[(h - 1) * w + x] = 1;
