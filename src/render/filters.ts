@@ -771,10 +771,10 @@ function softInkIslands(lines: Uint8Array, large: Uint8Array, sourceSoft: Float3
   for (let i = 0; i < n; i++) if (comp[i] >= 0 && remove[comp[i]]) out[i] = 1;
 }
 
-function promoteThinFeatures(lum: Float32Array, large: Uint8Array, seeds: Uint8Array, w: number, h: number, mmPerPx: number, line: number): Uint8Array {
+function promoteThinFeatures(large: Uint8Array, seeds: Uint8Array, growthEligible: Uint8Array, w: number, h: number, mmPerPx: number): Uint8Array {
   const n = w * h;
   const eligible = new Uint8Array(n);
-  for (let i = 0; i < n; i++) if (!large[i] && lum[i] >= line && lum[i] < 0.6) eligible[i] = 1;
+  for (let i = 0; i < n; i++) if (!large[i] && growthEligible[i]) eligible[i] = 1;
   const outside = new Uint8Array(n);
   for (let i = 0; i < n; i++) outside[i] = eligible[i] ? 0 : 1;
   for (let x = 0; x < w; x++) {
@@ -1314,21 +1314,21 @@ function mangaFilter(data: Uint8Array, w: number, h: number, mmPerPx: number, f:
   const strokes = new Uint8Array(n);
   const sharpInk = new Uint8Array(n);
   const promotedInk = new Uint8Array(n);
+  const promotionSeeds = new Uint8Array(n);
+  const promotionEligible = new Uint8Array(n);
+  const promotionBlocked = new Uint8Array(n);
   for (let i = 0; i < n; i++) {
     const local = closing[i];
     const topHat = local - lum01[i];
     const sharp = gradientLocal[i] >= 0.08;
-    if (opaque[i] && lum01[i] >= line && lum01[i] < 0.6 && topHat >= 0.2 && sharp) {
-      promotedInk[i] = 1;
-      sharpInk[i] = 1;
-      strokes[i] = 1;
-    }
+    if (opaque[i] && !promotionBlocked[i] && lum01[i] >= line && lum01[i] < 0.8 && topHat >= 0.2) promotionEligible[i] = 1;
+    if (opaque[i] && !promotionBlocked[i] && lum01[i] >= line && lum01[i] < 0.6 && topHat >= 0.3 && sharp) promotionSeeds[i] = 1;
     if (opaque[i] && dark[i] && lines[i] && topHat >= 0.045 && lum01[i] <= local * 0.55 && sharp) {
       sharpInk[i] = 1;
       if (local <= line + 0.15) strokes[i] = 1;
     }
   }
-  const thinPromotion = promoteThinFeatures(lum01, large, promotedInk, w, h, mmPerPx, line);
+  const thinPromotion = promoteThinFeatures(large, promotionSeeds, promotionEligible, w, h, mmPerPx);
   for (let i = 0; i < n; i++) if (thinPromotion[i]) {
     promotedInk[i] = 1;
     sharpInk[i] = 1;
@@ -1571,6 +1571,22 @@ function mangaFilter(data: Uint8Array, w: number, h: number, mmPerPx: number, f:
       if (v0 && v > threshold) ink[i] = 0;
       else if (!v0 && v < -threshold) ink[i] = 1;
     }
+  }
+
+  if (process.env.MANGA_TRACE_BOY_FACE && image?.regions?.["face-souma"]?.join(",") === "564,369,376,253") {
+    const sr = image.sourceRect ?? { x: 0, y: 0, w, h };
+    const roi = { x: 564, y: 369, w: 376, h: 530 };
+    const x0 = Math.max(0, Math.floor(((roi.x - sr.x) / sr.w) * w));
+    const y0 = Math.max(0, Math.floor(((roi.y - sr.y) / sr.h) * h));
+    const x1 = Math.min(w, Math.ceil(((roi.x + roi.w - sr.x) / sr.w) * w));
+    const y1 = Math.min(h, Math.ceil(((roi.y + roi.h - sr.y) / sr.h) * h));
+    const pixels: { x: number; y: number; lum: number; gradient: number; density: number; path: string }[] = [];
+    for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) {
+      const i = y * w + x;
+      if (!ink[i] || softInk[i] || strokes[i] || dark[i] || largeTone[i] || !opaque[i] || lum01[i] < 0.6) continue;
+      pixels.push({ x, y, lum: lum01[i], gradient: gradientLocal[i], density: density[i], path: midtone[i] ? "normal-density" : "other" });
+    }
+    writeFileSync("/home/ubuntu/finish-evidence/p17-boy-face-screen-pixels.json", JSON.stringify({ sourceRect: sr, roi, filterSize: [w, h], paper, line, pixels }));
   }
 
   for (let i = 0; i < n; i++) {
