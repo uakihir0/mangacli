@@ -3,7 +3,7 @@ import polygonClipping from "polygon-clipping";
 import sharp from "sharp";
 import { createRenderer } from "../src/api.js";
 import { DiagnosticBag } from "../src/core/diagnostics.js";
-import { flattenPath, polygonArea } from "../src/geom/path.js";
+import { distToPolyline, flattenPath, polygonArea } from "../src/geom/path.js";
 import { resolveDocument } from "../src/model/resolve.js";
 import type { Node, PathNode } from "../src/render/ir.js";
 
@@ -12,8 +12,8 @@ function paths(node: Node, id: string): PathNode[] {
   if (node.kind === "group") return node.children.flatMap(n => paths(n, id));
   return node.kind === "path" && node.tag?.elementId === id ? [node] : [];
 }
-async function scene(tail = "to: [90mm, 35mm]", obstacle = "52.5mm, 35mm", as = "say", first = false, pageLayer = false, neighborSize = "4mm, 4mm", sourceProps = "", mouth?: [number, number]) {
-  const source = `- { balloon: "", id: source, as: ${as}, hand: clean, ${sourceProps} size: [20mm, 20mm], at: [40mm, 35mm]${mouth ? ", who: hero" : ""}${tail ? `, tail: { ${tail} }` : ""} }`;
+async function scene(tail = "to: [90mm, 35mm]", obstacle = "52.5mm, 35mm", as = "say", first = false, pageLayer = false, neighborSize = "4mm, 4mm", sourceProps = "", mouth?: [number, number], sourceSize = "20mm, 20mm") {
+  const source = `- { balloon: "", id: source, as: ${as}, hand: clean, ${sourceProps} size: [${sourceSize}], at: [40mm, 35mm]${mouth ? ", who: hero" : ""}${tail ? `, tail: { ${tail} }` : ""} }`;
   const neighbor = `- { balloon: "", id: neighbor, hand: clean, size: [${neighborSize}], minSize: [0mm, 0mm], padding: 0mm, at: [${obstacle}], tail: none }`;
   const figure = '- { image: art, at: [0mm, 0mm], anchor: top-left, size: [160mm, 80mm], fit: fill }';
   const layers = [...(mouth ? [figure] : []), ...(first ? [neighbor, source] : [source, neighbor])].map(s => `${pageLayer ? "      " : "          "}${s}`).join("\n");
@@ -41,6 +41,25 @@ function overlap(source: PathNode[], neighbor: PathNode[]): number {
 }
 
 describe("tail avoidance", () => {
+  it("moves a grazing default speaker wedge to a root with legible protrusion", async () => {
+    const render = (tail: string) => scene(tail, "32mm, 5mm", "say", false, false, "8mm, 8mm", "", [28, 5], "16mm, 30mm");
+    const body = await render("kind: none");
+    const grazing = await render("root: -130deg");
+    const routed = await render("");
+    const outline = flattenPath(body.source.find(n => n.tag?.role === "fill")!.path)[0].pts;
+    const { frame, tails } = routed.edit!;
+    const { root, tip } = tails![0];
+    const axis = { x: tip.x - root.x, y: tip.y - root.y };
+    const toMouth = { x: frame.x + 28 - root.x, y: frame.y + 5 - root.y };
+    const k = 80 / 182;
+    expect(distToPolyline(grazing.edit!.tails![0].tip, outline)).toBeLessThan(2.5 * k);
+    expect(distToPolyline(tip, outline)).toBeGreaterThan(2.9 * k);
+    expect(Math.hypot(axis.x, axis.y)).toBeLessThan(3.6 * k);
+    expect((axis.x * toMouth.x + axis.y * toMouth.y) / (Math.hypot(axis.x, axis.y) * Math.hypot(toMouth.x, toMouth.y))).toBeGreaterThan(0.99);
+    expect(overlap(routed.source, routed.neighbor)).toBeLessThan(1e-6);
+    expect(routed.warnings).toEqual([]);
+  });
+
   it("warns rather than switching to an unobstructed tail that points away from its speaker", async () => {
     const original = await scene("", "100mm, 65mm", "say", false, false, "10mm, 13mm", "", [51, 35]);
     const blocked = await scene("", "54mm, 35mm", "say", false, false, "10mm, 13mm", "", [51, 35]);

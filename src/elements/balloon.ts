@@ -840,7 +840,7 @@ function applyTails(contour: ShapeContour, tails: Obj[], tc: TailCtx): TailResul
   const clearance = 0.35 * ctx.u.k + stroke.width / 2;
   const obstacles = (plan.tailObstacles ?? []).map(b => ({ ...b, contour: offsetPolygon(b.contour, clearance) }));
   const frame = ctx.panelPoly && cutSides(plan.props).length ? [ctx.panelPoly.map(p => [p.x, p.y] as [number, number])] : undefined;
-  const score = (r: TailResult) => {
+  const score = (r: TailResult, boundary = frame, avoid = obstacles) => {
     const hits = new Map<string, number>();
     const ring = (pts: Vec[]) => [pts.map(p => [p.x, p.y] as [number, number])];
     const footprints = r.footprints.map(f => {
@@ -848,7 +848,7 @@ function applyTails(contour: ShapeContour, tails: Obj[], tc: TailCtx): TailResul
       const [first, ...rest] = lineFootprint(f.pts, Math.max(stroke.width * 1.1 / 2, 0.01 * ctx.u.k)).map(ring);
       return first ? polygonClipping.union(first, ...rest) : [];
     });
-    for (const b of obstacles) {
+    for (const b of avoid) {
       let area = 0;
       for (const footprint of footprints) {
         if (!footprint.length) continue;
@@ -858,11 +858,11 @@ function applyTails(contour: ShapeContour, tails: Obj[], tc: TailCtx): TailResul
       if (area > 1e-8) hits.set(b.id, area);
     }
     // a body cut by the frame sends its tail out through the sides that remain (spec 6.10.3)
-    if (frame) {
+    if (boundary) {
       let area = 0;
       for (const footprint of footprints) {
         if (!footprint.length) continue;
-        for (const polygon of polygonClipping.difference(footprint, frame)) for (const [i, points] of polygon.entries()) area += (i ? -1 : 1) * Math.abs(polygonArea(points.map(([x, y]) => ({ x, y }))));
+        for (const polygon of polygonClipping.difference(footprint, boundary)) for (const [i, points] of polygon.entries()) area += (i ? -1 : 1) * Math.abs(polygonArea(points.map(([x, y]) => ({ x, y }))));
       }
       if (area > 1e-8) hits.set(FRAME_HIT, area);
     }
@@ -882,6 +882,45 @@ function applyTails(contour: ShapeContour, tails: Obj[], tc: TailCtx): TailResul
     const initialReversed = initial.footprints.length > 0 && !facesSpeaker(initial);
     let best = initial;
     let bestScore = score(initial);
+    if (speaker && !initialReversed && bestScore.area === 0 && initial.rootAngle !== undefined &&
+        (tail.kind === undefined || tail.kind === "wedge") && !isSpikyShape(plan.params.kind) &&
+        Object.keys(own).length === 0) {
+      const k = ctx.u.k;
+      const width = automaticTailWidth(Math.min(plan.outer.w, plan.outer.h), k, "wedge");
+      const visibility = (result: TailResult) => {
+        const tip = result.drawnTip;
+        const root = result.tips?.[0]?.root;
+        const pts = result.footprints[0]?.pts;
+        if (!tip || !root || !pts || pointInPolygon(tip, cur.pts)) return { protrusion: 0, width: 0, aim: 0 };
+        const axis = sub(tip, root);
+        const toSpeaker = sub(speaker, root);
+        const length = Math.hypot(axis.x, axis.y) || 1;
+        return {
+          protrusion: distToPolyline(tip, cur.pts),
+          width: Math.abs(cross(axis, sub(pts[0], pts[pts.length - 1]))) / length,
+          aim: dot(axis, toSpeaker) / (length * (Math.hypot(toSpeaker.x, toSpeaker.y) || 1)),
+        };
+      };
+      const visible = visibility(initial);
+      if (visible.protrusion < AUTO_WEDGE_MIN_LENGTH * k && visible.width < 0.7 * width) {
+        const face = faceOf(ctx.refs.target(who!, ctx.panel?.panel.id)?.regions.face?.bbox, speaker);
+        const avoid = face ? [...obstacles, { id: "\0face", contour: offsetPolygon([
+          { x: face.x, y: face.y }, { x: face.x + face.w, y: face.y },
+          { x: face.x + face.w, y: face.y + face.h }, { x: face.x, y: face.y + face.h },
+        ], clearance) }] : obstacles;
+        const boundary = ctx.panelPoly && [offsetPolygon(ctx.panelPoly, -clearance).map(p => [p.x, p.y] as [number, number])];
+        const root = initial.rootAngle * 180 / Math.PI;
+        const makeQuiet = (changes: Obj) => makeTails(cur, [{ ...tail, ...changes }], { ...tc, ctx: { ...ctx, bag: new DiagnosticBag() } }, stroke.width);
+        for (const offset of [10, -10, 20, -20, 30, -30, 40, -40]) {
+          const candidate = makeQuiet({ root: root + offset });
+          const v = visibility(candidate);
+          if (v.protrusion >= 3 * k && v.width >= 0.75 * width && v.aim >= 0.99 && score(candidate, boundary, avoid).area === 0) {
+            best = candidate;
+            break;
+          }
+        }
+      }
+    }
     if (initialReversed || bestScore.area > 0) {
       const roots: Obj[] = [{}];
       if (own.root === undefined || own.root === "auto") {
