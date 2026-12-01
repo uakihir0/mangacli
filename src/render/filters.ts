@@ -843,6 +843,16 @@ function promoteThinFeatures(lum: Float32Array, closing: Float32Array, large: Ui
   return promoted;
 }
 
+function toPxCoord(v: unknown): number {
+  if (typeof v === "number") return v;
+  if (typeof v === "string") {
+    const s = v.trim();
+    const m = /^(-?\d+(?:\.\d+)?)(?:px)?$/i.exec(s);
+    if (m) return Number(m[1]);
+  }
+  return NaN;
+}
+
 function regionMask(entries: unknown, image: MangaFilterContext | undefined, w: number, h: number): Uint8Array {
   const mask = new Uint8Array(w * h);
   const list = entries == null ? [] : Array.isArray(entries) ? entries : [entries];
@@ -856,7 +866,7 @@ function regionMask(entries: unknown, image: MangaFilterContext | undefined, w: 
     const rect = typeof entry === "string" ? image?.regions?.[entry] : entry;
     if (!Array.isArray(rect)) continue;
     if (rect.length >= 4 && !Array.isArray(rect[0])) {
-      const [x, y, width, height] = rect.slice(0, 4).map(Number);
+      const [x, y, width, height] = rect.slice(0, 4).map(toPxCoord);
       if (![x, y, width, height].every(Number.isFinite) || width <= 0 || height <= 0) continue;
       const x0 = (x - ox) * sx;
       const y0 = (y - oy) * sy;
@@ -877,7 +887,7 @@ function regionMask(entries: unknown, image: MangaFilterContext | undefined, w: 
         valid = false;
         break;
       }
-      const [x, y] = point.map(Number);
+      const [x, y] = point.map(toPxCoord);
       if (!Number.isFinite(x) || !Number.isFinite(y)) {
         valid = false;
         break;
@@ -981,7 +991,7 @@ function regionToneMap(entries: unknown, image: MangaFilterContext | undefined, 
       }
     };
     if (geom.length >= 4 && !Array.isArray(geom[0])) {
-      const [x, y, width, height] = geom.slice(0, 4).map(Number);
+      const [x, y, width, height] = geom.slice(0, 4).map(toPxCoord);
       if (![x, y, width, height].every(Number.isFinite) || width <= 0 || height <= 0) continue;
       const corners: [number, number][] = [[x, y], [x + width, y], [x + width, y + height], [x, y + height]];
       let minProj = Infinity;
@@ -1013,7 +1023,7 @@ function regionToneMap(entries: unknown, image: MangaFilterContext | undefined, 
         valid = false;
         break;
       }
-      const [x, y] = point.map(Number);
+      const [x, y] = point.map(toPxCoord);
       if (!Number.isFinite(x) || !Number.isFinite(y)) {
         valid = false;
         break;
