@@ -416,6 +416,27 @@ describe("manga finish filter", () => {
     }
   });
 
+  it("clears vertical and 45-degree soft marks of the same width", async () => {
+    const width = 120;
+    const height = 80;
+    const data = new Uint8Array(width * height * 4);
+    for (let i = 0; i < width * height; i++) {
+      data[i * 4] = data[i * 4 + 1] = data[i * 4 + 2] = 240;
+      data[i * 4 + 3] = 255;
+    }
+    const mark = (x: number, y: number) => {
+      const i = (y * width + x) * 4;
+      data[i] = data[i + 1] = data[i + 2] = 0;
+    };
+    for (let y = 20; y <= 50; y++) for (let x = 25; x <= 26; x++) mark(x, y);
+    for (let step = 0; step <= 30; step++) for (let dx = 0; dx <= 1; dx++) mark(60 + step + dx, 20 + step);
+    const out = await applyFilters({ data, width, height }, [{ name: "manga", args: [], opts: { paper: 0.15, lpi: 30 } }], 0.05);
+    for (let y = 20; y <= 50; y++) for (let x = 25; x <= 26; x++) expect(out.data[(y * width + x) * 4]).toBe(255);
+    for (let step = 0; step <= 30; step++) for (let dx = 0; dx <= 1; dx++) {
+      expect(out.data[((20 + step) * width + 60 + step + dx) * 4]).toBe(255);
+    }
+  });
+
   it("keeps light paper and skin-tone shading free of dots by default", async () => {
     const width = 20;
     const height = 20;

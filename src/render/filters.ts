@@ -527,20 +527,22 @@ function softInkIslands(lines: Uint8Array, large: Uint8Array, sourceSoft: Float3
   const stack = new Int32Array(n);
   const areas: number[] = [];
   const sourceSums: number[] = [];
-  const minX: number[] = [];
-  const minY: number[] = [];
-  const maxX: number[] = [];
-  const maxY: number[] = [];
+  const sumX: number[] = [];
+  const sumY: number[] = [];
+  const sumXX: number[] = [];
+  const sumYY: number[] = [];
+  const sumXY: number[] = [];
   const protectedComp: boolean[] = [];
   for (let start = 0; start < n; start++) {
     if (!lines[start] || comp[start] >= 0) continue;
     const label = areas.length;
     areas.push(0);
     sourceSums.push(0);
-    minX.push(w);
-    minY.push(h);
-    maxX.push(-1);
-    maxY.push(-1);
+    sumX.push(0);
+    sumY.push(0);
+    sumXX.push(0);
+    sumYY.push(0);
+    sumXY.push(0);
     protectedComp.push(false);
     let top = 0;
     comp[start] = label;
@@ -551,10 +553,11 @@ function softInkIslands(lines: Uint8Array, large: Uint8Array, sourceSoft: Float3
       const y = Math.floor(cur / w);
       areas[label]++;
       sourceSums[label] += sourceSoft[cur];
-      minX[label] = Math.min(minX[label], x);
-      minY[label] = Math.min(minY[label], y);
-      maxX[label] = Math.max(maxX[label], x);
-      maxY[label] = Math.max(maxY[label], y);
+      sumX[label] += x;
+      sumY[label] += y;
+      sumXX[label] += x * x;
+      sumYY[label] += y * y;
+      sumXY[label] += x * y;
       if (large[cur] || isKept(x, y)) protectedComp[label] = true;
       for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
         if (!dx && !dy) continue;
@@ -572,9 +575,17 @@ function softInkIslands(lines: Uint8Array, large: Uint8Array, sourceSoft: Float3
   const maxArea = 0.5;
   for (let label = 0; label < areas.length; label++) {
     if (protectedComp[label] || areas[label] * mmPerPx * mmPerPx >= maxArea) continue;
-    const width = maxX[label] - minX[label] + 1;
-    const height = maxY[label] - minY[label] + 1;
-    if (Math.max(width, height) / Math.min(width, height) < 2.5 || sourceSums[label] / areas[label] < 0.68) continue;
+    const area = areas[label];
+    const meanX = sumX[label] / area;
+    const meanY = sumY[label] / area;
+    const varianceX = sumXX[label] / area - meanX * meanX;
+    const varianceY = sumYY[label] / area - meanY * meanY;
+    const covariance = sumXY[label] / area - meanX * meanY;
+    const trace = varianceX + varianceY;
+    const spread = Math.sqrt(Math.max(0, (varianceX - varianceY) ** 2 + 4 * covariance * covariance));
+    const major = (trace + spread) / 2;
+    const minor = Math.max(0.25, (trace - spread) / 2);
+    if (Math.sqrt(major / minor) < 2.5 || sourceSums[label] / area < 0.68) continue;
     remove[label] = 1;
   }
   for (let i = 0; i < n; i++) if (comp[i] >= 0 && remove[comp[i]]) out[i] = 1;
