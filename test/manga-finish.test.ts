@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import sharp from "sharp";
 import { render } from "../src/api.js";
-import { applyFilters, mangaOutputFilters, mangaTempScale, parseFilter } from "../src/render/filters.js";
+import { applyFilters, betaGradient, mangaOutputFilters, mangaTempScale, parseFilter } from "../src/render/filters.js";
 import type { ImageFilter } from "../src/render/ir.js";
 import type { Node } from "../src/render/ir.js";
 
@@ -707,6 +707,47 @@ describe("manga finish filter", () => {
     expect(blackFraction(65, 75)).toBeLessThan(0.58);
     expect(blackFraction(125, 135)).toBeGreaterThan(0.62);
     expect(blackFraction(165, 175)).toBeLessThan(0.58);
+  });
+
+  it("tones the black band between thin highlights inside a beta mass", async () => {
+    const width = 160;
+    const height = 180;
+    const data = new Uint8Array(width * height * 4);
+    for (let i = 0; i < width * height; i++) {
+      data[i * 4] = data[i * 4 + 1] = data[i * 4 + 2] = 255;
+      data[i * 4 + 3] = 255;
+    }
+    for (let y = 20; y < 160; y++) for (let x = 20; x < 140; x++) {
+      const i = (y * width + x) * 4;
+      data[i] = data[i + 1] = data[i + 2] = 0;
+    }
+    for (const y of [70, 90]) for (let x = 50; x < 110; x++) {
+      const i = (y * width + x) * 4;
+      data[i] = data[i + 1] = data[i + 2] = 220;
+    }
+    const out = await applyFilters({ data, width, height }, [{ name: "manga", args: [], opts: { betaMinSize: 1, betaTone: "gradient", lpi: 30, seed: 9 } }], 0.05);
+    let black = 0;
+    let count = 0;
+    for (let y = 74; y < 87; y++) for (let x = 55; x < 105; x++) {
+      if (out.data[(y * width + x) * 4] === 0) black++;
+      count++;
+    }
+    expect(black / count).toBeGreaterThan(0.2);
+    expect(black / count).toBeLessThan(0.85);
+  });
+
+  it("assigns a nearest gradient to the toned band omitted between highlights", () => {
+    const width = 30;
+    const height = 40;
+    const region = new Uint8Array(width * height);
+    for (let y = 2; y < 38; y++) for (let x = 5; x < 25; x++) region[y * width + x] = 1;
+    const interior = Uint8Array.from(region);
+    const mask = Uint8Array.from(region);
+    for (let y = 18; y <= 20; y++) for (let x = 5; x < 25; x++) mask[y * width + x] = 0;
+    const gradient = betaGradient(mask, interior, region, width, height);
+    for (let y = 18; y <= 20; y++) for (let x = 10; x < 20; x++) {
+      expect(gradient[y * width + x]).toBeGreaterThan(0);
+    }
   });
 
   it("clears isolated dots from a small soft blush patch", async () => {

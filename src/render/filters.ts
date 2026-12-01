@@ -982,7 +982,7 @@ function parallelSoftHatches(candidates: Uint8Array, large: Uint8Array, lum: Flo
 }
 
 /** per-component vertical gradient density (0.8 at the top to 0.4 at the bottom) */
-function betaGradient(mask: Uint8Array, interior: Uint8Array, w: number, h: number): Float32Array {
+export function betaGradient(mask: Uint8Array, interior: Uint8Array, region: Uint8Array, w: number, h: number): Float32Array {
   const n = w * h;
   const comp = new Int32Array(n).fill(-1);
   const out = new Float32Array(n);
@@ -1015,9 +1015,33 @@ function betaGradient(mask: Uint8Array, interior: Uint8Array, w: number, h: numb
     }
     boxes.push({ minY, maxY });
   }
+  const nearest = new Int32Array(n).fill(-1);
+  const queue = new Int32Array(n);
+  let tail = 0;
+  for (let i = 0; i < n; i++) if (mask[i] && region[i]) {
+    nearest[i] = comp[i];
+    queue[tail++] = i;
+  }
+  for (let head = 0; head < tail; head++) {
+    const cur = queue[head];
+    const cx = cur % w;
+    const cy = Math.floor(cur / w);
+    for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+      if (!dx && !dy) continue;
+      const x = cx + dx;
+      const y = cy + dy;
+      if (x < 0 || y < 0 || x >= w || y >= h) continue;
+      const ni = y * w + x;
+      if (!region[ni] || nearest[ni] >= 0) continue;
+      nearest[ni] = nearest[cur];
+      queue[tail++] = ni;
+    }
+  }
   for (let i = 0; i < n; i++) {
-    if (!interior[i] || comp[i] < 0) continue;
-    const b = boxes[comp[i]];
+    if (!interior[i]) continue;
+    const label = comp[i] >= 0 ? comp[i] : nearest[i];
+    if (label < 0) continue;
+    const b = boxes[label];
     const y = Math.floor(i / w);
     const t = b.maxY <= b.minY ? 0.5 : (y - b.minY) / (b.maxY - b.minY);
     out[i] = 0.8 + (0.4 - 0.8) * t;
@@ -1339,7 +1363,7 @@ function mangaFilter(data: Uint8Array, w: number, h: number, mmPerPx: number, f:
     }
   }
   const gradientMask = betaGradientMask(large, sharpInk, w, h);
-  const grad = betaTone === "gradient" ? betaGradient(gradientMask, largeTone, w, h) : null;
+  const grad = betaTone === "gradient" ? betaGradient(gradientMask, largeTone, large, w, h) : null;
   const sr = image?.sourceRect;
   const sx = sr ? w / Math.max(1e-9, sr.w) : 1;
   const sy = sr ? h / Math.max(1e-9, sr.h) : 1;
