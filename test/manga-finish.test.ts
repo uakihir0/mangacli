@@ -515,6 +515,34 @@ describe("manga finish filter", () => {
     for (let x = 22; x < 78; x++) expect(out.data[(40 * width + x) * 4]).toBe(0);
   });
 
+  it("papers light smooth shading connected to paper but keeps darker shadow tone", async () => {
+    const width = 120;
+    const height = 80;
+    const data = new Uint8Array(width * height * 4);
+    for (let i = 0; i < width * height; i++) {
+      data[i * 4] = data[i * 4 + 1] = data[i * 4 + 2] = 255;
+      data[i * 4 + 3] = 255;
+    }
+    for (let y = 20; y < 60; y++) for (let x = 20; x < 55; x++) {
+      const i = (y * width + x) * 4;
+      data[i] = data[i + 1] = data[i + 2] = 190;
+    }
+    for (let y = 20; y < 60; y++) for (let x = 65; x < 105; x++) {
+      const i = (y * width + x) * 4;
+      data[i] = data[i + 1] = data[i + 2] = 160;
+    }
+    const out = await applyFilters({ data, width, height }, [{ name: "manga", args: [], opts: { line: 0.3, beta: 0.15, paper: 0.15, lpi: 30, seed: 9 } }], 0.05);
+    for (let y = 28; y < 52; y++) for (let x = 26; x < 49; x++) expect(out.data[(y * width + x) * 4]).toBe(255);
+    let shadowBlack = 0;
+    let shadowWhite = 0;
+    for (let y = 28; y < 52; y++) for (let x = 70; x < 100; x++) {
+      if (out.data[(y * width + x) * 4] === 0) shadowBlack++;
+      else shadowWhite++;
+    }
+    expect(shadowBlack).toBeGreaterThan(0);
+    expect(shadowWhite).toBeGreaterThan(0);
+  });
+
   it("tones a soft lighter cone inside a dark field below the surrounding coverage", async () => {
     const width = 120;
     const height = 100;

@@ -888,6 +888,46 @@ function coverageSoftHatches(lum: Float32Array, opaque: Uint8Array, w: number, h
   return { blocked, area, density };
 }
 
+function paperConnectedLightShading(density: Float32Array, midtone: Uint8Array, lum: Float32Array, gradient: Float32Array, opaque: Uint8Array, large: Uint8Array, largeTone: Uint8Array, strokes: Uint8Array, promotedInk: Uint8Array, softInk: Uint8Array, softRamp: Uint8Array, w: number, h: number) {
+  const n = w * h;
+  const candidate = new Uint8Array(n);
+  for (let i = 0; i < n; i++) {
+    if (opaque[i] && !large[i] && !largeTone[i] && !strokes[i] && !promotedInk[i] && !softInk[i] && !softRamp[i] && lum[i] >= 0.72 && gradient[i] < 0.35) candidate[i] = 1;
+  }
+  const queue = new Int32Array(n);
+  for (let start = 0; start < n; start++) {
+    if (!candidate[start]) continue;
+    let head = 0;
+    let tail = 0;
+    let touchesPaper = false;
+    candidate[start] = 0;
+    queue[tail++] = start;
+    while (head < tail) {
+      const current = queue[head++];
+      if (!midtone[current] || density[current] === 0) touchesPaper = true;
+      const x = current % w;
+      const y = Math.floor(current / w);
+      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+        if (!dx && !dy) continue;
+        const xx = x + dx;
+        const yy = y + dy;
+        if (xx < 0 || yy < 0 || xx >= w || yy >= h) continue;
+        const next = yy * w + xx;
+        if (!candidate[next]) continue;
+        candidate[next] = 0;
+        queue[tail++] = next;
+      }
+    }
+    if (!touchesPaper) continue;
+    for (let i = 0; i < tail; i++) {
+      const pixel = queue[i];
+      if (!midtone[pixel] || density[pixel] <= 0) continue;
+      density[pixel] = 0;
+      midtone[pixel] = 0;
+    }
+  }
+}
+
 function promoteThinFeatures(large: Uint8Array, seeds: Uint8Array, growthEligible: Uint8Array, w: number, h: number, mmPerPx: number): Uint8Array {
   const n = w * h;
   const eligible = new Uint8Array(n);
@@ -1661,6 +1701,7 @@ function mangaFilter(data: Uint8Array, w: number, h: number, mmPerPx: number, f:
     density[i] = hatchCoverage.density[i];
     midtone[i] = hatchCoverage.density[i] > 0 ? 1 : 0;
   }
+  paperConnectedLightShading(density, midtone, lum01, gradientLocal, opaque, large, largeTone, strokes, promotedInk, softInk, softRamp, w, h);
 
   const target = { mmPerPx, toMm: (x: number, y: number): [number, number] => [(x + 0.5) * mmPerPx, (y + 0.5) * mmPerPx] };
   const sampler = makeToneSampler({ density: 0, lpi, angle, dot: "round", grain: 0.08, invert: false, offset: [0, 0], seed }, target, (xm, ym) => {
