@@ -945,8 +945,9 @@ export class RasterBackend {
       const dd = od.data;
       let curDensity = 0;
       let curGradient = false;
+      const screenLpi = (25.4 / field.lpi) / outputMmPerPx < 4 ? Math.min(field.lpi, 25.4 / (outputMmPerPx * 4)) : field.lpi;
       const sampler = makeToneSampler(
-        { density: 0, lpi: field.lpi, angle: field.angle, dot: "round", grain: 0.08, invert: false, offset: [0, 0], seed: field.seed },
+        { density: 0, lpi: screenLpi, angle: field.angle, dot: "round", grain: 0.08, invert: false, offset: [0, 0], seed: field.seed },
         this.target(dev, bandR),
         () => curDensity,
         field.gradientPixels ? () => curGradient : undefined,
