@@ -421,6 +421,57 @@ describe("manga finish filter", () => {
     for (let x = 22; x < 78; x++) expect(out.data[(40 * width + x) * 4]).toBe(0);
   });
 
+  it("keeps a thin grey line black without promoting its broad grey neighbour", async () => {
+    const width = 100;
+    const height = 80;
+    const data = new Uint8Array(width * height * 4);
+    for (let i = 0; i < width * height; i++) {
+      data[i * 4] = data[i * 4 + 1] = data[i * 4 + 2] = 255;
+      data[i * 4 + 3] = 255;
+    }
+    for (let y = 20; y < 60; y++) for (let x = 30; x < 70; x++) {
+      const i = (y * width + x) * 4;
+      data[i] = data[i + 1] = data[i + 2] = 115;
+    }
+    for (let x = 10; x < 30; x++) {
+      const i = (40 * width + x) * 4;
+      data[i] = data[i + 1] = data[i + 2] = 115;
+    }
+    const out = await applyFilters({ data, width, height }, [{ name: "manga", args: [], opts: { line: 0.3, beta: 0.15, paper: 0.15, lpi: 30, seed: 9 } }], 0.05);
+    for (let x = 12; x < 30; x++) expect(out.data[(40 * width + x) * 4]).toBe(0);
+    let black = 0;
+    for (let y = 28; y < 52; y++) for (let x = 38; x < 62; x++) if (out.data[(y * width + x) * 4] === 0) black++;
+    expect(black / (24 * 24)).toBeGreaterThan(0.1);
+    expect(black / (24 * 24)).toBeLessThan(0.85);
+  });
+
+  it("tones a soft lighter cone inside a dark field below the surrounding coverage", async () => {
+    const width = 120;
+    const height = 100;
+    const data = new Uint8Array(width * height * 4);
+    for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
+      const progress = Math.max(0, Math.min(1, (y - 12) / 72));
+      const halfWidth = 3 + progress * 42;
+      const edge = Math.max(0, Math.min(1, (halfWidth - Math.abs(x - width / 2) + 5) / 10));
+      const along = Math.max(0, Math.min(1, (y - 8) / 10)) * Math.max(0, Math.min(1, (92 - y) / 10));
+      const lum = 0.06 + edge * along * (0.35 + 0.08 * (1 - progress));
+      const value = Math.round(lum * 255);
+      const i = (y * width + x) * 4;
+      data[i] = data[i + 1] = data[i + 2] = value;
+      data[i + 3] = 255;
+    }
+    const out = await applyFilters({ data, width, height }, [{ name: "manga", args: [], opts: { line: 0.3, beta: 0.15, paper: 0.15, lpi: 30, seed: 9 } }], 0.05);
+    const blackFraction = (x0: number, y0: number, x1: number, y1: number) => {
+      let black = 0;
+      for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) if (out.data[(y * width + x) * 4] === 0) black++;
+      return black / ((x1 - x0) * (y1 - y0));
+    };
+    const cone = blackFraction(55, 48, 65, 58);
+    const field = blackFraction(8, 48, 18, 58);
+    expect(cone).toBeLessThan(0.85);
+    expect(cone).toBeLessThan(field - 0.1);
+  });
+
   it("leaves low-contrast soft hatching on white as paper", async () => {
     const width = 100;
     const height = 80;

@@ -775,26 +775,30 @@ function promoteThinFeatures(lum: Float32Array, large: Uint8Array, seeds: Uint8A
   const n = w * h;
   const eligible = new Uint8Array(n);
   for (let i = 0; i < n; i++) if (!large[i] && lum[i] >= line && lum[i] < 0.6) eligible[i] = 1;
-  const distance = distanceSquared(eligible, w, h);
-  const labels = new Int32Array(n).fill(-1);
-  const stack = new Int32Array(n);
-  const members: number[] = [];
-  const promoted = new Uint8Array(n);
+  const outside = new Uint8Array(n);
+  for (let i = 0; i < n; i++) outside[i] = eligible[i] ? 0 : 1;
+  for (let x = 0; x < w; x++) {
+    outside[x] = 1;
+    outside[(h - 1) * w + x] = 1;
+  }
+  for (let y = 0; y < h; y++) {
+    outside[y * w] = 1;
+    outside[y * w + w - 1] = 1;
+  }
+  const distance = distanceSquared(outside, w, h);
   const maxLineWidth = Math.ceil(0.22 / mmPerPx) + 2;
-  let label = 0;
+  const maxRadiusSquared = ((maxLineWidth + 1) / 2) ** 2;
+  const visited = new Uint8Array(n);
+  const stack = new Int32Array(n);
+  const promoted = new Uint8Array(n);
   for (let start = 0; start < n; start++) {
-    if (!eligible[start] || labels[start] >= 0) continue;
+    if (!eligible[start] || !seeds[start] || visited[start] || distance[start] > maxRadiusSquared) continue;
     let top = 0;
-    let hasSeed = false;
-    let maxDistance = 0;
-    labels[start] = label;
+    visited[start] = 1;
+    promoted[start] = 1;
     stack[top++] = start;
-    members.length = 0;
     while (top) {
       const cur = stack[--top];
-      members.push(cur);
-      hasSeed ||= seeds[cur] === 1;
-      maxDistance = Math.max(maxDistance, distance[cur]);
       const x = cur % w;
       const y = Math.floor(cur / w);
       for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
@@ -803,13 +807,12 @@ function promoteThinFeatures(lum: Float32Array, large: Uint8Array, seeds: Uint8A
         const yy = y + dy;
         if (xx < 0 || yy < 0 || xx >= w || yy >= h) continue;
         const ni = yy * w + xx;
-        if (!eligible[ni] || labels[ni] >= 0) continue;
-        labels[ni] = label;
+        if (!eligible[ni] || visited[ni] || distance[ni] > maxRadiusSquared) continue;
+        visited[ni] = 1;
+        promoted[ni] = 1;
         stack[top++] = ni;
       }
     }
-    if (hasSeed && 2 * Math.sqrt(maxDistance) - 1 <= maxLineWidth) for (const i of members) promoted[i] = 1;
-    label++;
   }
   return promoted;
 }
