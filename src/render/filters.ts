@@ -397,6 +397,60 @@ function smoothDensity(lum01: Float32Array, data: Uint8Array, w: number, h: numb
   return out;
 }
 
+/** separable moving average used to measure broad luminance ramps without texture noise */
+function boxMean(src: Float32Array, w: number, h: number, radius: number): Float32Array {
+  const tmp = new Float32Array(w * h);
+  const out = new Float32Array(w * h);
+  for (let y = 0; y < h; y++) {
+    const row = y * w;
+    let sum = 0;
+    let count = 0;
+    for (let x = 0; x <= Math.min(w - 1, radius); x++) {
+      sum += src[row + x];
+      count++;
+    }
+    for (let x = 0; x < w; x++) {
+      if (x) {
+        const add = x + radius;
+        if (add < w) {
+          sum += src[row + add];
+          count++;
+        }
+        const remove = x - radius - 1;
+        if (remove >= 0) {
+          sum -= src[row + remove];
+          count--;
+        }
+      }
+      tmp[row + x] = sum / count;
+    }
+  }
+  for (let x = 0; x < w; x++) {
+    let sum = 0;
+    let count = 0;
+    for (let y = 0; y <= Math.min(h - 1, radius); y++) {
+      sum += tmp[y * w + x];
+      count++;
+    }
+    for (let y = 0; y < h; y++) {
+      if (y) {
+        const add = y + radius;
+        if (add < h) {
+          sum += tmp[add * w + x];
+          count++;
+        }
+        const remove = y - radius - 1;
+        if (remove >= 0) {
+          sum -= tmp[remove * w + x];
+          count--;
+        }
+      }
+      out[y * w + x] = sum / count;
+    }
+  }
+  return out;
+}
+
 /** replace tiny same-density midtone islands by the dominant neighbouring density */
 function removeToneIslands(density: Float32Array, midtone: Uint8Array, w: number, h: number, mmPerPx: number) {
   const n = w * h;
@@ -668,6 +722,18 @@ function mangaFilter(data: Uint8Array, w: number, h: number, mmPerPx: number, f:
   const gradientLocal = new Float32Array(n);
   slidingExtrema(gradient, w, h, tophatRadius, true, true, gradientWide);
   slidingExtrema(gradientWide, w, h, tophatRadius, false, true, gradientLocal);
+  const softLum = boxMean(lum01, w, h, tophatRadius);
+  const softRamp = new Uint8Array(n);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const i = y * w + x;
+    const xa = Math.max(0, x - tophatRadius);
+    const xb = Math.min(w - 1, x + tophatRadius);
+    const ya = Math.max(0, y - tophatRadius);
+    const yb = Math.min(h - 1, y + tophatRadius);
+    const gx = xb > xa ? Math.abs(softLum[y * w + xb] - softLum[y * w + xa]) / ((xb - xa) * mmPerPx) : 0;
+    const gy = yb > ya ? Math.abs(softLum[yb * w + x] - softLum[ya * w + x]) / ((yb - ya) * mmPerPx) : 0;
+    if (softLum[i] >= 0.1 && Math.max(gx, gy) >= 0.015 && gradientLocal[i] < 0.08) softRamp[i] = 1;
+  }
   const strokes = new Uint8Array(n);
   for (let i = 0; i < n; i++) {
     if (!dark[i] || !lines[i]) continue;
@@ -737,7 +803,12 @@ function mangaFilter(data: Uint8Array, w: number, h: number, mmPerPx: number, f:
       continue;
     }
     if (dark[i] || strokes[i]) {
-      density[i] = 1;
+      if (!strokes[i] && softRamp[i] && rimDistance[i] > rimSq) {
+        const cap = betaTone === "gradient" ? 0.8 : betaTone;
+        density[i] = Math.min(cap, quantize(1 - softLum[i]));
+      } else {
+        density[i] = 1;
+      }
       continue;
     }
     let d = smooth[i];

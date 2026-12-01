@@ -268,6 +268,33 @@ describe("manga finish filter", () => {
     expect(ramp).toBeLessThan(0.9);
   });
 
+  it("screens a smooth dark glow without a black or white ring", async () => {
+    const width = 120;
+    const height = 80;
+    const data = new Uint8Array(width * height * 4);
+    for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
+      const i = (y * width + x) * 4;
+      const radius = Math.hypot(x - 60, y - 40);
+      const shade = Math.max(0, 255 * (1 - radius / 40));
+      data[i] = data[i + 1] = data[i + 2] = shade;
+      data[i + 3] = 255;
+    }
+    const out = await applyFilters({ data, width, height }, [{ name: "manga", args: [], opts: { betaMinSize: 1, lpi: 30, seed: 9 } }], 0.05);
+    const blackRatio = (from: number, to: number) => {
+      let black = 0;
+      let count = 0;
+      for (let y = 2; y < height - 2; y++) for (let x = 15; x < width - 15; x++) {
+        const radius = Math.hypot(x - 60, y - 40);
+        if (radius < from || radius >= to) continue;
+        if (out.data[(y * width + x) * 4] === 0) black++;
+        count++;
+      }
+      return black / count;
+    };
+    expect(blackRatio(5, 15)).toBeLessThan(0.7);
+    expect(blackRatio(15, 25)).toBeGreaterThan(0.2);
+  });
+
   it("keeps light paper and skin-tone shading free of dots by default", async () => {
     const width = 20;
     const height = 20;
