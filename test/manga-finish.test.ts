@@ -321,6 +321,58 @@ describe("manga finish filter", () => {
     expect(blackRatio(15, 25)).toBeGreaterThan(0.2);
   });
 
+  it("clears isolated dots from a small soft blush patch", async () => {
+    const width = 120;
+    const height = 80;
+    const data = new Uint8Array(width * height * 4);
+    for (let i = 0; i < width * height; i++) {
+      data[i * 4] = data[i * 4 + 1] = data[i * 4 + 2] = 220;
+      data[i * 4 + 3] = 255;
+    }
+    for (let y = 34; y < 46; y++) for (let x = 54; x < 66; x++) {
+      const radius = Math.hypot(x - 60, y - 40);
+      let shade = Math.round(220 - 80 * Math.max(0, 1 - radius / 5));
+      if (radius < 5 && (x - 54) % 4 === 0) shade = Math.min(shade, 180);
+      const i = (y * width + x) * 4;
+      data[i] = data[i + 1] = data[i + 2] = shade;
+    }
+    const out = await applyFilters({ data, width, height }, [{ name: "manga", args: [], opts: { paper: 0.15, lpi: 30, seed: 9 } }], 0.05);
+    let black = 0;
+    for (let y = 34; y < 46; y++) for (let x = 54; x < 66; x++) if (out.data[(y * width + x) * 4] === 0) black++;
+    expect(black).toBe(0);
+  });
+
+  it("clears small soft hatch strokes while keeping compact black marks", async () => {
+    const width = 120;
+    const height = 80;
+    const data = new Uint8Array(width * height * 4);
+    for (let i = 0; i < width * height; i++) {
+      data[i * 4] = data[i * 4 + 1] = data[i * 4 + 2] = 240;
+      data[i * 4 + 3] = 255;
+    }
+    for (let x = 25; x <= 60; x += 5) for (let y = 25; y < 55; y++) {
+      const i = (y * width + x) * 4;
+      data[i] = data[i + 1] = data[i + 2] = 0;
+    }
+    for (let y = 35; y <= 45; y++) for (let x = 86; x <= 94; x++) {
+      const ex = (x - 90) / 4;
+      const ey = (y - 40) / 5;
+      if (ex * ex + ey * ey <= 1) {
+        const i = (y * width + x) * 4;
+        data[i] = data[i + 1] = data[i + 2] = 0;
+      }
+    }
+    const out = await applyFilters({ data, width, height }, [{ name: "manga", args: [], opts: { paper: 0.15, lpi: 30 } }], 0.05);
+    for (let x = 25; x <= 60; x += 5) for (let y = 25; y < 55; y++) {
+      expect(out.data[(y * width + x) * 4]).toBe(255);
+    }
+    for (let y = 35; y <= 45; y++) for (let x = 86; x <= 94; x++) {
+      const ex = (x - 90) / 4;
+      const ey = (y - 40) / 5;
+      if (ex * ex + ey * ey <= 1) expect(out.data[(y * width + x) * 4]).toBe(0);
+    }
+  });
+
   it("keeps light paper and skin-tone shading free of dots by default", async () => {
     const width = 20;
     const height = 20;

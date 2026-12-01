@@ -451,14 +451,16 @@ function boxMean(src: Float32Array, w: number, h: number, radius: number): Float
   return out;
 }
 
-/** replace tiny same-density midtone islands by the dominant neighbouring density */
-function removeToneIslands(density: Float32Array, midtone: Uint8Array, w: number, h: number, mmPerPx: number) {
+/** remove tiny isolated soft-source tone islands or absorb them into neighbours */
+function removeToneIslands(density: Float32Array, midtone: Uint8Array, large: Uint8Array, strokes: Uint8Array, sourceSoft: Float32Array, w: number, h: number, mmPerPx: number) {
   const n = w * h;
-  const minPixels = Math.max(4, Math.ceil(1 / (mmPerPx * mmPerPx)));
+  const minPixels = Math.max(4, Math.ceil(0.5 / (mmPerPx * mmPerPx)));
   const comp = new Int32Array(n).fill(-1);
   const stack = new Int32Array(n);
   const areas: number[] = [];
   const values: number[] = [];
+  const sourceSums: number[] = [];
+  const touchesContour: boolean[] = [];
   const votes: Map<number, number>[] = [];
   for (let start = 0; start < n; start++) {
     if (!midtone[start] || comp[start] >= 0) continue;
@@ -466,6 +468,8 @@ function removeToneIslands(density: Float32Array, midtone: Uint8Array, w: number
     const dv = density[start];
     areas.push(0);
     values.push(dv);
+    sourceSums.push(0);
+    touchesContour.push(false);
     votes.push(new Map());
     let top = 0;
     comp[start] = label;
@@ -475,6 +479,7 @@ function removeToneIslands(density: Float32Array, midtone: Uint8Array, w: number
       const cx = cur % w;
       const cy = Math.floor(cur / w);
       areas[label]++;
+      sourceSums[label] += sourceSoft[cur];
       for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
         if (!dx && !dy) continue;
         const x = cx + dx;
@@ -491,6 +496,7 @@ function removeToneIslands(density: Float32Array, midtone: Uint8Array, w: number
             stack[top++] = ni;
           }
         } else {
+          if (large[ni] || strokes[ni]) touchesContour[label] = true;
           const nv = density[ni];
           const vote = votes[label];
           vote.set(nv, (vote.get(nv) ?? 0) + 1);
@@ -500,7 +506,12 @@ function removeToneIslands(density: Float32Array, midtone: Uint8Array, w: number
   }
   const replace = new Float32Array(areas.length).fill(-1);
   for (let label = 0; label < areas.length; label++) {
-    if (!values[label] || areas[label] >= minPixels) continue;
+    const lightTone = values[label] <= 0.31;
+    if (!values[label] || areas[label] >= minPixels || touchesContour[label]) continue;
+    if (lightTone || sourceSums[label] / areas[label] >= 0.68) {
+      replace[label] = 0;
+      continue;
+    }
     let best = 0;
     let bestCount = -1;
     for (const [value, count] of votes[label]) {
@@ -515,6 +526,66 @@ function removeToneIslands(density: Float32Array, midtone: Uint8Array, w: number
     const c = comp[i];
     if (c >= 0 && replace[c] >= 0) density[i] = replace[c];
   }
+}
+
+function softInkIslands(lines: Uint8Array, large: Uint8Array, sourceSoft: Float32Array, w: number, h: number, mmPerPx: number, isKept: (x: number, y: number) => boolean, out: Uint8Array) {
+  const n = w * h;
+  out.fill(0);
+  const comp = new Int32Array(n).fill(-1);
+  const stack = new Int32Array(n);
+  const areas: number[] = [];
+  const sourceSums: number[] = [];
+  const minX: number[] = [];
+  const minY: number[] = [];
+  const maxX: number[] = [];
+  const maxY: number[] = [];
+  const protectedComp: boolean[] = [];
+  for (let start = 0; start < n; start++) {
+    if (!lines[start] || comp[start] >= 0) continue;
+    const label = areas.length;
+    areas.push(0);
+    sourceSums.push(0);
+    minX.push(w);
+    minY.push(h);
+    maxX.push(-1);
+    maxY.push(-1);
+    protectedComp.push(false);
+    let top = 0;
+    comp[start] = label;
+    stack[top++] = start;
+    while (top) {
+      const cur = stack[--top];
+      const x = cur % w;
+      const y = Math.floor(cur / w);
+      areas[label]++;
+      sourceSums[label] += sourceSoft[cur];
+      minX[label] = Math.min(minX[label], x);
+      minY[label] = Math.min(minY[label], y);
+      maxX[label] = Math.max(maxX[label], x);
+      maxY[label] = Math.max(maxY[label], y);
+      if (large[cur] || isKept(x, y)) protectedComp[label] = true;
+      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+        if (!dx && !dy) continue;
+        const xx = x + dx;
+        const yy = y + dy;
+        if (xx < 0 || yy < 0 || xx >= w || yy >= h) continue;
+        const ni = yy * w + xx;
+        if (!lines[ni] || comp[ni] >= 0) continue;
+        comp[ni] = label;
+        stack[top++] = ni;
+      }
+    }
+  }
+  const remove = new Uint8Array(areas.length);
+  const maxArea = 0.5;
+  for (let label = 0; label < areas.length; label++) {
+    if (protectedComp[label] || areas[label] * mmPerPx * mmPerPx >= maxArea) continue;
+    const width = maxX[label] - minX[label] + 1;
+    const height = maxY[label] - minY[label] + 1;
+    if (Math.max(width, height) / Math.min(width, height) < 2.5 || sourceSums[label] / areas[label] < 0.68) continue;
+    remove[label] = 1;
+  }
+  for (let i = 0; i < n; i++) if (comp[i] >= 0 && remove[comp[i]]) out[i] = 1;
 }
 
 /** per-component vertical gradient density (0.8 at the top to 0.4 at the bottom) */
@@ -612,7 +683,7 @@ function mangaPaperCutoff(histogram: Uint32Array, visible: number): number {
   if (highlights < visible * 0.45) return baseline;
   const highKey = clamp01((white / visible - 0.4) / 0.08);
   const cast = clamp01((250 - whitePoint) / 30);
-  return baseline + 0.1 * Math.max(highKey, cast);
+  return baseline + 0.2 * Math.max(highKey, cast);
 }
 
 function mangaFilter(data: Uint8Array, w: number, h: number, mmPerPx: number, f: ImageFilter, len: LenFn, image?: MangaFilterContext) {
@@ -770,6 +841,8 @@ function mangaFilter(data: Uint8Array, w: number, h: number, mmPerPx: number, f:
     for (const [xa, ya, xb, yb] of keepRects) if (x >= xa && x < xb && y >= ya && y < yb) return true;
     return false;
   };
+  const softInk = closedLines;
+  softInkIslands(lines, large, softLum, w, h, mmPerPx, inKeep, softInk);
 
   const toneSteps = [...new Set([0, ...tones])].sort((a, b) => a - b);
   const boundaries: number[] = [];
@@ -796,6 +869,10 @@ function mangaFilter(data: Uint8Array, w: number, h: number, mmPerPx: number, f:
     if (!alpha) continue;
     if (large[i] && inKeep(x, y)) {
       density[i] = 1;
+      continue;
+    }
+    if (softInk[i]) {
+      density[i] = 0;
       continue;
     }
     if (large[i] && rimDistance[i] > rimSq && !strokes[i]) {
@@ -826,7 +903,7 @@ function mangaFilter(data: Uint8Array, w: number, h: number, mmPerPx: number, f:
     density[i] = d < paper ? 0 : quantize(d);
     midtone[i] = 1;
   }
-  removeToneIslands(density, midtone, w, h, mmPerPx);
+  removeToneIslands(density, midtone, large, strokes, softLum, w, h, mmPerPx);
 
   const target = { mmPerPx, toMm: (x: number, y: number): [number, number] => [(x + 0.5) * mmPerPx, (y + 0.5) * mmPerPx] };
   const sampler = makeToneSampler({ density: 0, lpi, angle, dot: "round", grain: 0.08, invert: false, offset: [0, 0], seed }, target, (xm, ym) => {
@@ -842,6 +919,7 @@ function mangaFilter(data: Uint8Array, w: number, h: number, mmPerPx: number, f:
     const threshold = 1 - grain * 0.7;
     for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
       const i = y * w + x;
+      if (softInk[i]) continue;
       if (large[i] && inKeep(x, y)) continue;
       const v0 = before[i];
       let edge = false;
@@ -867,7 +945,7 @@ function mangaFilter(data: Uint8Array, w: number, h: number, mmPerPx: number, f:
   }
 
   for (let i = 0; i < n; i++) {
-    const v = strokes[i] || ink[i] ? 0 : 255;
+    const v = (strokes[i] && !softInk[i]) || ink[i] ? 0 : 255;
     const j = i * 4;
     data[j] = data[j + 1] = data[j + 2] = v;
   }
