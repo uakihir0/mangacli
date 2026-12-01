@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import polygonClipping from "polygon-clipping";
+import sharp from "sharp";
 import { createRenderer } from "../src/api.js";
 import { DiagnosticBag } from "../src/core/diagnostics.js";
 import { flattenPath, polygonArea } from "../src/geom/path.js";
@@ -11,20 +12,24 @@ function paths(node: Node, id: string): PathNode[] {
   if (node.kind === "group") return node.children.flatMap(n => paths(n, id));
   return node.kind === "path" && node.tag?.elementId === id ? [node] : [];
 }
-async function scene(tail = "to: [90mm, 35mm]", obstacle = "52.5mm, 35mm", as = "say", first = false, pageLayer = false, neighborSize = "4mm, 4mm", sourceProps = "") {
-  const source = `- { balloon: "", id: source, as: ${as}, hand: clean, ${sourceProps} size: [20mm, 20mm], at: [40mm, 35mm], tail: { ${tail} } }`;
+async function scene(tail = "to: [90mm, 35mm]", obstacle = "52.5mm, 35mm", as = "say", first = false, pageLayer = false, neighborSize = "4mm, 4mm", sourceProps = "", mouth?: [number, number]) {
+  const source = `- { balloon: "", id: source, as: ${as}, hand: clean, ${sourceProps} size: [20mm, 20mm], at: [40mm, 35mm]${mouth ? ", who: hero" : ""}${tail ? `, tail: { ${tail} }` : ""} }`;
   const neighbor = `- { balloon: "", id: neighbor, hand: clean, size: [${neighborSize}], minSize: [0mm, 0mm], padding: 0mm, at: [${obstacle}], tail: none }`;
-  const layers = (first ? [neighbor, source] : [source, neighbor]).map(s => `${pageLayer ? "      " : "          "}${s}`).join("\n");
+  const figure = '- { image: art, at: [0mm, 0mm], anchor: top-left, size: [160mm, 80mm], fit: fill }';
+  const layers = [...(mouth ? [figure] : []), ...(first ? [neighbor, source] : [source, neighbor])].map(s => `${pageLayer ? "      " : "          "}${s}`).join("\n");
   const yaml = `mangacli: 1
 page: { size: [160mm, 80mm], bleed: 0mm }
+${mouth ? `assets: { art: { src: art.png, character: hero, anchors: { mouth: [${mouth.join(", ")}] } } }` : ""}
 pages:
   - ${pageLayer ? "layers:" : "panels:\n      - layers:"}
 ${layers}
 `;
-  const result = await renderer.render({ yaml, filename: "/v/tail-avoid.yaml" }, { layoutOnly: true, keepLists: true });
+  const art = mouth ? await sharp({ create: { width: 160, height: 80, channels: 3, background: "white" } }).png().toBuffer() : undefined;
+  const result = await renderer.render({ yaml, filename: "/v/tail-avoid.yaml" }, { layoutOnly: true, keepLists: true, ...(art && { assets: { art }, editInfo: true }) });
   expect(result.diagnostics.filter(d => d.severity === "error")).toEqual([]);
   const root = result.lists![0].root;
-  return { source: paths(root, "source"), neighbor: paths(root, "neighbor"), warnings: result.diagnostics.filter(d => d.code === "BALLOON_TAIL_CROSSES") };
+  const edit = result.layout[0].elements.find(e => e.id === "source")?.edit;
+  return { source: paths(root, "source"), neighbor: paths(root, "neighbor"), edit, warnings: result.diagnostics.filter(d => d.code === "BALLOON_TAIL_CROSSES" || d.code === "BALLOON_TAIL_NO_SPEAKER_ROUTE") };
 }
 function overlap(source: PathNode[], neighbor: PathNode[]): number {
   const fills = (nodes: PathNode[]) => nodes.filter(n => n.tag?.role === "fill").flatMap(n => flattenPath(n.path).filter(p => p.closed).map(p => [p.pts.map(q => [q.x, q.y] as [number, number])]));
@@ -36,6 +41,27 @@ function overlap(source: PathNode[], neighbor: PathNode[]): number {
 }
 
 describe("tail avoidance", () => {
+  it("warns rather than switching to an unobstructed tail that points away from its speaker", async () => {
+    const original = await scene("", "100mm, 65mm", "say", false, false, "10mm, 13mm", "", [51, 35]);
+    const blocked = await scene("", "54mm, 35mm", "say", false, false, "10mm, 13mm", "", [51, 35]);
+    expect(overlap(original.source, blocked.neighbor)).toBeGreaterThan(0.1);
+    expect(blocked.source).toEqual(original.source);
+    expect(blocked.warnings).toContainEqual(expect.objectContaining({ severity: "warning", elementId: "source" }));
+  });
+
+  it("retries an away-facing default root and omits the tail with a warning if no route fits", async () => {
+    const none = await scene("kind: none", "100mm, 65mm", "say", false, false, "40mm, 40mm", "", [40, 24]);
+    const routed = await scene("", "100mm, 65mm", "say", false, false, "40mm, 40mm", "", [40, 24]);
+    const blocked = await scene("", "40mm, 35mm", "say", false, false, "40mm, 40mm", "", [40, 24]);
+    const { frame, tails } = routed.edit!;
+    const { root, tip } = tails![0];
+    const mouth = { x: frame.x + 40, y: frame.y + 24 };
+    expect((tip.x - root.x) * (mouth.x - root.x) + (tip.y - root.y) * (mouth.y - root.y)).toBeGreaterThan(0);
+    expect(routed.warnings).toEqual([]);
+    expect(blocked.source).toEqual(none.source);
+    expect(blocked.warnings).toContainEqual(expect.objectContaining({ code: "BALLOON_TAIL_NO_SPEAKER_ROUTE", severity: "warning", elementId: "source" }));
+  });
+
   it("routes a negative direction whose alternative root rounds to zero", async () => {
     const original = await scene("direction: -15deg", "100mm, 65mm");
     const routed = await scene("direction: -15deg", "52mm, 32mm");
