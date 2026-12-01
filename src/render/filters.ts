@@ -288,11 +288,8 @@ function largeBetaMask(core: Uint8Array, lines: Uint8Array, w: number, h: number
   const clearance = distanceSquared(outside, w, h);
   const radius = size / 2;
   const rr = radius * radius;
-  // Seed thick cores by erosion. Thin necks disappear at this stage, so hair
-  // spikes, small drips and strokes do not merge into the compact mass they
-  // merely touch. The seeds are then grown back through the original dark
-  // mask by nearest-neighbour flood fill, partitioning those thin connections
-  // instead of erasing the accepted shape's own outline.
+  // Seed thick cores by erosion, grow their labels through the candidate mask,
+  // and keep only pixels that still meet the local-width threshold.
   const cutSq = cutRadius * cutRadius;
   const owner = new Int32Array(n).fill(-1);
   const queue = new Int32Array(n);
@@ -363,7 +360,7 @@ function largeBetaMask(core: Uint8Array, lines: Uint8Array, w: number, h: number
   const coreNeed = minArea * 0.5;
   const accepted = areas.map((area, i) => area >= minArea && solid[i] >= coreNeed && ink[i] / area >= 0.05 && convexities[i] >= 0.38);
   const out = new Uint8Array(n);
-  for (let i = 0; i < n; i++) if (owner[i] >= 0 && accepted[owner[i]]) out[i] = 1;
+  for (let i = 0; i < n; i++) if (owner[i] >= 0 && accepted[owner[i]] && clearance[i] >= cutSq) out[i] = 1;
 
   return { mask: out, clearance };
 }
@@ -764,7 +761,7 @@ function mangaFilter(data: Uint8Array, w: number, h: number, mmPerPx: number, f:
   const closedGray = grayClosing(closeInput, w, h, closeRadius);
   const closedLines = new Uint8Array(n);
   for (let i = 0; i < n; i++) closedLines[i] = closedGray[i] >= 0.5 ? 1 : 0;
-  const betaMask = largeBetaMask(dark, closedLines, w, h, betaSize, Math.max(2.1, 0.12 / mmPerPx));
+  const betaMask = largeBetaMask(dark, closedLines, w, h, betaSize, Math.max(2.1, 0.25 / mmPerPx));
   const large = betaMask.mask;
   for (let i = 0; i < n; i++) if (!lines[i]) large[i] = 0;
   const grad = betaTone === "gradient" ? betaGradient(large, w, h) : null;

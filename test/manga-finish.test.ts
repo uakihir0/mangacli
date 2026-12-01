@@ -163,6 +163,41 @@ describe("manga finish filter", () => {
     for (const cx of [22, 38, 54, 70, 86]) for (const y of [2, 12, 24]) expect(out.data[(y * out.width + cx) * 4]).toBe(0);
   });
 
+  it("keeps spiky black hair solid when it touches a large dark-grey mass", async () => {
+    const width = 300;
+    const height = 240;
+    const data = new Uint8Array(width * height * 4);
+    for (let i = 0; i < width * height; i++) {
+      data[i * 4] = data[i * 4 + 1] = data[i * 4 + 2] = 255;
+      data[i * 4 + 3] = 255;
+    }
+    for (let y = 80; y < 210; y++) for (let x = 50; x < 250; x++) {
+      const i = (y * width + x) * 4;
+      data[i] = data[i + 1] = data[i + 2] = 60;
+    }
+    for (let y = 75; y < 80; y++) for (let x = 80; x < 220; x++) {
+      const i = (y * width + x) * 4;
+      data[i] = data[i + 1] = data[i + 2] = 0;
+    }
+    const centers = [90, 115, 140, 165, 190, 215];
+    for (const cx of centers) for (let y = 45; y < 75; y++) for (let dx = -2; dx <= 2; dx++) {
+      const i = (y * width + cx + dx) * 4;
+      data[i] = data[i + 1] = data[i + 2] = 0;
+    }
+    const out = await applyFilters({ data, width, height }, [{ name: "manga", args: [], opts: { beta: 0.25, betaMinSize: 1, betaTone: 0.7, lpi: 30, seed: 9 } }], 0.05);
+    for (const cx of centers) for (let y = 45; y < 80; y++) for (let dx = -2; dx <= 2; dx++) {
+      expect(out.data[(y * width + cx + dx) * 4]).toBe(0);
+    }
+    let black = 0;
+    let count = 0;
+    for (let y = 110; y < 180; y++) for (let x = 90; x < 210; x++) {
+      if (out.data[(y * width + x) * 4] === 0) black++;
+      count++;
+    }
+    expect(black / count).toBeGreaterThan(0.4);
+    expect(black / count).toBeLessThan(0.95);
+  });
+
   it("keeps thin strokes attached to a toned beta mass fully black", async () => {
     const px = sourcePixels();
     for (let y = 30; y <= 32; y++) for (let x = 40; x < 90; x++) {
