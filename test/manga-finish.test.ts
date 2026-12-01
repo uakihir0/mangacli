@@ -248,7 +248,7 @@ describe("manga finish filter", () => {
 
   it("keeps large beta solid black inside keepBeta regions and rects", async () => {
     const context = { sourceRect: { x: 0, y: 0, w: 120, h: 80 }, regions: { hair: [5, 10, 35, 60] as [number, number, number, number] } };
-    for (const keepBeta of [["hair"], [[5, 10, 35, 60]]]) {
+    for (const keepBeta of ["hair", ["hair"], [[5, 10, 35, 60]]]) {
       const out = await applyFilters(sourcePixels(), [{ ...mangaFilter, opts: { ...mangaOpts, keepBeta } }], 0.05, context);
       for (let y = 20; y <= 50; y++) for (let x = 10; x <= 30; x++) expect(out.data[(y * out.width + x) * 4]).toBe(0);
     }

@@ -819,13 +819,14 @@ function promoteThinFeatures(lum: Float32Array, large: Uint8Array, seeds: Uint8A
 
 function regionMask(entries: unknown, image: MangaFilterContext | undefined, w: number, h: number): Uint8Array {
   const mask = new Uint8Array(w * h);
-  if (!Array.isArray(entries) || !entries.length) return mask;
+  const list = entries == null ? [] : Array.isArray(entries) ? entries : [entries];
+  if (!list.length) return mask;
   const source = image?.sourceRect;
   const sx = source ? w / Math.max(1e-9, source.w) : 1;
   const sy = source ? h / Math.max(1e-9, source.h) : 1;
   const ox = source?.x ?? 0;
   const oy = source?.y ?? 0;
-  for (const entry of entries) {
+  for (const entry of list) {
     const rect = typeof entry === "string" ? image?.regions?.[entry] : entry;
     if (!Array.isArray(rect)) continue;
     if (rect.length >= 4 && !Array.isArray(rect[0])) {
