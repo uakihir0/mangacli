@@ -1866,12 +1866,7 @@ function mangaFilter(data: Uint8Array, w: number, h: number, mmPerPx: number, f:
     }
     if (dark[i] || strokes[i]) {
       if (!strokes[i] && softRamp[i] && rimDistance[i] > rimSq) {
-        const cap = regionTone && regionTone.mask[i]
-          ? regionTone.density[i]
-          : betaTone === "gradient"
-            ? 0.8
-            : betaTone;
-        density[i] = Math.min(cap, quantize(1 - softLum[i]));
+        density[i] = Math.min(betaTone === "gradient" ? 0.8 : betaTone, quantize(1 - softLum[i]));
       } else {
         density[i] = 1;
       }
