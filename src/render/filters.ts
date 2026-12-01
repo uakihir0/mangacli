@@ -924,11 +924,11 @@ function paperPromotionMask(lum: Float32Array, opaque: Uint8Array, paper: Uint8A
   const eligible = new Uint8Array(n);
   const seeds = new Uint8Array(n);
   for (let i = 0; i < n; i++) {
-    if (!paper[i] || !opaque[i] || large[i]) continue;
+    if (!opaque[i] || large[i]) continue;
     if (lum[i] < line) {
-      eligible[i] = 1;
       seeds[i] = 1;
-    } else if (lum[i] < 0.8 && closing[i] - lum[i] >= 0.2) {
+      if (paper[i]) eligible[i] = 1;
+    } else if (paper[i] && lum[i] < 0.8 && closing[i] - lum[i] >= 0.2) {
       eligible[i] = 1;
     }
   }
@@ -956,7 +956,7 @@ function paperPromotionMask(lum: Float32Array, opaque: Uint8Array, paper: Uint8A
     queue[tail++] = start;
     while (head < tail) {
       const i = queue[head++];
-      promoted[i] = 1;
+      if (eligible[i]) promoted[i] = 1;
       const x = i % w;
       const y = Math.floor(i / w);
       for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {

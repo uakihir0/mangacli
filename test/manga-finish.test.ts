@@ -91,6 +91,30 @@ describe("manga finish filter", () => {
     }
   });
 
+  it("continues paper promotion from true ink just outside the paper region", async () => {
+    const width = 80;
+    const height = 40;
+    const data = new Uint8Array(width * height * 4);
+    for (let i = 0; i < width * height; i++) {
+      data[i * 4] = data[i * 4 + 1] = data[i * 4 + 2] = 255;
+      data[i * 4 + 3] = 255;
+    }
+    for (let x = 10; x < 30; x++) {
+      const i = (20 * width + x) * 4;
+      data[i] = data[i + 1] = data[i + 2] = 0;
+    }
+    for (let x = 30; x < 65; x++) {
+      const i = (20 * width + x) * 4;
+      data[i] = data[i + 1] = data[i + 2] = 165;
+    }
+    const out = await applyFilters(
+      { data, width, height },
+      [{ name: "manga", args: [], opts: { paper: [[30, 10, 40, 20]], paperCutoff: 0.15, lpi: 30 } }],
+      0.05,
+    );
+    for (let x = 10; x < 65; x++) expect(out.data[(20 * width + x) * 4]).toBe(0);
+  });
+
   it("lets keepBeta regions preserve ink where they overlap paper regions", async () => {
     const width = 48;
     const height = 48;
