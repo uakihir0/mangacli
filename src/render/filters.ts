@@ -1313,12 +1313,12 @@ function mangaFilter(data: Uint8Array, w: number, h: number, mmPerPx: number, f:
     const local = closing[i];
     const topHat = local - lum01[i];
     const sharp = gradientLocal[i] >= 0.08;
-    if (lum01[i] >= line && lum01[i] < 0.6 && topHat >= 0.2 && sharp) {
+    if (opaque[i] && lum01[i] >= line && lum01[i] < 0.6 && topHat >= 0.2 && sharp) {
       promotedInk[i] = 1;
       sharpInk[i] = 1;
       strokes[i] = 1;
     }
-    if (dark[i] && lines[i] && topHat >= 0.045 && lum01[i] <= local * 0.55 && sharp) {
+    if (opaque[i] && dark[i] && lines[i] && topHat >= 0.045 && lum01[i] <= local * 0.55 && sharp) {
       sharpInk[i] = 1;
       if (local <= line + 0.15) strokes[i] = 1;
     }
@@ -1333,7 +1333,7 @@ function mangaFilter(data: Uint8Array, w: number, h: number, mmPerPx: number, f:
   const softHatchCandidates = new Uint8Array(n);
   for (let i = 0; i < n; i++) {
     const topHat = closing[i] - lum01[i];
-    if (!large[i] && lum01[i] >= 0.6 && lum01[i] < 0.98 && topHat >= 0.02 && topHat <= 0.45 && gradientLocal[i] >= 0.02) softHatchCandidates[i] = 1;
+    if (opaque[i] && !large[i] && lum01[i] >= 0.6 && lum01[i] < 0.98 && topHat >= 0.02 && topHat <= 0.45 && gradientLocal[i] >= 0.02) softHatchCandidates[i] = 1;
   }
   const softHatchInk = parallelSoftHatches(softHatchCandidates, large, lum01, w, h, mmPerPx, 256, Math.PI / 2);
   for (let i = 0; i < n; i++) if (softHatchInk[i]) hatchInk[i] = 1;

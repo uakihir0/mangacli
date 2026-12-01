@@ -750,6 +750,42 @@ describe("manga finish filter", () => {
     }
   });
 
+  it("ignores transparent grey RGB when detecting ink around an opaque white disc", async () => {
+    const width = 100;
+    const height = 100;
+    const makeImage = (transparentShade: number) => {
+      const data = new Uint8Array(width * height * 4);
+      for (let i = 0; i < width * height; i++) {
+        data[i * 4] = data[i * 4 + 1] = data[i * 4 + 2] = 255;
+      }
+      for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
+        const radius = Math.hypot(x - 50, y - 50);
+        const i = (y * width + x) * 4;
+        if (radius <= 15) data[i + 3] = 255;
+        else if (radius > 15 && radius <= 18) {
+          data[i] = data[i + 1] = data[i + 2] = 225;
+          data[i + 3] = 255;
+        } else if (radius > 18 && radius <= 26) {
+          data[i] = data[i + 1] = data[i + 2] = transparentShade;
+        }
+      }
+      return data;
+    };
+    const filter: ImageFilter = { name: "manga", args: [], opts: { line: 0.3, paper: 0.15, lpi: 30, betaMinSize: 1, seed: 9 } };
+    const [greyRing, whiteRing] = await Promise.all([
+      applyFilters({ data: makeImage(128), width, height }, [filter], 0.05),
+      applyFilters({ data: makeImage(255), width, height }, [filter], 0.05),
+    ]);
+    for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
+      const radius = Math.hypot(x - 50, y - 50);
+      if (radius > 15 && radius <= 18) {
+        const i = (y * width + x) * 4;
+        expect(greyRing.data[i]).toBe(whiteRing.data[i]);
+        expect(greyRing.data[i]).not.toBe(0);
+      }
+    }
+  });
+
   it("clears isolated dots from a small soft blush patch", async () => {
     const width = 120;
     const height = 80;
