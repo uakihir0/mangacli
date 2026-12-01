@@ -576,6 +576,38 @@ describe("manga finish filter", () => {
     expect(out.data[(120 * width + 112) * 4]).not.toBe(0);
   });
 
+  it("ignores RGB values under fully transparent pixels", async () => {
+    const width = 120;
+    const height = 80;
+    const image = (hidden: number) => {
+      const data = new Uint8Array(width * height * 4);
+      for (let i = 0; i < width * height; i++) {
+        data[i * 4] = data[i * 4 + 1] = data[i * 4 + 2] = 240;
+        data[i * 4 + 3] = 255;
+      }
+      for (let y = 10; y < 70; y++) for (let x = 5; x < 55; x++) {
+        const i = (y * width + x) * 4;
+        data[i] = data[i + 1] = data[i + 2] = 0;
+      }
+      for (let y = 12; y < 68; y++) for (let x = 55; x < 85; x++) {
+        const i = (y * width + x) * 4;
+        data[i] = data[i + 1] = data[i + 2] = hidden;
+        data[i + 3] = 0;
+      }
+      return { data, width, height };
+    };
+    const filter: ImageFilter = { name: "manga", args: [], opts: { betaMinSize: 1, lpi: 30, seed: 9 } };
+    const [darkHidden, lightHidden] = await Promise.all([
+      applyFilters(image(0), [filter], 0.05),
+      applyFilters(image(255), [filter], 0.05),
+    ]);
+    const input = image(0).data;
+    for (let i = 0; i < input.length; i += 4) {
+      expect(darkHidden.data[i + 3]).toBe(lightHidden.data[i + 3]);
+      if (input[i + 3]) expect(darkHidden.data.slice(i, i + 3)).toEqual(lightHidden.data.slice(i, i + 3));
+    }
+  });
+
   it("makes non-zero grain visibly roughen existing ink edges", async () => {
     const base = { ...mangaOpts, cut: 0, grain: 0 };
     const zero = await applyFilters(sourcePixels(), [{ ...mangaFilter, opts: base }], 0.05);

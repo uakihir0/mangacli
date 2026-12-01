@@ -397,55 +397,65 @@ function smoothDensity(lum01: Float32Array, data: Uint8Array, w: number, h: numb
   return out;
 }
 
-/** separable moving average used to measure broad luminance ramps without texture noise */
-function boxMean(src: Float32Array, w: number, h: number, radius: number): Float32Array {
-  const tmp = new Float32Array(w * h);
+/** separable opaque-pixel mean used to measure broad luminance ramps without texture noise */
+function boxMean(src: Float32Array, opaque: Uint8Array, w: number, h: number, radius: number): Float32Array {
+  const tmpSum = new Float32Array(w * h);
+  const tmpCount = new Float32Array(w * h);
   const out = new Float32Array(w * h);
   for (let y = 0; y < h; y++) {
     const row = y * w;
     let sum = 0;
     let count = 0;
     for (let x = 0; x <= Math.min(w - 1, radius); x++) {
-      sum += src[row + x];
-      count++;
+      const i = row + x;
+      if (opaque[i]) {
+        sum += src[i];
+        count++;
+      }
     }
     for (let x = 0; x < w; x++) {
       if (x) {
         const add = x + radius;
-        if (add < w) {
-          sum += src[row + add];
+        const addIndex = row + add;
+        if (add < w && opaque[addIndex]) {
+          sum += src[addIndex];
           count++;
         }
         const remove = x - radius - 1;
-        if (remove >= 0) {
-          sum -= src[row + remove];
+        const removeIndex = row + remove;
+        if (remove >= 0 && opaque[removeIndex]) {
+          sum -= src[removeIndex];
           count--;
         }
       }
-      tmp[row + x] = sum / count;
+      tmpSum[row + x] = sum;
+      tmpCount[row + x] = count;
     }
   }
   for (let x = 0; x < w; x++) {
     let sum = 0;
     let count = 0;
     for (let y = 0; y <= Math.min(h - 1, radius); y++) {
-      sum += tmp[y * w + x];
-      count++;
+      const i = y * w + x;
+      sum += tmpSum[i];
+      count += tmpCount[i];
     }
     for (let y = 0; y < h; y++) {
       if (y) {
         const add = y + radius;
         if (add < h) {
-          sum += tmp[add * w + x];
-          count++;
+          const i = add * w + x;
+          sum += tmpSum[i];
+          count += tmpCount[i];
         }
         const remove = y - radius - 1;
         if (remove >= 0) {
-          sum -= tmp[remove * w + x];
-          count--;
+          const i = remove * w + x;
+          sum -= tmpSum[i];
+          count -= tmpCount[i];
         }
       }
-      out[y * w + x] = sum / count;
+      out[y * w + x] = count ? sum / count : 1;
     }
   }
   return out;
@@ -715,6 +725,7 @@ function mangaFilter(data: Uint8Array, w: number, h: number, mmPerPx: number, f:
 
   const n = w * h;
   const lum01 = new Float32Array(n);
+  const opaque = new Uint8Array(n);
   const dark = new Uint8Array(n);
   const histogram = autoPaper ? new Uint32Array(256) : undefined;
   let visible = 0;
@@ -723,6 +734,7 @@ function mangaFilter(data: Uint8Array, w: number, h: number, mmPerPx: number, f:
     const brightness = lum(data[j], data[j + 1], data[j + 2]);
     const y = brightness / 255;
     lum01[i] = y;
+    opaque[i] = data[j + 3] ? 1 : 0;
     dark[i] = data[j + 3] && y < beta ? 1 : 0;
     if (histogram && data[j + 3]) {
       histogram[Math.round(brightness)]++;
@@ -794,7 +806,7 @@ function mangaFilter(data: Uint8Array, w: number, h: number, mmPerPx: number, f:
   const gradientLocal = new Float32Array(n);
   slidingExtrema(gradient, w, h, tophatRadius, true, true, gradientWide);
   slidingExtrema(gradientWide, w, h, tophatRadius, false, true, gradientLocal);
-  const softLum = boxMean(lum01, w, h, tophatRadius);
+  const softLum = boxMean(lum01, opaque, w, h, tophatRadius);
   const softRamp = new Uint8Array(n);
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
     const i = y * w + x;
