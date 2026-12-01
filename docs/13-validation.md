@@ -170,6 +170,7 @@ diagnostics:
 | `BALLOON_NEAR_FACE` | W | 吹き出しの本体が顔（`face` 領域）から `faceMargin`（既定 `max(3 bmm, 顔の幅の 20 %)`）未満の距離にある | ○ |
 | `BALLOON_SHIFTED` | I | 位置を指定した吹き出しが仕上がりの外にはみ出すため、内側へ移動した | ○ |
 | `BALLOON_TAIL_TARGET_INSIDE` | W | しっぽの向き先が本体の内側にある | ○ |
+| `BALLOON_TAIL_NO_SPEAKER_ROUTE` | W | 話者に向かうしっぽを描けないため省略した | ○ |
 | `BALLOON_TAIL_CUT` | W | `cut` の吹き出しのしっぽが、付け根・曲がり・長さの調整後も切る辺からコマの外に出る | ○ |
 | `BALLOON_CUT_SHALLOWER` | I | `cut` の本文を枠から `max(2.5 bmm, 0.8em)` 内側に収めるため、切る深さを浅くした | ○ |
 | `BALLOON_TAIL_CROSSES` | W | 付け根・曲がり・長さの自動調整で同じコマ（またはページレイヤー群）の他の吹き出し本体との重なりを解消できず、元のしっぽを保つ。線幅・泡の大きさを含む実際の形で判定し、相手の ID を通知。明示した `root`・`length`・`bend` は保つ | ○ |
@@ -179,7 +180,7 @@ diagnostics:
 | `BALLOON_OVERLAP` | W | 連結していない吹き出しの本体の外接矩形が重なる | ○ |
 | `BALLOON_READING_ORDER` | W | 後の吹き出しが位置から明らかに先に読まれる | ○ |
 | `BALLOON_ORDER_MISMATCH` | I | リストの順と位置から推定した読み順が違う | ○ |
-| `DIALOGUE_SPEAKER_NOT_IN_PANEL` | I | 話者の画像が同じコマにない | ○ |
+| `DIALOGUE_SPEAKER_NOT_IN_PANEL` | W | 話者の画像が同じコマにない | ○ |
 | `EFFECT_TOO_MANY_LINES` | E | 効果の線の本数が上限を超える | × |
 | `TONE_DOTS_TOO_SMALL` | I | 出力解像度で描けない小さな網点を省いた | ○ |
 | `TONE_MOIRE_RISK` | I | 線数・角度の異なるトーンが重なる（P2） | ○ |

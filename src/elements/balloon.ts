@@ -754,6 +754,7 @@ interface TailResult {
   footprints: { pts: Vec[]; closed: boolean }[];
   rootAngle?: number;
   length?: number;
+  drawnTip?: Vec;
   /** where each tail starts on the outline and where it points (for the browser editor) */
   tips?: { tip: Vec; root: Vec }[];
 }
@@ -839,7 +840,7 @@ function applyTails(contour: ShapeContour, tails: Obj[], tc: TailCtx): TailResul
   const clearance = 0.35 * ctx.u.k + stroke.width / 2;
   const obstacles = (plan.tailObstacles ?? []).map(b => ({ ...b, contour: offsetPolygon(b.contour, clearance) }));
   const frame = ctx.panelPoly && cutSides(plan.props).length ? [ctx.panelPoly.map(p => [p.x, p.y] as [number, number])] : undefined;
-  const score = (r: TailResult) => {
+  const score = (r: TailResult, boundary = frame, avoid = obstacles) => {
     const hits = new Map<string, number>();
     const ring = (pts: Vec[]) => [pts.map(p => [p.x, p.y] as [number, number])];
     const footprints = r.footprints.map(f => {
@@ -847,7 +848,7 @@ function applyTails(contour: ShapeContour, tails: Obj[], tc: TailCtx): TailResul
       const [first, ...rest] = lineFootprint(f.pts, Math.max(stroke.width * 1.1 / 2, 0.01 * ctx.u.k)).map(ring);
       return first ? polygonClipping.union(first, ...rest) : [];
     });
-    for (const b of obstacles) {
+    for (const b of avoid) {
       let area = 0;
       for (const footprint of footprints) {
         if (!footprint.length) continue;
@@ -856,24 +857,76 @@ function applyTails(contour: ShapeContour, tails: Obj[], tc: TailCtx): TailResul
       }
       if (area > 1e-8) hits.set(b.id, area);
     }
-    // a body cut by the frame sends its tail out through the sides that remain (spec 6.10.3)
-    if (frame) {
+    if (boundary) {
       let area = 0;
       for (const footprint of footprints) {
         if (!footprint.length) continue;
-        for (const polygon of polygonClipping.difference(footprint, frame)) for (const [i, points] of polygon.entries()) area += (i ? -1 : 1) * Math.abs(polygonArea(points.map(([x, y]) => ({ x, y }))));
+        for (const polygon of polygonClipping.difference(footprint, boundary)) for (const [i, points] of polygon.entries()) area += (i ? -1 : 1) * Math.abs(polygonArea(points.map(([x, y]) => ({ x, y }))));
       }
       if (area > 1e-8) hits.set(FRAME_HIT, area);
     }
     return { hits, area: [...hits.values()].reduce((a, b) => a + b, 0) };
   };
   for (const [index, tail] of tails.entries()) {
+    const explicit = plan.el.tailExplicit;
+    const own = explicit ? balloonTails(explicit)[index] ?? {} : tail;
+    const who = plan.props.who as string | undefined;
+    const speaker = who && tail.kind !== "none" && tail.to === undefined && !offscreenTailSide(tail, plan.props) &&
+      (own.root === undefined || own.root === "auto") ? ctx.refs.point(who, ctx.panel?.panel.id) : null;
+    const routeConstraints = () => {
+      const face = who && speaker ? faceOf(ctx.refs.target(who, ctx.panel?.panel.id)?.regions.face?.bbox, speaker) : undefined;
+      const avoid = face ? [...obstacles, { id: "\0face", contour: offsetPolygon([
+        { x: face.x, y: face.y }, { x: face.x + face.w, y: face.y },
+        { x: face.x + face.w, y: face.y + face.h }, { x: face.x, y: face.y + face.h },
+      ], clearance) }] : obstacles;
+      const boundary = speaker && ctx.panelPoly && plan.props.clip !== "none"
+        ? [offsetPolygon(ctx.panelPoly, -clearance).map(p => [p.x, p.y] as [number, number])]
+        : frame;
+      return { boundary, avoid };
+    };
+    const facesSpeaker = (r: TailResult) => {
+      const root = r.tips?.[0]?.root;
+      return !speaker || !!(root && r.drawnTip && dot(sub(r.drawnTip, root), sub(speaker, root)) > 0);
+    };
     const initial = makeTails(cur, [tail], tc, stroke.width);
+    const initialReversed = initial.footprints.length > 0 && !facesSpeaker(initial);
     let best = initial;
     let bestScore = score(initial);
-    if (bestScore.area > 0) {
-      const explicit = plan.el.tailExplicit;
-      const own = explicit ? balloonTails(explicit)[index] ?? {} : tail;
+    if (speaker && !initialReversed && bestScore.area === 0 && initial.rootAngle !== undefined &&
+        (tail.kind === undefined || tail.kind === "wedge") && !isSpikyShape(plan.params.kind) &&
+        Object.keys(own).length === 0) {
+      const k = ctx.u.k;
+      const width = automaticTailWidth(Math.min(plan.outer.w, plan.outer.h), k, "wedge");
+      const visibility = (result: TailResult) => {
+        const tip = result.drawnTip;
+        const root = result.tips?.[0]?.root;
+        const pts = result.footprints[0]?.pts;
+        if (!tip || !root || !pts || pointInPolygon(tip, cur.pts)) return { protrusion: 0, width: 0, aim: 0 };
+        const axis = sub(tip, root);
+        const toSpeaker = sub(speaker, root);
+        const length = Math.hypot(axis.x, axis.y) || 1;
+        return {
+          protrusion: distToPolyline(tip, cur.pts),
+          width: Math.abs(cross(axis, sub(pts[0], pts[pts.length - 1]))) / length,
+          aim: dot(axis, toSpeaker) / (length * (Math.hypot(toSpeaker.x, toSpeaker.y) || 1)),
+        };
+      };
+      const visible = visibility(initial);
+      if (visible.protrusion < AUTO_WEDGE_MIN_LENGTH * k && visible.width < 0.7 * width) {
+        const { boundary, avoid } = routeConstraints();
+        const root = initial.rootAngle * 180 / Math.PI;
+        const makeQuiet = (changes: Obj) => makeTails(cur, [{ ...tail, ...changes }], { ...tc, ctx: { ...ctx, bag: new DiagnosticBag() } }, stroke.width);
+        for (const offset of [10, -10, 20, -20, 30, -30, 40, -40]) {
+          const candidate = makeQuiet({ root: root + offset });
+          const v = visibility(candidate);
+          if (v.protrusion >= 3 * k && v.width >= 0.75 * width && v.aim >= 0.99 && score(candidate, boundary, avoid).area === 0) {
+            best = candidate;
+            break;
+          }
+        }
+      }
+    }
+    if (initialReversed || bestScore.area > 0) {
       const roots: Obj[] = [{}];
       if (own.root === undefined || own.root === "auto") {
         for (const degrees of [15, -15, 30, -30, 45, -45, 60, -60]) roots.push({ root: `${((initial.rootAngle ?? 0) * 180 / Math.PI + degrees).toFixed(10)}deg` });
@@ -888,11 +941,20 @@ function applyTails(contour: ShapeContour, tails: Obj[], tc: TailCtx): TailResul
         const minimum = Math.min(initial.length, (plainWedge ? AUTO_WEDGE_MIN_LENGTH : 2) * ctx.u.k);
         for (const factor of [0.75, 0.5, 0.25, 0]) for (const root of roots) candidates.push({ ...root, length: `${Math.max(minimum, initial.length * factor)}mm` });
       }
+      if (initialReversed && speaker) {
+        const aim = sub(speaker, tc.center);
+        candidates.push({ root: Math.atan2(aim.y, aim.x) * 180 / Math.PI });
+      }
+      const { boundary, avoid } = routeConstraints();
       for (const changes of candidates) {
         const candidate = makeTails(cur, [{ ...tail, ...changes }], { ...tc, ctx: { ...ctx, bag: new DiagnosticBag() } }, stroke.width);
-        const cost = score(candidate);
-        if (candidate.footprints.length && cost.area === 0) { best = candidate; bestScore = cost; }
-        if (bestScore.area === 0) break;
+        const cost = score(candidate, boundary, avoid);
+        if (candidate.footprints.length && cost.area === 0 && facesSpeaker(candidate)) { best = candidate; bestScore = cost; break; }
+      }
+      if (initialReversed && best === initial) {
+        ctx.bag.warn("BALLOON_TAIL_NO_SPEAKER_ROUTE", `the tail of ${plan.el.id} cannot point toward speaker "${who}"; move the balloon or specify a tail root`, { path: plan.el.path, elementId: plan.el.id });
+        tips.push({ tip: { x: NaN, y: NaN }, root: { x: NaN, y: NaN } });
+        continue;
       }
       for (const id of bestScore.hits.keys()) if (id === FRAME_HIT) ctx.bag.warn("BALLOON_TAIL_CUT", `the tail of ${plan.el.id} runs out through a cut side of its panel`, { path: plan.el.path, elementId: plan.el.id });
       else ctx.bag.warn("BALLOON_TAIL_CROSSES", `the tail of ${plan.el.id} crosses ${id}`, { path: plan.el.path, elementId: plan.el.id });
@@ -980,6 +1042,7 @@ function makeTails(contour: ShapeContour, tails: Obj[], tc: TailCtx, strokeWidth
   const tips: NonNullable<TailResult["tips"]> = [];
   let rootAngle: number | undefined;
   let tailLength: number | undefined;
+  let drawnTip: Vec | undefined;
   const minSide = Math.min(plan.outer.w, plan.outer.h);
   const pc = { u, coordsBox: ctx.coordsBox, refs: ctx.refs, panelId: ctx.panel?.panel.id, bag: ctx.bag, path: plan.el.path };
   for (const t of tails) {
@@ -1003,7 +1066,7 @@ function makeTails(contour: ShapeContour, tails: Obj[], tc: TailCtx, strokeWidth
     } else if (t.to !== undefined) target = resolvePoint(t.to, pc);
     else if (who) {
       target = ctx.refs.point(who, ctx.panel?.panel.id);
-      if (!target) ctx.bag.info("DIALOGUE_SPEAKER_NOT_IN_PANEL", `speaker "${who}" has no image in this panel`, { path: plan.el.path, elementId: plan.el.id });
+      if (!target) ctx.bag.warn("DIALOGUE_SPEAKER_NOT_IN_PANEL", `speaker "${who}" has no image in this panel`, { path: plan.el.path, elementId: plan.el.id });
     }
     let dir: Vec;
     if (target) {
@@ -1194,6 +1257,8 @@ function makeTails(contour: ShapeContour, tails: Obj[], tc: TailCtx, strokeWidth
       for (const pts of bubbleContours(t, plan, u, cur.pts, at, length, gap, strokeWidth)) {
         extra.push({ pts, closed: true, kind: "bubble" });
         footprints.push({ pts, closed: true });
+        const b = boundsOf(pts);
+        drawnTip = { x: b.x + b.w / 2, y: b.y + b.h / 2 };
       }
       continue;
     }
@@ -1202,6 +1267,7 @@ function makeTails(contour: ShapeContour, tails: Obj[], tc: TailCtx, strokeWidth
       for (let i = 0; i <= 20; i++) pts.push(quad(R, ctrl, tipBent, i / 20));
       extra.push({ pts, closed: false, kind: "line" });
       footprints.push({ pts, closed: false });
+      drawnTip = tipBent;
       continue;
     }
     // wedge / zigzag: splice into contour
@@ -1355,10 +1421,11 @@ function makeTails(contour: ShapeContour, tails: Obj[], tc: TailCtx, strokeWidth
     }
     if (!fitted) continue;
     const { sideA, sideB } = fitted.flanks;
+    drawnTip = sideA[sideA.length - 1];
     footprints.push({ pts: [...sideA, ...sideB.slice().reverse()], closed: true });
     cur = fitted.outline;
   }
-  return { contour: cur, extra, footprints, rootAngle, length: tailLength, tips };
+  return { contour: cur, extra, footprints, rootAngle, length: tailLength, tips, drawnTip };
 }
 
 // ---- render -------------------------------------------------------------------

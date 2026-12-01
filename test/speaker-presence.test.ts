@@ -33,6 +33,17 @@ async function absent(doc: ReturnType<typeof scene>, data?: Buffer) {
 }
 
 describe("visible speaker presence", () => {
+  it("fails strict validation when a default tail cannot resolve its speaker", async () => {
+    const doc = scene(image);
+    const assets = { figure: await art(40) };
+    const regular = await validate(doc, { assets });
+    const strict = await validate(doc, { assets, strict: true });
+    const code = "DIALOGUE_SPEAKER_NOT_IN_PANEL";
+    expect(regular.diagnostics).toContainEqual(expect.objectContaining({ code, severity: "warning", elementId: "speech" }));
+    expect(strict.diagnostics).toContainEqual(expect.objectContaining({ code, severity: "error", elementId: "speech" }));
+    expect(strict.ok).toBe(false);
+  });
+
   it.each([false, true])("ignores transparent overlap with panel-level = %s", async (panelLevel) => {
     expect(await absent(scene({ ...image, ...(panelLevel ? { clip: { to: ["a", "b"] } } : {}) }, panelLevel), await art(40))).toBe(true);
   });
