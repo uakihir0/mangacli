@@ -771,7 +771,7 @@ function softInkIslands(lines: Uint8Array, large: Uint8Array, sourceSoft: Float3
   for (let i = 0; i < n; i++) if (comp[i] >= 0 && remove[comp[i]]) out[i] = 1;
 }
 
-function promoteThinFeatures(lum: Float32Array, large: Uint8Array, seeds: Uint8Array, softRamp: Uint8Array, w: number, h: number, mmPerPx: number, line: number): Uint8Array {
+function promoteThinFeatures(lum: Float32Array, closing: Float32Array, large: Uint8Array, seeds: Uint8Array, softRamp: Uint8Array, w: number, h: number, mmPerPx: number, line: number): Uint8Array {
   const n = w * h;
   const eligible = new Uint8Array(n);
   for (let i = 0; i < n; i++) if (!large[i] && lum[i] >= line && lum[i] < 0.6) eligible[i] = 1;
@@ -807,7 +807,8 @@ function promoteThinFeatures(lum: Float32Array, large: Uint8Array, seeds: Uint8A
         const yy = y + dy;
         if (xx < 0 || yy < 0 || xx >= w || yy >= h) continue;
         const ni = yy * w + xx;
-        if (!eligible[ni] || softRamp[ni] || visited[ni] || distance[ni] > maxRadiusSquared) continue;
+        if (!eligible[ni] || visited[ni] || distance[ni] > maxRadiusSquared) continue;
+        if (softRamp[ni] && closing[ni] - lum[ni] < 0.025) continue;
         visited[ni] = 1;
         promoted[ni] = 1;
         stack[top++] = ni;
@@ -1568,7 +1569,7 @@ function mangaFilter(data: Uint8Array, w: number, h: number, mmPerPx: number, f:
       if (local <= line + 0.15) strokes[i] = 1;
     }
   }
-  const thinPromotion = promoteThinFeatures(lum01, large, promotedInk, softRamp, w, h, mmPerPx, line);
+  const thinPromotion = promoteThinFeatures(lum01, closing, large, promotedInk, softRamp, w, h, mmPerPx, line);
   for (let i = 0; i < n; i++) if (thinPromotion[i]) {
     promotedInk[i] = 1;
     sharpInk[i] = 1;

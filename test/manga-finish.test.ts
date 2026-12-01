@@ -777,6 +777,21 @@ describe("manga finish filter", () => {
     for (let x = 20; x < 80; x++) expect(out.data[(40 * width + x) * 4]).toBe(0);
   });
 
+  it("keeps a thin grey line in continuous ink across a smooth gradient", async () => {
+    const width = 120;
+    const height = 80;
+    const data = new Uint8Array(width * height * 4);
+    for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
+      const background = Math.round(155 + (x - 60) * 0.4 + (y - 40) * 0.1);
+      const value = y === 40 && x >= 30 && x <= 95 ? (x >= 50 && x <= 75 ? background - 12 : 86) : background;
+      const i = (y * width + x) * 4;
+      data[i] = data[i + 1] = data[i + 2] = value;
+      data[i + 3] = 255;
+    }
+    const out = await applyFilters({ data, width, height }, [{ name: "manga", args: [], opts: { paperCutoff: 0.15, lpi: 30 } }], 0.05);
+    for (let x = 35; x <= 90; x++) expect(out.data[(40 * width + x) * 4]).toBe(0);
+  });
+
   it("leaves a cluster of sharp grey parallel hatches on paper", async () => {
     const width = 100;
     const height = 80;
