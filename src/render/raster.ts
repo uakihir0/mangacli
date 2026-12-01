@@ -913,11 +913,13 @@ export class RasterBackend {
     const filterImage = { sourceRect: extractedRect, regions: n.regions ?? assetInfo?.regions };
     const filterMmPerPx = n.dest.w / pix0.width;
     const mono = dev.opts.colorMode === "mono";
+    const lastFilter = outputFilters[outputFilters.length - 1];
+    const hasMangaGrain = lastFilter?.name === "manga" && Number(lastFilter.opts?.grain ?? lastFilter.args[7] ?? 0) > 0;
     const deferMangaScreen =
       manga &&
       boost < 1 &&
-      outputFilters.length > 0 &&
-      outputFilters[outputFilters.length - 1].name === "manga" &&
+      lastFilter?.name === "manga" &&
+      !hasMangaGrain &&
       !n.shadow &&
       !n.outline?.length;
     if (deferMangaScreen) {

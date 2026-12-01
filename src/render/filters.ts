@@ -48,7 +48,6 @@ export interface MangaDensityField {
   lpi: number;
   angle: number;
   seed: number;
-  grain: number;
 }
 
 /** resolution multiplier needed for a clean 60-ish lpi AM screen (six device px per cell) */
@@ -1991,7 +1990,6 @@ export function computeMangaDensityField(
     lpi: st.lpi,
     angle: st.angle,
     seed: st.seed,
-    grain: st.grain,
   };
 }
 
