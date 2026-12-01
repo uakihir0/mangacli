@@ -790,6 +790,11 @@ describe("manga finish filter", () => {
     }
     const out = await applyFilters({ data, width, height }, [{ name: "manga", args: [], opts: { paperCutoff: 0.15, lpi: 30 } }], 0.05);
     for (let x = 35; x <= 90; x++) expect(out.data[(40 * width + x) * 4]).toBe(0);
+    for (const y of [39, 41]) {
+      let white = 0;
+      for (let x = 56; x <= 69; x++) if (out.data[(y * width + x) * 4] === 255) white++;
+      expect(white, `screened background at y=${y}`).toBeGreaterThan(0);
+    }
   });
 
   it("leaves a cluster of sharp grey parallel hatches on paper", async () => {

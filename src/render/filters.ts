@@ -1582,7 +1582,8 @@ function mangaFilter(data: Uint8Array, w: number, h: number, mmPerPx: number, f:
       if (local <= line + 0.15) strokes[i] = 1;
     }
   }
-  const thinPromotion = promoteThinFeatures(lum01, closing, large, promotedInk, softRamp, w, h, mmPerPx, line, tophatRadius);
+  const sharpSeeds = Uint8Array.from(promotedInk);
+  const thinPromotion = promoteThinFeatures(lum01, closing, large, sharpSeeds, softRamp, w, h, mmPerPx, line, tophatRadius);
   for (let i = 0; i < n; i++) if (thinPromotion[i]) {
     promotedInk[i] = 1;
     sharpInk[i] = 1;
@@ -1596,7 +1597,6 @@ function mangaFilter(data: Uint8Array, w: number, h: number, mmPerPx: number, f:
   }
   const softHatchInk = parallelSoftHatches(softHatchCandidates, large, lum01, w, h, mmPerPx, 256, Math.PI / 2);
   for (let i = 0; i < n; i++) if (softHatchInk[i]) hatchInk[i] = 1;
-  const sharpSeeds = Uint8Array.from(promotedInk);
   const sharpDistance = distanceSquared(sharpSeeds, w, h);
   for (let i = 0; i < n; i++) {
     if (!sharpSeeds[i] || hatchInk[i] || sharpDistance[i] > 4) continue;
