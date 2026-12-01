@@ -644,7 +644,7 @@ function softInkIslands(lines: Uint8Array, large: Uint8Array, sourceSoft: Float3
 }
 
 /** per-component vertical gradient density (0.8 at the top to 0.4 at the bottom) */
-function betaGradient(mask: Uint8Array, w: number, h: number): Float32Array {
+function betaGradient(mask: Uint8Array, interior: Uint8Array, w: number, h: number): Float32Array {
   const n = w * h;
   const comp = new Int32Array(n).fill(-1);
   const out = new Float32Array(n);
@@ -678,7 +678,7 @@ function betaGradient(mask: Uint8Array, w: number, h: number): Float32Array {
     boxes.push({ minY, maxY });
   }
   for (let i = 0; i < n; i++) {
-    if (!mask[i]) continue;
+    if (!interior[i] || comp[i] < 0) continue;
     const b = boxes[comp[i]];
     const y = Math.floor(i / w);
     const t = b.maxY <= b.minY ? 0.5 : (y - b.minY) / (b.maxY - b.minY);
@@ -806,7 +806,7 @@ function mangaFilter(data: Uint8Array, w: number, h: number, mmPerPx: number, f:
     large[i] = 0;
     largeTone[i] = 0;
   }
-  const grad = betaTone === "gradient" ? betaGradient(largeTone, w, h) : null;
+  const grad = betaTone === "gradient" ? betaGradient(large, largeTone, w, h) : null;
   // Thin strokes inside a dark mass are detail, not the silhouette of a broad
   // non-dark region. Only broad regions with a sharp boundary seed the rim.
   const broad = new Uint8Array(n);
