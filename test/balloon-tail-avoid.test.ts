@@ -12,14 +12,14 @@ function paths(node: Node, id: string): PathNode[] {
   if (node.kind === "group") return node.children.flatMap(n => paths(n, id));
   return node.kind === "path" && node.tag?.elementId === id ? [node] : [];
 }
-async function scene(tail = "to: [90mm, 35mm]", obstacle = "52.5mm, 35mm", as = "say", first = false, pageLayer = false, neighborSize = "4mm, 4mm", sourceProps = "", mouth?: [number, number], sourceSize = "20mm, 20mm") {
+async function scene(tail = "to: [90mm, 35mm]", obstacle = "52.5mm, 35mm", as = "say", first = false, pageLayer = false, neighborSize = "4mm, 4mm", sourceProps = "", mouth?: [number, number], sourceSize = "20mm, 20mm", face?: [number, number, number, number]) {
   const source = `- { balloon: "", id: source, as: ${as}, hand: clean, ${sourceProps} size: [${sourceSize}], at: [40mm, 35mm]${mouth ? ", who: hero" : ""}${tail ? `, tail: { ${tail} }` : ""} }`;
   const neighbor = `- { balloon: "", id: neighbor, hand: clean, size: [${neighborSize}], minSize: [0mm, 0mm], padding: 0mm, at: [${obstacle}], tail: none }`;
   const figure = '- { image: art, at: [0mm, 0mm], anchor: top-left, size: [160mm, 80mm], fit: fill }';
   const layers = [...(mouth ? [figure] : []), ...(first ? [neighbor, source] : [source, neighbor])].map(s => `${pageLayer ? "      " : "          "}${s}`).join("\n");
   const yaml = `mangacli: 1
 page: { size: [160mm, 80mm], bleed: 0mm }
-${mouth ? `assets: { art: { src: art.png, character: hero, anchors: { mouth: [${mouth.join(", ")}] } } }` : ""}
+${mouth ? `assets: { art: { src: art.png, character: hero, anchors: { mouth: [${mouth.join(", ")}] }${face ? `, regions: { face: [${face.join(", ")}] }` : ""} } }` : ""}
 pages:
   - ${pageLayer ? "layers:" : "panels:\n      - layers:"}
 ${layers}
@@ -79,6 +79,14 @@ describe("tail avoidance", () => {
     expect(routed.warnings).toEqual([]);
     expect(blocked.source).toEqual(none.source);
     expect(blocked.warnings).toContainEqual(expect.objectContaining({ code: "BALLOON_TAIL_NO_SPEAKER_ROUTE", severity: "warning", elementId: "source" }));
+  });
+
+  it("omits a backward wedge when redirecting it would cover the speaker's face", async () => {
+    const render = (tail: string) => scene(tail, "100mm, 65mm", "say", false, false, "4mm, 4mm", "", [40, 24], "20mm, 20mm", [35, 17, 10, 8]);
+    const none = await render("kind: none");
+    const routed = await render("");
+    expect(routed.source).toEqual(none.source);
+    expect(routed.warnings).toContainEqual(expect.objectContaining({ code: "BALLOON_TAIL_NO_SPEAKER_ROUTE", severity: "warning", elementId: "source" }));
   });
 
   it("routes a negative direction whose alternative root rounds to zero", async () => {

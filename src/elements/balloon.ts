@@ -857,7 +857,6 @@ function applyTails(contour: ShapeContour, tails: Obj[], tc: TailCtx): TailResul
       }
       if (area > 1e-8) hits.set(b.id, area);
     }
-    // a body cut by the frame sends its tail out through the sides that remain (spec 6.10.3)
     if (boundary) {
       let area = 0;
       for (const footprint of footprints) {
@@ -874,6 +873,17 @@ function applyTails(contour: ShapeContour, tails: Obj[], tc: TailCtx): TailResul
     const who = plan.props.who as string | undefined;
     const speaker = who && tail.kind !== "none" && tail.to === undefined && !offscreenTailSide(tail, plan.props) &&
       (own.root === undefined || own.root === "auto") ? ctx.refs.point(who, ctx.panel?.panel.id) : null;
+    const routeConstraints = () => {
+      const face = who && speaker ? faceOf(ctx.refs.target(who, ctx.panel?.panel.id)?.regions.face?.bbox, speaker) : undefined;
+      const avoid = face ? [...obstacles, { id: "\0face", contour: offsetPolygon([
+        { x: face.x, y: face.y }, { x: face.x + face.w, y: face.y },
+        { x: face.x + face.w, y: face.y + face.h }, { x: face.x, y: face.y + face.h },
+      ], clearance) }] : obstacles;
+      const boundary = speaker && ctx.panelPoly
+        ? [offsetPolygon(ctx.panelPoly, -clearance).map(p => [p.x, p.y] as [number, number])]
+        : frame;
+      return { boundary, avoid };
+    };
     const facesSpeaker = (r: TailResult) => {
       const root = r.tips?.[0]?.root;
       return !speaker || !!(root && r.drawnTip && dot(sub(r.drawnTip, root), sub(speaker, root)) > 0);
@@ -903,12 +913,7 @@ function applyTails(contour: ShapeContour, tails: Obj[], tc: TailCtx): TailResul
       };
       const visible = visibility(initial);
       if (visible.protrusion < AUTO_WEDGE_MIN_LENGTH * k && visible.width < 0.7 * width) {
-        const face = faceOf(ctx.refs.target(who!, ctx.panel?.panel.id)?.regions.face?.bbox, speaker);
-        const avoid = face ? [...obstacles, { id: "\0face", contour: offsetPolygon([
-          { x: face.x, y: face.y }, { x: face.x + face.w, y: face.y },
-          { x: face.x + face.w, y: face.y + face.h }, { x: face.x, y: face.y + face.h },
-        ], clearance) }] : obstacles;
-        const boundary = ctx.panelPoly && [offsetPolygon(ctx.panelPoly, -clearance).map(p => [p.x, p.y] as [number, number])];
+        const { boundary, avoid } = routeConstraints();
         const root = initial.rootAngle * 180 / Math.PI;
         const makeQuiet = (changes: Obj) => makeTails(cur, [{ ...tail, ...changes }], { ...tc, ctx: { ...ctx, bag: new DiagnosticBag() } }, stroke.width);
         for (const offset of [10, -10, 20, -20, 30, -30, 40, -40]) {
@@ -940,9 +945,10 @@ function applyTails(contour: ShapeContour, tails: Obj[], tc: TailCtx): TailResul
         const aim = sub(speaker, tc.center);
         candidates.push({ root: Math.atan2(aim.y, aim.x) * 180 / Math.PI });
       }
+      const { boundary, avoid } = routeConstraints();
       for (const changes of candidates) {
         const candidate = makeTails(cur, [{ ...tail, ...changes }], { ...tc, ctx: { ...ctx, bag: new DiagnosticBag() } }, stroke.width);
-        const cost = score(candidate);
+        const cost = score(candidate, boundary, avoid);
         if (candidate.footprints.length && cost.area === 0 && facesSpeaker(candidate)) { best = candidate; bestScore = cost; break; }
       }
       if (initialReversed && best === initial) {
