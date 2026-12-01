@@ -895,7 +895,21 @@ export class RasterBackend {
       n.sourceRect,
     );
     if (!pix0) return;
-    const filterImage = { sourceRect: n.sourceRect, regions: n.regions ?? dev.opts.assets.get(n.assetKey)?.regions };
+    const assetInfo = dev.opts.assets.get(n.assetKey);
+    const sr = n.sourceRect;
+    const extractedRect = assetInfo
+      ? (() => {
+          const left = Math.max(0, Math.round(sr.x));
+          const top = Math.max(0, Math.round(sr.y));
+          return {
+            x: left,
+            y: top,
+            w: Math.max(1, Math.min(Math.max(1, Math.round(sr.w)), assetInfo.width - left)),
+            h: Math.max(1, Math.min(Math.max(1, Math.round(sr.h)), assetInfo.height - top)),
+          };
+        })()
+      : sr;
+    const filterImage = { sourceRect: extractedRect, regions: n.regions ?? assetInfo?.regions };
     const filterMmPerPx = n.dest.w / pix0.width;
     const renderFilters = manga ? mangaOutputFilters(outputFilters, filterMmPerPx) : outputFilters;
     const pix = renderFilters.length ? await applyFilters(pix0, renderFilters, filterMmPerPx, filterImage) : pix0;
