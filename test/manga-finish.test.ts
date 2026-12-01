@@ -478,6 +478,43 @@ describe("manga finish filter", () => {
     for (let x = 20; x <= 80; x++) expect(out.data[(40 * width + x) * 4]).toBe(0);
   });
 
+  it("flattens close grey hatches without preserving their stripes", async () => {
+    const width = 100;
+    const height = 80;
+    const data = new Uint8Array(width * height * 4);
+    for (let i = 0; i < width * height; i++) {
+      data[i * 4] = data[i * 4 + 1] = data[i * 4 + 2] = 255;
+      data[i * 4 + 3] = 255;
+    }
+    for (let y = 20; y < 44; y += 3) for (let x = 20; x < 80; x++) {
+      const i = (y * width + x) * 4;
+      data[i] = data[i + 1] = data[i + 2] = 128;
+    }
+    const out = await applyFilters({ data, width, height }, [{ name: "manga", args: [], opts: { line: 0.3, beta: 0.15, paper: 0.15, lpi: 30, seed: 9 } }], 0.05);
+    const rowCoverage = Array.from({ length: 24 }, (_, y) => {
+      let black = 0;
+      for (let x = 20; x < 80; x++) if (out.data[((y + 20) * width + x) * 4] === 0) black++;
+      return black / 60;
+    });
+    expect(Math.max(...rowCoverage) - Math.min(...rowCoverage)).toBeLessThan(0.3);
+  });
+
+  it("keeps a single grey line black instead of treating it as a hatch area", async () => {
+    const width = 100;
+    const height = 80;
+    const data = new Uint8Array(width * height * 4);
+    for (let i = 0; i < width * height; i++) {
+      data[i * 4] = data[i * 4 + 1] = data[i * 4 + 2] = 255;
+      data[i * 4 + 3] = 255;
+    }
+    for (let x = 20; x < 80; x++) {
+      const i = (40 * width + x) * 4;
+      data[i] = data[i + 1] = data[i + 2] = 128;
+    }
+    const out = await applyFilters({ data, width, height }, [{ name: "manga", args: [], opts: { line: 0.3, beta: 0.15, paper: 0.15, lpi: 30, seed: 9 } }], 0.05);
+    for (let x = 22; x < 78; x++) expect(out.data[(40 * width + x) * 4]).toBe(0);
+  });
+
   it("tones a soft lighter cone inside a dark field below the surrounding coverage", async () => {
     const width = 120;
     const height = 100;
