@@ -425,6 +425,69 @@ describe("manga finish filter", () => {
     expect(black).toBe(0);
   });
 
+  it("keeps near-black mouth lines and their light edge from becoming paper", async () => {
+    const width = 120;
+    const height = 80;
+    const data = new Uint8Array(width * height * 4);
+    for (let i = 0; i < width * height; i++) {
+      data[i * 4] = data[i * 4 + 1] = data[i * 4 + 2] = 255;
+      data[i * 4 + 3] = 255;
+    }
+    for (let x = 40; x < 68; x++) {
+      const core = (40 * width + x) * 4;
+      data[core] = data[core + 1] = data[core + 2] = 0;
+      for (const y of [39, 41]) {
+        const edge = (y * width + x) * 4;
+        data[edge] = data[edge + 1] = data[edge + 2] = 78;
+      }
+    }
+    const out = await applyFilters({ data, width, height }, [{ name: "manga", args: [], opts: { betaMinSize: 1, lpi: 30, seed: 9 } }], 0.05);
+    for (let y = 39; y <= 41; y++) for (let x = 42; x < 66; x++) expect(out.data[(y * width + x) * 4]).toBe(0);
+  });
+
+  it("keeps soft mouth edges connected to a near-black mark solid", async () => {
+    const width = 120;
+    const height = 80;
+    const data = new Uint8Array(width * height * 4);
+    for (let i = 0; i < width * height; i++) {
+      data[i * 4] = data[i * 4 + 1] = data[i * 4 + 2] = 255;
+      data[i * 4 + 3] = 255;
+    }
+    for (let y = 39; y <= 41; y++) for (let x = 34; x < 60; x++) {
+      const i = (y * width + x) * 4;
+      data[i] = data[i + 1] = data[i + 2] = 110;
+    }
+    for (let y = 38; y <= 42; y++) for (let x = 60; x <= 64; x++) {
+      const i = (y * width + x) * 4;
+      data[i] = data[i + 1] = data[i + 2] = 0;
+    }
+    const out = await applyFilters({ data, width, height }, [{ name: "manga", args: [], opts: { betaMinSize: 1, line: 0.3, lpi: 30, seed: 9 } }], 0.05);
+    for (let y = 39; y <= 41; y++) for (let x = 36; x < 59; x++) {
+      expect(out.data[(y * width + x) * 4]).toBe(0);
+    }
+  });
+
+  it("clears soft parallel hatching with near-black cores to paper", async () => {
+    const width = 100;
+    const height = 80;
+    const data = new Uint8Array(width * height * 4);
+    for (let i = 0; i < width * height; i++) {
+      data[i * 4] = data[i * 4 + 1] = data[i * 4 + 2] = 255;
+      data[i * 4 + 3] = 255;
+    }
+    for (const x of [32, 38, 44, 50, 56]) for (let y = 30; y <= 50; y++) {
+      for (let dx = -1; dx <= 1; dx++) {
+        const i = (y * width + x + dx) * 4;
+        const value = dx === 0 ? 35 : 100;
+        data[i] = data[i + 1] = data[i + 2] = value;
+      }
+    }
+    const out = await applyFilters({ data, width, height }, [{ name: "manga", args: [], opts: { line: 0.3, lpi: 30, seed: 9 } }], 0.05);
+    let black = 0;
+    for (let y = 25; y < 56; y++) for (let x = 25; x < 64; x++) if (out.data[(y * width + x) * 4] < 128) black++;
+    expect(black).toBe(0);
+  });
+
   it("preserves a small tone island containing a source mark darker than the line threshold", async () => {
     const width = 120;
     const height = 80;
