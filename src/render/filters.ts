@@ -631,7 +631,7 @@ function mangaFilter(data: Uint8Array, w: number, h: number, mmPerPx: number, f:
   const angle = parseAngle((o.angle ?? f.args[1] ?? "45deg") as string | number);
   const line = clamp01(numberOpt("line", 2, 0.3));
   const beta = clamp01(numberOpt("beta", 3, 0.15));
-  const betaSize = Math.max(1, Math.round(len(o.betaMinSize ?? f.args[4], 3)));
+  const betaSize = Math.max(1, Math.round(len(o.betaMinSize ?? f.args[4], 6)));
   const rawBetaTone = o.betaTone ?? f.args[5] ?? 0.7;
   const betaTone = rawBetaTone === "gradient" ? "gradient" : Math.max(0.6, Math.min(0.8, numberOpt("betaTone", 5, 0.7)));
   const autoPaper = o.paper == null && f.args[9] == null;

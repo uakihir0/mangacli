@@ -58,6 +58,32 @@ describe("manga finish filter", () => {
     expect(paper).toBe(true);
   });
 
+  it("keeps a small black pupil inside a white disc in a larger beta mass", async () => {
+    const width = 400;
+    const height = 320;
+    const cx = 200;
+    const cy = 160;
+    const rx = 20;
+    const ry = 30;
+    const data = new Uint8Array(width * height * 4);
+    for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
+      const whiteDisc = Math.hypot(x - cx, y - cy) < 100;
+      const ex = (x - cx) / rx;
+      const ey = (y - cy) / ry;
+      const pupil = ex * ex + ey * ey <= 1;
+      const shade = pupil ? 0 : whiteDisc ? 255 : 0;
+      const i = (y * width + x) * 4;
+      data[i] = data[i + 1] = data[i + 2] = shade;
+      data[i + 3] = 255;
+    }
+    const out = await applyFilters({ data, width, height }, [{ name: "manga", args: [], opts: { lpi: 30, tones: [0.7] } }], 0.127);
+    for (let y = cy - ry; y <= cy + ry; y++) for (let x = cx - rx; x <= cx + rx; x++) {
+      const ex = (x - cx) / rx;
+      const ey = (y - cy) / ry;
+      if (ex * ex + ey * ey <= 1) expect(out.data[(y * width + x) * 4]).toBe(0);
+    }
+  });
+
   it("keeps large beta solid black inside keepBeta regions and rects", async () => {
     const context = { sourceRect: { x: 0, y: 0, w: 120, h: 80 }, regions: { hair: [5, 10, 35, 60] as [number, number, number, number] } };
     for (const keepBeta of [["hair"], [[5, 10, 35, 60]]]) {
