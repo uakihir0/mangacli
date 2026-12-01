@@ -779,7 +779,7 @@ function softInkIslands(lines: Uint8Array, large: Uint8Array, sourceSoft: Float3
   for (let i = 0; i < n; i++) if (comp[i] >= 0 && remove[comp[i]]) out[i] = 1;
 }
 
-function promoteThinFeatures(lum: Float32Array, large: Uint8Array, seeds: Uint8Array, brightDetail: Uint8Array, w: number, h: number, mmPerPx: number, line: number): Uint8Array {
+function promoteThinFeatures(lum: Float32Array, closing: Float32Array, large: Uint8Array, seeds: Uint8Array, brightDetail: Uint8Array, softRamp: Uint8Array, w: number, h: number, mmPerPx: number, line: number, radius: number): Uint8Array {
   const n = w * h;
   const eligible = new Uint8Array(n);
   for (let i = 0; i < n; i++) if (!large[i] && !brightDetail[i] && lum[i] >= line && lum[i] < 0.6) eligible[i] = 1;
@@ -796,11 +796,28 @@ function promoteThinFeatures(lum: Float32Array, large: Uint8Array, seeds: Uint8A
   const distance = distanceSquared(outside, w, h);
   const maxLineWidth = Math.ceil(0.22 / mmPerPx) + 2;
   const maxRadiusSquared = ((maxLineWidth + 1) / 2) ** 2;
+  const minContrast = 0.025;
+  const reachesShoulder = (x: number, y: number, dx: number, dy: number, shoulder: number) => {
+    for (let step = 1; step <= radius; step++) {
+      x += dx;
+      y += dy;
+      if (x < 0 || x >= w || y < 0 || y >= h) return false;
+      if (lum[y * w + x] >= shoulder) return true;
+    }
+    return false;
+  };
+  const hasDarkTrough = (i: number, x: number, y: number) => {
+    const shoulder = lum[i] + minContrast;
+    return (reachesShoulder(x, y, -1, 0, shoulder) && reachesShoulder(x, y, 1, 0, shoulder)) ||
+      (reachesShoulder(x, y, 0, -1, shoulder) && reachesShoulder(x, y, 0, 1, shoulder)) ||
+      (reachesShoulder(x, y, -1, -1, shoulder) && reachesShoulder(x, y, 1, 1, shoulder)) ||
+      (reachesShoulder(x, y, 1, -1, shoulder) && reachesShoulder(x, y, -1, 1, shoulder));
+  };
   const visited = new Uint8Array(n);
   const stack = new Int32Array(n);
   const promoted = new Uint8Array(n);
   for (let start = 0; start < n; start++) {
-    if (!eligible[start] || !seeds[start] || visited[start] || distance[start] > maxRadiusSquared) continue;
+    if (!eligible[start] || !seeds[start] || softRamp[start] || visited[start] || distance[start] > maxRadiusSquared) continue;
     let top = 0;
     visited[start] = 1;
     promoted[start] = 1;
@@ -816,6 +833,7 @@ function promoteThinFeatures(lum: Float32Array, large: Uint8Array, seeds: Uint8A
         if (xx < 0 || yy < 0 || xx >= w || yy >= h) continue;
         const ni = yy * w + xx;
         if (!eligible[ni] || visited[ni] || distance[ni] > maxRadiusSquared) continue;
+        if (softRamp[ni] && (closing[ni] - lum[ni] < minContrast || !hasDarkTrough(ni, xx, yy))) continue;
         visited[ni] = 1;
         promoted[ni] = 1;
         stack[top++] = ni;
@@ -1581,9 +1599,11 @@ function mangaFilter(data: Uint8Array, w: number, h: number, mmPerPx: number, f:
       if (local <= line + 0.15) strokes[i] = 1;
     }
   }
-  const thinPromotion = promoteThinFeatures(lum01, large, promotedInk, brightDetail, w, h, mmPerPx, line);
+  const sharpSeeds = Uint8Array.from(promotedInk);
+  const thinPromotion = promoteThinFeatures(lum01, closing, large, sharpSeeds, brightDetail, softRamp, w, h, mmPerPx, line, tophatRadius);
   for (let i = 0; i < n; i++) if (thinPromotion[i]) {
     promotedInk[i] = 1;
+    if (!softRamp[i]) sharpSeeds[i] = 1;
     sharpInk[i] = 1;
     strokes[i] = 1;
   }
@@ -1595,7 +1615,6 @@ function mangaFilter(data: Uint8Array, w: number, h: number, mmPerPx: number, f:
   }
   const softHatchInk = parallelSoftHatches(softHatchCandidates, large, lum01, w, h, mmPerPx, 256, Math.PI / 2);
   for (let i = 0; i < n; i++) if (softHatchInk[i]) hatchInk[i] = 1;
-  const sharpSeeds = Uint8Array.from(promotedInk);
   const sharpDistance = distanceSquared(sharpSeeds, w, h);
   for (let i = 0; i < n; i++) {
     if (!sharpSeeds[i] || hatchInk[i] || sharpDistance[i] > 4) continue;
