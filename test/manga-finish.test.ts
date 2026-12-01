@@ -2033,4 +2033,47 @@ pages:
     expect(leftB / leftC).toBeGreaterThan(0.45);
     expect(rightB / rightC).toBeGreaterThan(leftB / leftC + 0.08);
   });
+
+  it("supports px-suffixed named regions and aligns regionTones when crop is clamped at asset edge", async () => {
+    const png = await sharp({ create: { width: 200, height: 200, channels: 3, background: "#000000" } }).png().toBuffer();
+    const yaml = `mangacli: 1
+page:
+  size: [40mm, 40mm]
+  bleed: 0
+  color: mono
+assets:
+  art:
+    src: art.png
+    regions:
+      all: ["0px", "0px", "200px", "200px"]
+pages:
+  - number: false
+    panels:
+      - border: { style: none }
+        layers:
+          - type: image
+            src: art
+            fit: fill
+            crop: [100, 0, 200, 200]
+            finish:
+              style: manga
+              betaMinSize: 1mm
+              regionTones:
+                - region: all
+                  tone: 0.3
+`;
+    const res = await render({ yaml }, { profile: "web", format: "png", assets: { art: png } });
+    const raw = await sharp(res.pages[0]!.data).grayscale().raw().toBuffer({ resolveWithObject: true });
+    const { data, info } = raw;
+    // Measure right-edge band inside the image: if crop clamping was missed, right half would fall outside [0..200] and stay at default 0.7
+    let b = 0, c = 0;
+    for (let y = Math.round(info.height * 0.25); y < Math.round(info.height * 0.75); y++) {
+      for (let x = Math.round(info.width * 0.7); x < Math.round(info.width * 0.85); x++) {
+        if (data[y * info.width + x]! < 128) b++;
+        c++;
+      }
+    }
+    expect(b / c).toBeGreaterThan(0.2);
+    expect(b / c).toBeLessThan(0.45);
+  });
 });
