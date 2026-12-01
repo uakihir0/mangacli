@@ -64,6 +64,31 @@ describe("manga finish filter", () => {
     expect(missing.data).toEqual(unpapered.data);
   });
 
+  it("keeps dark shading inside paper unchanged while clearing light shading", async () => {
+    const width = 96;
+    const height = 64;
+    const data = new Uint8Array(width * height * 4);
+    for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
+      const i = (y * width + x) * 4;
+      const value = x < 48 ? 77 : 204;
+      data[i] = data[i + 1] = data[i + 2] = value;
+      data[i + 3] = 255;
+    }
+    const source = { data, width, height };
+    const opts = { paperCutoff: 0.15, lpi: 30, tones: [0.2, 0.7], seed: 9 };
+    const [unpapered, papered] = await Promise.all([
+      applyFilters(source, [{ name: "manga", args: [], opts }], 0.05),
+      applyFilters(source, [{ name: "manga", args: [], opts: { ...opts, paper: [[8, 8, 80, 48]] } }], 0.05),
+    ]);
+    for (let y = 18; y < 46; y++) {
+      for (let x = 16; x < 36; x++) {
+        const i = (y * width + x) * 4;
+        expect(papered.data.slice(i, i + 4)).toEqual(unpapered.data.slice(i, i + 4));
+      }
+      for (let x = 61; x < 82; x++) expect(papered.data[(y * width + x) * 4]).toBe(255);
+    }
+  });
+
   it("keeps true ink and connected grey line growth inside paper while clearing unrelated strokes", async () => {
     const width = 80;
     const height = 48;

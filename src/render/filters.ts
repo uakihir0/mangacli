@@ -882,23 +882,27 @@ function regionMask(entries: unknown, image: MangaFilterContext | undefined, w: 
   return mask;
 }
 
-function paperPromotionMask(lum: Float32Array, opaque: Uint8Array, paper: Uint8Array, large: Uint8Array, closing: Float32Array, mmPerPx: number, line: number, w: number, h: number): { promoted: Uint8Array; paperInk: Uint8Array } {
+function paperPromotionMask(lum: Float32Array, opaque: Uint8Array, paper: Uint8Array, large: Uint8Array, closing: Float32Array, mmPerPx: number, line: number, w: number, h: number): { promoted: Uint8Array; paperInk: Uint8Array; paperActive: Uint8Array } {
   const n = w * h;
   const stride = w + 1;
   const visiblePrefix = new Uint32Array(stride * h);
   const greyPrefix = new Uint32Array(stride * h);
+  const luminancePrefix = new Float32Array(stride * h);
   for (let y = 0; y < h; y++) {
     const row = y * stride;
     let visible = 0;
     let grey = 0;
+    let luminance = 0;
     for (let x = 0; x < w; x++) {
       const i = y * w + x;
       if (opaque[i]) {
         visible++;
         if (lum[i] >= line && lum[i] < 0.85) grey++;
+        luminance += lum[i];
       }
       visiblePrefix[row + x + 1] = visible;
       greyPrefix[row + x + 1] = grey;
+      luminancePrefix[row + x + 1] = luminance;
     }
   }
   const radius = Math.ceil(0.6 / mmPerPx);
@@ -908,9 +912,11 @@ function paperPromotionMask(lum: Float32Array, opaque: Uint8Array, paper: Uint8A
     offsets.push([dy, halfWidth]);
   }
   const coverage = new Float32Array(n);
+  const paperActive = new Uint8Array(n);
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
     let visible = 0;
     let grey = 0;
+    let luminance = 0;
     for (const [dy, halfWidth] of offsets) {
       const yy = y + dy;
       if (yy < 0 || yy >= h) continue;
@@ -919,8 +925,11 @@ function paperPromotionMask(lum: Float32Array, opaque: Uint8Array, paper: Uint8A
       const row = yy * stride;
       visible += visiblePrefix[row + x1] - visiblePrefix[row + x0];
       grey += greyPrefix[row + x1] - greyPrefix[row + x0];
+      luminance += luminancePrefix[row + x1] - luminancePrefix[row + x0];
     }
-    coverage[y * w + x] = visible ? grey / visible : 0;
+    const i = y * w + x;
+    coverage[i] = visible ? grey / visible : 0;
+    if (paper[i] && visible && luminance / visible >= 0.6) paperActive[i] = 1;
   }
   const eligible = new Uint8Array(n);
   const seeds = new Uint8Array(n);
@@ -928,8 +937,8 @@ function paperPromotionMask(lum: Float32Array, opaque: Uint8Array, paper: Uint8A
     if (!opaque[i] || large[i]) continue;
     if (lum[i] < line) {
       seeds[i] = 1;
-      if (paper[i]) eligible[i] = 1;
-    } else if (paper[i] && lum[i] < 0.8 && closing[i] - lum[i] >= 0.2) {
+      if (paperActive[i]) eligible[i] = 1;
+    } else if (paperActive[i] && lum[i] < 0.8 && closing[i] - lum[i] >= 0.2) {
       eligible[i] = 1;
     }
   }
@@ -1039,9 +1048,9 @@ function paperPromotionMask(lum: Float32Array, opaque: Uint8Array, paper: Uint8A
     if (Math.hypot(maxX - minX + 1, maxY - minY + 1) * mmPerPx > 1.5) continue;
     const values = component.map((i) => coverage[i]).sort((a, b) => a - b);
     if (values[Math.floor((values.length - 1) / 2)] < 0.25) continue;
-    for (const i of component) if (paper[i]) paperInk[i] = 1;
+    for (const i of component) if (paperActive[i]) paperInk[i] = 1;
   }
-  return { promoted: allowed, paperInk };
+  return { promoted: allowed, paperInk, paperActive };
 }
 
 function parallelSoftHatches(candidates: Uint8Array, large: Uint8Array, lum: Float32Array, w: number, h: number, mmPerPx: number, maxPatchAreaMm2 = 16, maxAngleDifference = Math.PI / 12): Uint8Array {
@@ -1483,8 +1492,8 @@ function mangaFilter(data: Uint8Array, w: number, h: number, mmPerPx: number, f:
     large[i] = 0;
     largeTone[i] = 0;
   }
-  const paperActive = new Uint8Array(n);
-  for (let i = 0; i < n; i++) if (paperMask[i] && !keepMask[i] && !large[i]) paperActive[i] = 1;
+  const paperCandidates = new Uint8Array(n);
+  for (let i = 0; i < n; i++) if (paperMask[i] && !keepMask[i] && !large[i]) paperCandidates[i] = 1;
   // Thin strokes inside a dark mass are detail, not the silhouette of a broad
   // non-dark region. Only broad regions with a sharp boundary seed the rim.
   const broad = new Uint8Array(n);
@@ -1594,9 +1603,10 @@ function mangaFilter(data: Uint8Array, w: number, h: number, mmPerPx: number, f:
   const gradientMask = betaGradientMask(large, sharpInk, w, h);
   const grad = betaTone === "gradient" ? betaGradient(gradientMask, largeTone, large, w, h) : null;
   const inKeep = (x: number, y: number) => keepMask[y * w + x] === 1;
-  const paperInk = paperActive.some(Boolean)
-    ? paperPromotionMask(lum01, opaque, paperActive, large, closing, mmPerPx, line, w, h)
-    : { promoted: new Uint8Array(n), paperInk: new Uint8Array(n) };
+  const paperInk = paperCandidates.some(Boolean)
+    ? paperPromotionMask(lum01, opaque, paperCandidates, large, closing, mmPerPx, line, w, h)
+    : { promoted: new Uint8Array(n), paperInk: new Uint8Array(n), paperActive: new Uint8Array(n) };
+  const paperActive = paperInk.paperActive;
   const softInk = closedLines;
   softInkIslands(lines, large, softLum, lum01, line, w, h, mmPerPx, inKeep, softInk);
   const maxFringeDistance = tophatRadius * 2;
