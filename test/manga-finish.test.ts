@@ -498,6 +498,22 @@ describe("manga finish filter", () => {
     expect(ink.slice(rimEnd).every((v) => v === 255)).toBe(true);
   });
 
+  it("keeps a hard ink rim where a beta mass meets broad grey", async () => {
+    const width = 240;
+    const height = 240;
+    const data = new Uint8Array(width * height * 4);
+    for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
+      const inside = x >= 20 && x < 120 && y >= 20 && y < 220;
+      const shade = inside ? 0 : 128;
+      const i = (y * width + x) * 4;
+      data[i] = data[i + 1] = data[i + 2] = shade;
+      data[i + 3] = 255;
+    }
+    const out = await applyFilters({ data, width, height }, [{ name: "manga", args: [], opts: { betaMinSize: 1, lpi: 30 } }], 0.05);
+    for (let x = 115; x < 120; x++) expect(out.data[(120 * width + x) * 4]).toBe(0);
+    expect(out.data[(120 * width + 112) * 4]).not.toBe(0);
+  });
+
   it("makes non-zero grain visibly roughen existing ink edges", async () => {
     const base = { ...mangaOpts, cut: 0, grain: 0 };
     const zero = await applyFilters(sourcePixels(), [{ ...mangaFilter, opts: base }], 0.05);

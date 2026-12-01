@@ -746,21 +746,19 @@ function mangaFilter(data: Uint8Array, w: number, h: number, mmPerPx: number, f:
   const large = betaMask.mask;
   for (let i = 0; i < n; i++) if (!lines[i]) large[i] = 0;
   const grad = betaTone === "gradient" ? betaGradient(large, w, h) : null;
-  // Thin bright strokes inside a dark mass are detail, not the silhouette of a
-  // broad paper area. Only broad light regions seed the quarter-millimetre
-  // rim; otherwise that rim floods the gaps between dense wires or hatching.
-  const bright = new Uint8Array(n);
-  const notBright = new Uint8Array(n);
-  const paperLum = 1 - paper;
+  // Thin strokes inside a dark mass are detail, not the silhouette of a broad
+  // non-dark region. Only broad regions with a sharp boundary seed the rim.
+  const broad = new Uint8Array(n);
+  const notBroad = new Uint8Array(n);
   for (let i = 0; i < n; i++) {
-    bright[i] = data[i * 4 + 3] && lum01[i] >= paperLum ? 1 : 0;
-    notBright[i] = bright[i] ? 0 : 1;
+    broad[i] = data[i * 4 + 3] && lum01[i] >= beta ? 1 : 0;
+    notBroad[i] = broad[i] ? 0 : 1;
   }
-  const brightClearance = distanceSquared(notBright, w, h);
+  const broadClearance = distanceSquared(notBroad, w, h);
   const rimFeatureSq = tophatRadius * tophatRadius;
-  const brightCore = new Uint8Array(n);
-  for (let i = 0; i < n; i++) brightCore[i] = bright[i] && brightClearance[i] >= rimFeatureSq ? 1 : 0;
-  const brightOpenDistance = distanceSquared(brightCore, w, h);
+  const broadCore = new Uint8Array(n);
+  for (let i = 0; i < n; i++) broadCore[i] = broad[i] && broadClearance[i] >= rimFeatureSq ? 1 : 0;
+  const broadOpenDistance = distanceSquared(broadCore, w, h);
   const rimOutside = new Uint8Array(n);
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
     const i = y * w + x;
@@ -769,7 +767,7 @@ function mangaFilter(data: Uint8Array, w: number, h: number, mmPerPx: number, f:
       const xx = x + dx, yy = y + dy;
       if (xx < 0 || xx >= w || yy < 0 || yy >= h) continue;
       const j = yy * w + xx;
-      if (!large[j] && (!data[j * 4 + 3] || (bright[j] && brightOpenDistance[j] <= rimFeatureSq && lum01[j] - lum01[i] > 0.12))) rimOutside[j] = 1;
+      if (!large[j] && (!data[j * 4 + 3] || (broad[j] && broadOpenDistance[j] <= rimFeatureSq && lum01[j] - lum01[i] > 0.12))) rimOutside[j] = 1;
     }
   }
   const rimDistance = distanceSquared(rimOutside, w, h);
