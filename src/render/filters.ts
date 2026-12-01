@@ -1136,6 +1136,87 @@ function betaGradient(mask: Uint8Array, interior: Uint8Array, w: number, h: numb
   return out;
 }
 
+function betaGradientMask(large: Uint8Array, sharpInk: Uint8Array, w: number, h: number): Uint8Array {
+  const n = w * h;
+  const regions = new Int32Array(n).fill(-1);
+  const stack = new Int32Array(n);
+  const bounds: { minX: number; maxX: number; minY: number; maxY: number }[] = [];
+  for (let start = 0; start < n; start++) {
+    if (!large[start] || regions[start] >= 0) continue;
+    const label = bounds.length;
+    let top = 0;
+    let minX = w;
+    let maxX = -1;
+    let minY = h;
+    let maxY = -1;
+    regions[start] = label;
+    stack[top++] = start;
+    while (top) {
+      const cur = stack[--top];
+      const x = cur % w;
+      const y = Math.floor(cur / w);
+      minX = Math.min(minX, x);
+      maxX = Math.max(maxX, x);
+      minY = Math.min(minY, y);
+      maxY = Math.max(maxY, y);
+      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+        if (!dx && !dy) continue;
+        const xx = x + dx;
+        const yy = y + dy;
+        if (xx < 0 || yy < 0 || xx >= w || yy >= h) continue;
+        const ni = yy * w + xx;
+        if (!large[ni] || regions[ni] >= 0) continue;
+        regions[ni] = label;
+        stack[top++] = ni;
+      }
+    }
+    bounds.push({ minX, maxX, minY, maxY });
+  }
+  const mask = Uint8Array.from(large);
+  const visited = new Uint8Array(n);
+  for (let start = 0; start < n; start++) {
+    if (!sharpInk[start] || !large[start] || visited[start]) continue;
+    const region = regions[start];
+    let top = 0;
+    let minX = w;
+    let maxX = -1;
+    let minY = h;
+    let maxY = -1;
+    stack[top++] = start;
+    visited[start] = 1;
+    const component: number[] = [];
+    while (top) {
+      const cur = stack[--top];
+      const x = cur % w;
+      const y = Math.floor(cur / w);
+      minX = Math.min(minX, x);
+      maxX = Math.max(maxX, x);
+      minY = Math.min(minY, y);
+      maxY = Math.max(maxY, y);
+      component.push(cur);
+      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+        if (!dx && !dy) continue;
+        const xx = x + dx;
+        const yy = y + dy;
+        if (xx < 0 || yy < 0 || xx >= w || yy >= h) continue;
+        const ni = yy * w + xx;
+        if (!sharpInk[ni] || !large[ni] || regions[ni] !== region || visited[ni]) continue;
+        visited[ni] = 1;
+        stack[top++] = ni;
+      }
+    }
+    const boundsForRegion = bounds[region];
+    const regionWidth = boundsForRegion.maxX - boundsForRegion.minX + 1;
+    const regionHeight = boundsForRegion.maxY - boundsForRegion.minY + 1;
+    const componentWidth = maxX - minX + 1;
+    const componentHeight = maxY - minY + 1;
+    if (component.length > 1 && componentWidth < regionWidth * 0.7 && componentHeight < regionHeight * 0.7) {
+      for (const i of component) mask[i] = 0;
+    }
+  }
+  return mask;
+}
+
 function slidingExtrema(src: Float32Array, w: number, h: number, radius: number, horizontal: boolean, maximum: boolean, out: Float32Array) {
   const lineLen = horizontal ? w : h;
   const paddedLen = lineLen + radius * 2;
@@ -1255,7 +1336,6 @@ function mangaFilter(data: Uint8Array, w: number, h: number, mmPerPx: number, f:
     large[i] = 0;
     largeTone[i] = 0;
   }
-  const grad = betaTone === "gradient" ? betaGradient(large, largeTone, w, h) : null;
   // Thin strokes inside a dark mass are detail, not the silhouette of a broad
   // non-dark region. Only broad regions with a sharp boundary seed the rim.
   const broad = new Uint8Array(n);
@@ -1383,6 +1463,8 @@ function mangaFilter(data: Uint8Array, w: number, h: number, mmPerPx: number, f:
       strokes[j] = 1;
     }
   }
+  const gradientMask = betaGradientMask(large, sharpInk, w, h);
+  const grad = betaTone === "gradient" ? betaGradient(gradientMask, largeTone, w, h) : null;
   const sr = image?.sourceRect;
   const sx = sr ? w / Math.max(1e-9, sr.w) : 1;
   const sy = sr ? h / Math.max(1e-9, sr.h) : 1;

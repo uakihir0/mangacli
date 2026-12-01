@@ -596,6 +596,37 @@ describe("manga finish filter", () => {
     expect(blackFraction(85, 95)).toBeGreaterThan(blackFraction(106, 116) + 0.05);
   });
 
+  it("gives beta masses joined by a thin ink line independent full-height gradients", async () => {
+    const width = 160;
+    const height = 200;
+    const data = new Uint8Array(width * height * 4);
+    for (let i = 0; i < width * height; i++) {
+      data[i * 4] = data[i * 4 + 1] = data[i * 4 + 2] = 255;
+      data[i * 4 + 3] = 255;
+    }
+    const black = (x: number, y: number) => {
+      const i = (y * width + x) * 4;
+      data[i] = data[i + 1] = data[i + 2] = 0;
+    };
+    for (let y = 20; y < 80; y++) for (let x = 20; x < 140; x++) black(x, y);
+    for (let y = 120; y < 180; y++) for (let x = 20; x < 140; x++) black(x, y);
+    for (let y = 80; y < 120; y++) black(80, y);
+    const out = await applyFilters({ data, width, height }, [{ name: "manga", args: [], opts: { betaMinSize: 1, betaTone: "gradient", lpi: 30, seed: 9 } }], 0.05);
+    const blackFraction = (y0: number, y1: number) => {
+      let black = 0;
+      let count = 0;
+      for (let y = y0; y < y1; y++) for (let x = 25; x < 135; x++) {
+        if (out.data[(y * width + x) * 4] === 0) black++;
+        count++;
+      }
+      return black / count;
+    };
+    expect(blackFraction(25, 35)).toBeGreaterThan(0.62);
+    expect(blackFraction(65, 75)).toBeLessThan(0.58);
+    expect(blackFraction(125, 135)).toBeGreaterThan(0.62);
+    expect(blackFraction(165, 175)).toBeLessThan(0.58);
+  });
+
   it("clears isolated dots from a small soft blush patch", async () => {
     const width = 120;
     const height = 80;
