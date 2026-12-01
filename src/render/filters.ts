@@ -931,8 +931,10 @@ function parallelSoftHatches(candidates: Uint8Array, large: Uint8Array, lum: Flo
   }
   for (let i = 0; i < eligible.length; i++) if (eligible[i]) sizes[find(i)]++;
   const clusters = new Map<number, { minX: number; maxX: number; minY: number; maxY: number }>();
+  const componentCluster = new Int32Array(areas.length).fill(-1);
   for (let i = 0; i < eligible.length; i++) if (eligible[i] && sizes[find(i)] >= 3) {
     const root = find(i);
+    componentCluster[i] = root;
     const bounds = clusters.get(root) ?? { minX: w, maxX: -1, minY: h, maxY: -1 };
     bounds.minX = Math.min(bounds.minX, minXs[i]);
     bounds.maxX = Math.max(bounds.maxX, maxXs[i]);
@@ -952,6 +954,7 @@ function parallelSoftHatches(candidates: Uint8Array, large: Uint8Array, lum: Flo
         if (ddx * ddx + ddy * ddy > radiusSquared) continue;
         const bounds = clusters.get(find(j));
         if (!bounds) continue;
+        if (componentCluster[i] < 0) componentCluster[i] = find(j);
         bounds.minX = Math.min(bounds.minX, minXs[i]);
         bounds.maxX = Math.max(bounds.maxX, maxXs[i]);
         bounds.minY = Math.min(bounds.minY, minYs[i]);
@@ -962,13 +965,18 @@ function parallelSoftHatches(candidates: Uint8Array, large: Uint8Array, lum: Flo
   }
   const out = new Uint8Array(n);
   const maxPatchArea = maxPatchAreaMm2 / (mmPerPx * mmPerPx);
-  for (const bounds of clusters.values()) {
+  const accepted = new Set<number>();
+  for (const [root, bounds] of clusters) {
     const patchArea = (bounds.maxX - bounds.minX + 1) * (bounds.maxY - bounds.minY + 1);
     if (patchArea > maxPatchArea) continue;
     let sumLum = 0;
     for (let y = bounds.minY; y <= bounds.maxY; y++) for (let x = bounds.minX; x <= bounds.maxX; x++) sumLum += lum[y * w + x];
     if (sumLum / patchArea < 0.68) continue;
-    for (let y = bounds.minY; y <= bounds.maxY; y++) for (let x = bounds.minX; x <= bounds.maxX; x++) out[y * w + x] = 1;
+    accepted.add(root);
+  }
+  for (let i = 0; i < n; i++) {
+    const label = comp[i];
+    if (label >= 0 && componentCluster[label] >= 0 && accepted.has(componentCluster[label])) out[i] = 1;
   }
   return out;
 }
@@ -1305,25 +1313,13 @@ function mangaFilter(data: Uint8Array, w: number, h: number, mmPerPx: number, f:
   }
   const softHatchInk = parallelSoftHatches(softHatchCandidates, large, lum01, w, h, mmPerPx, 256, Math.PI / 2);
   for (let i = 0; i < n; i++) if (softHatchInk[i]) hatchInk[i] = 1;
-  const hatchEnvelope = Uint8Array.from(hatchInk);
-  const hatchGap = Math.max(3, Math.round(0.6 / mmPerPx));
-  const hatchMargin = Math.max(tophatRadius, Math.round(0.5 / mmPerPx));
-  for (let y = 0; y < h; y++) {
-    let start = -1;
-    let last = -1;
-    const fill = (end: number) => {
-      if (start < 0) return;
-      for (let x = Math.max(0, start - hatchMargin); x <= Math.min(w - 1, end + hatchMargin); x++) hatchEnvelope[y * w + x] = 1;
-    };
-    for (let x = 0; x < w; x++) if (hatchInk[y * w + x]) {
-      if (last >= 0 && x - last > hatchGap) {
-        fill(last);
-        start = x;
-      } else if (start < 0) start = x;
-      last = x;
-    }
-    fill(last);
+  let hasHatch = false;
+  for (let i = 0; i < n; i++) if (hatchInk[i]) {
+    hasHatch = true;
+    break;
   }
+  const hatchDistance = hasHatch ? distanceSquared(hatchInk, w, h) : null;
+  const hatchFringeSq = tophatRadius * tophatRadius;
   const sharpSeeds = Uint8Array.from(promotedInk);
   const sharpDistance = distanceSquared(sharpSeeds, w, h);
   for (let i = 0; i < n; i++) {
@@ -1373,7 +1369,7 @@ function mangaFilter(data: Uint8Array, w: number, h: number, mmPerPx: number, f:
   };
   const softInk = closedLines;
   softInkIslands(lines, large, softLum, lum01, line, w, h, mmPerPx, inKeep, softInk);
-  for (let i = 0; i < n; i++) if (hatchEnvelope[i] && !large[i] && !inKeep(i % w, Math.floor(i / w))) softInk[i] = 1;
+  for (let i = 0; i < n; i++) if (hatchDistance && hatchDistance[i] <= hatchFringeSq && !large[i] && !inKeep(i % w, Math.floor(i / w)) && (hatchInk[i] || (lum01[i] >= line && !strokes[i]))) softInk[i] = 1;
   const softInkCore = Uint8Array.from(softInk);
   for (let i = 0; i < n; i++) {
     if (!softInkCore[i]) continue;

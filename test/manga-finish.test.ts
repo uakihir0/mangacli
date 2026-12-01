@@ -533,12 +533,38 @@ describe("manga finish filter", () => {
       const i = (y * width + x) * 4;
       data[i] = data[i + 1] = data[i + 2] = 199;
     }
+    const flat = Uint8Array.from(data);
     for (let x = 25; x < 175; x += 6) for (let y = 25; y < 125; y++) {
       const i = (y * width + x) * 4;
       data[i] = data[i + 1] = data[i + 2] = 174;
     }
-    const out = await applyFilters({ data, width, height }, [{ name: "manga", args: [], opts: { line: 0.3, paper: 0.15, lpi: 30, seed: 9 } }], 0.1);
-    for (let y = 25; y < 125; y++) for (let x = 25; x < 175; x++) expect(out.data[(y * width + x) * 4]).toBe(255);
+    const filter: ImageFilter = { name: "manga", args: [], opts: { line: 0.3, paper: 0.15, lpi: 30, seed: 9 } };
+    const [out, baseline] = await Promise.all([
+      applyFilters({ data, width, height }, [filter], 0.1),
+      applyFilters({ data: flat, width, height }, [filter], 0.1),
+    ]);
+    for (let x = 25; x < 175; x += 6) for (let y = 30; y < 120; y++) expect(out.data[(y * width + x) * 4]).toBe(255);
+    for (let y = 40; y < 110; y += 10) expect(out.data[(y * width + 28) * 4]).toBe(baseline.data[(y * width + 28) * 4]);
+  });
+
+  it("keeps a black stroke between two parallel light-hatch groups", async () => {
+    const width = 100;
+    const height = 80;
+    const data = new Uint8Array(width * height * 4);
+    for (let i = 0; i < width * height; i++) {
+      data[i * 4] = data[i * 4 + 1] = data[i * 4 + 2] = 255;
+      data[i * 4 + 3] = 255;
+    }
+    for (const x of [20, 24, 28, 41, 45, 49]) for (let y = 30; y < 52; y++) {
+      const i = (y * width + x) * 4;
+      data[i] = data[i + 1] = data[i + 2] = 204;
+    }
+    for (let y = 36; y < 47; y++) {
+      const i = (y * width + 34) * 4;
+      data[i] = data[i + 1] = data[i + 2] = 0;
+    }
+    const out = await applyFilters({ data, width, height }, [{ name: "manga", args: [], opts: { line: 0.3, paper: 0.15, lpi: 30, seed: 9 } }], 0.05);
+    for (let y = 36; y < 47; y++) expect(out.data[(y * width + 34) * 4]).toBe(0);
   });
 
   it("papers a light hatch cluster with mixed stroke angles", async () => {
@@ -563,7 +589,12 @@ describe("manga finish filter", () => {
       for (const i of [up, down]) data[i * 4] = data[i * 4 + 1] = data[i * 4 + 2] = 174;
     }
     const out = await applyFilters({ data, width, height }, [{ name: "manga", args: [], opts: { line: 0.3, paper: 0.15, lpi: 30, seed: 9 } }], 0.05);
-    for (let y = 31; y <= 52; y++) for (let x = 44; x <= 56; x++) expect(out.data[(y * width + x) * 4], `at ${x},${y}`).toBe(255);
+    for (let y = 32; y <= 48; y++) expect(out.data[(y * width + 44) * 4]).toBe(255);
+    for (let offset = 0; offset <= 8; offset++) {
+      const up = (31 + offset) * width + 48 + offset;
+      const down = (52 - offset) * width + 48 + offset;
+      for (const i of [up, down]) expect(out.data[i * 4]).toBe(255);
+    }
   });
 
   it("keeps a smooth dark-to-light ramp out of solid black", async () => {
