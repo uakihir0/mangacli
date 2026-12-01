@@ -173,6 +173,26 @@ describe("manga finish filter", () => {
     for (let x = 45; x < 88; x++) expect(out.data[(31 * out.width + x) * 4]).toBe(0);
   });
 
+  it("keeps a black stroke extending from a beta mass black over grey", async () => {
+    const width = 400;
+    const height = 240;
+    const data = new Uint8Array(width * height * 4);
+    for (let i = 0; i < width * height; i++) {
+      data[i * 4] = data[i * 4 + 1] = data[i * 4 + 2] = 150;
+      data[i * 4 + 3] = 255;
+    }
+    for (let y = 20; y < 220; y++) for (let x = 20; x < 240; x++) {
+      const i = (y * width + x) * 4;
+      data[i] = data[i + 1] = data[i + 2] = 0;
+    }
+    for (let y = 118; y <= 122; y++) for (let x = 180; x < 340; x++) {
+      const i = (y * width + x) * 4;
+      data[i] = data[i + 1] = data[i + 2] = 0;
+    }
+    const out = await applyFilters({ data, width, height }, [{ name: "manga", args: [], opts: { betaMinSize: 6, lpi: 30, seed: 9 } }], 0.05);
+    for (let x = 250; x < 330; x++) expect(out.data[(120 * width + x) * 4]).toBe(0);
+  });
+
   it("preserves the full width of an ink fold inside dark grey tone", async () => {
     const px = sourcePixels();
     for (let y = 0; y < px.height; y++) for (let x = 0; x < px.width; x++) {

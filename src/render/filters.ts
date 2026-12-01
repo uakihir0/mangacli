@@ -811,7 +811,7 @@ function mangaFilter(data: Uint8Array, w: number, h: number, mmPerPx: number, f:
     const local = closing[i];
     const topHat = local - lum01[i];
     const sharp = gradientLocal[i] >= 0.08;
-    if (topHat >= 0.045 && lum01[i] <= local * 0.55 && local <= line + 0.15 && sharp) strokes[i] = 1;
+    if (topHat >= 0.045 && lum01[i] <= local * 0.55 && sharp) strokes[i] = 1;
   }
 
   const sr = image?.sourceRect;
