@@ -281,7 +281,7 @@ function convexHullArea(points: number[], stride: number): number {
 }
 
 /** classify connected dark shapes as beta, so each accepted shape is toned as a whole */
-function largeBetaMask(core: Uint8Array, lines: Uint8Array, w: number, h: number, size: number, cutRadius: number): { mask: Uint8Array; clearance: Float64Array } {
+function largeBetaMask(core: Uint8Array, lines: Uint8Array, w: number, h: number, size: number, cutRadius: number): { mask: Uint8Array; toneMask: Uint8Array; clearance: Float64Array } {
   const n = w * h;
   const outside = new Uint8Array(n);
   for (let i = 0; i < n; i++) outside[i] = lines[i] ? 0 : 1;
@@ -360,9 +360,13 @@ function largeBetaMask(core: Uint8Array, lines: Uint8Array, w: number, h: number
   const coreNeed = minArea * 0.5;
   const accepted = areas.map((area, i) => area >= minArea && solid[i] >= coreNeed && ink[i] / area >= 0.05 && convexities[i] >= 0.38);
   const out = new Uint8Array(n);
-  for (let i = 0; i < n; i++) if (owner[i] >= 0 && accepted[owner[i]] && clearance[i] >= cutSq) out[i] = 1;
+  const toneMask = new Uint8Array(n);
+  for (let i = 0; i < n; i++) if (owner[i] >= 0 && accepted[owner[i]]) {
+    out[i] = 1;
+    if (clearance[i] >= cutSq) toneMask[i] = 1;
+  }
 
-  return { mask: out, clearance };
+  return { mask: out, toneMask, clearance };
 }
 
 /** edge-preserving local mean of midtone density, suppressing raster/texture noise before quantization */
@@ -458,7 +462,7 @@ function boxMean(src: Float32Array, opaque: Uint8Array, w: number, h: number, ra
   return out;
 }
 
-/** absorb tiny isolated tone islands into their dominant neighbour */
+/** absorb tiny tone islands into their dominant stable neighbour */
 function removeToneIslands(density: Float32Array, midtone: Uint8Array, large: Uint8Array, strokes: Uint8Array, sourceLum: Float32Array, line: number, w: number, h: number, mmPerPx: number) {
   const n = w * h;
   const minPixels = Math.max(4, Math.ceil(0.5 / (mmPerPx * mmPerPx)));
@@ -468,7 +472,8 @@ function removeToneIslands(density: Float32Array, midtone: Uint8Array, large: Ui
   const values: number[] = [];
   const sourceMinima: number[] = [];
   const touchesContour: boolean[] = [];
-  const votes: Map<number, number>[] = [];
+  const adjacent: Map<number, number>[] = [];
+  const external: Map<number, number>[] = [];
   for (let start = 0; start < n; start++) {
     if (!midtone[start] || comp[start] >= 0) continue;
     const label = areas.length;
@@ -477,7 +482,8 @@ function removeToneIslands(density: Float32Array, midtone: Uint8Array, large: Ui
     values.push(dv);
     sourceMinima.push(sourceLum[start]);
     touchesContour.push(false);
-    votes.push(new Map());
+    adjacent.push(new Map());
+    external.push(new Map());
     let top = 0;
     comp[start] = label;
     stack[top++] = start;
@@ -491,46 +497,78 @@ function removeToneIslands(density: Float32Array, midtone: Uint8Array, large: Ui
         if (!dx && !dy) continue;
         const x = cx + dx;
         const y = cy + dy;
-        if (x < 0 || y < 0 || x >= w || y >= h) {
-          const vote = votes[label];
-          vote.set(0, (vote.get(0) ?? 0) + 1);
-          continue;
-        }
+        if (x < 0 || y < 0 || x >= w || y >= h) continue;
         const ni = y * w + x;
         if (midtone[ni] && density[ni] === dv) {
           if (comp[ni] < 0) {
             comp[ni] = label;
             stack[top++] = ni;
           }
-        } else {
-          if (large[ni] || strokes[ni]) touchesContour[label] = true;
-          const nv = density[ni];
-          const vote = votes[label];
-          vote.set(nv, (vote.get(nv) ?? 0) + 1);
+        } else if (large[ni] || strokes[ni]) {
+          touchesContour[label] = true;
         }
       }
     }
   }
+  for (let i = 0; i < n; i++) {
+    const label = comp[i];
+    if (label < 0) continue;
+    const x = i % w;
+    const y = Math.floor(i / w);
+    for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+      if (!dx && !dy) continue;
+      const xx = x + dx;
+      const yy = y + dy;
+      const vote = xx < 0 || yy < 0 || xx >= w || yy >= h ? 0 : density[yy * w + xx];
+      const neighbor = xx < 0 || yy < 0 || xx >= w || yy >= h ? -1 : comp[yy * w + xx];
+      if (neighbor >= 0 && neighbor !== label) adjacent[label].set(neighbor, (adjacent[label].get(neighbor) ?? 0) + 1);
+      else if (neighbor < 0) external[label].set(vote, (external[label].get(vote) ?? 0) + 1);
+    }
+  }
   const replace = new Float32Array(areas.length).fill(-1);
-  for (let label = 0; label < areas.length; label++) {
-    if (!values[label] || areas[label] >= minPixels || touchesContour[label]) continue;
+  const eligible = areas.map((area, label) => {
+    if (!values[label] || area >= minPixels || touchesContour[label]) return false;
     if (sourceMinima[label] < line) {
       replace[label] = 1;
-      continue;
+      return false;
+    }
+    return true;
+  });
+  const visited = new Uint8Array(areas.length);
+  for (let start = 0; start < areas.length; start++) {
+    if (!eligible[start] || visited[start]) continue;
+    const cluster: number[] = [];
+    let top = 0;
+    visited[start] = 1;
+    stack[top++] = start;
+    while (top) {
+      const label = stack[--top];
+      cluster.push(label);
+      for (const neighbor of adjacent[label].keys()) if (eligible[neighbor] && !visited[neighbor]) {
+        visited[neighbor] = 1;
+        stack[top++] = neighbor;
+      }
+    }
+    const members = new Set(cluster);
+    const votes = new Map<number, number>();
+    const addVote = (value: number, count: number) => votes.set(value, (votes.get(value) ?? 0) + count);
+    for (const label of cluster) {
+      for (const [neighbor, count] of adjacent[label]) if (!members.has(neighbor)) {
+        addVote(replace[neighbor] >= 0 ? replace[neighbor] : values[neighbor], count);
+      }
+      for (const [value, count] of external[label]) addVote(value, count);
     }
     let best = 0;
     let bestCount = -1;
-    for (const [value, count] of votes[label]) {
-      if (count > bestCount || (count === bestCount && value < best)) {
-        best = value;
-        bestCount = count;
-      }
+    for (const [value, count] of votes) if (count > bestCount || (count === bestCount && value < best)) {
+      best = value;
+      bestCount = count;
     }
-    replace[label] = best;
+    for (const label of cluster) replace[label] = best;
   }
   for (let i = 0; i < n; i++) {
-    const c = comp[i];
-    if (c >= 0 && replace[c] >= 0) density[i] = replace[c];
+    const label = comp[i];
+    if (label >= 0 && replace[label] >= 0) density[i] = replace[label];
   }
 }
 
@@ -755,7 +793,7 @@ function mangaFilter(data: Uint8Array, w: number, h: number, mmPerPx: number, f:
   // intersect the accepted shape with the original mask so the ridges
   // themselves are not swallowed by the beta shape. Hair gaps are wider than
   // this radius and remain open, so spiky hair is still rejected as a mass.
-  const closeRadius = Math.max(1, tophatRadius - 1);
+  const closeRadius = Math.max(1, tophatRadius);
   const closeInput = new Float32Array(n);
   for (let i = 0; i < n; i++) closeInput[i] = lines[i];
   const closedGray = grayClosing(closeInput, w, h, closeRadius);
@@ -763,8 +801,12 @@ function mangaFilter(data: Uint8Array, w: number, h: number, mmPerPx: number, f:
   for (let i = 0; i < n; i++) closedLines[i] = closedGray[i] >= 0.5 ? 1 : 0;
   const betaMask = largeBetaMask(dark, closedLines, w, h, betaSize, Math.max(2.1, 0.25 / mmPerPx));
   const large = betaMask.mask;
-  for (let i = 0; i < n; i++) if (!lines[i]) large[i] = 0;
-  const grad = betaTone === "gradient" ? betaGradient(large, w, h) : null;
+  const largeTone = betaMask.toneMask;
+  for (let i = 0; i < n; i++) if (!lines[i]) {
+    large[i] = 0;
+    largeTone[i] = 0;
+  }
+  const grad = betaTone === "gradient" ? betaGradient(largeTone, w, h) : null;
   // Thin strokes inside a dark mass are detail, not the silhouette of a broad
   // non-dark region. Only broad regions with a sharp boundary seed the rim.
   const broad = new Uint8Array(n);
@@ -828,7 +870,7 @@ function mangaFilter(data: Uint8Array, w: number, h: number, mmPerPx: number, f:
     const local = closing[i];
     const topHat = local - lum01[i];
     const sharp = gradientLocal[i] >= 0.08;
-    if (topHat >= 0.045 && lum01[i] <= local * 0.55 && sharp) strokes[i] = 1;
+    if (topHat >= 0.045 && lum01[i] <= local * 0.55 && local <= line + 0.15 && sharp) strokes[i] = 1;
   }
 
   const sr = image?.sourceRect;
@@ -892,7 +934,7 @@ function mangaFilter(data: Uint8Array, w: number, h: number, mmPerPx: number, f:
       density[i] = 0;
       continue;
     }
-    if (large[i] && rimDistance[i] > rimSq && !strokes[i]) {
+    if (largeTone[i] && rimDistance[i] > rimSq && !strokes[i]) {
       density[i] = grad ? grad[i] : (betaTone as number);
       continue;
     }

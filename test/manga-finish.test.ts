@@ -626,7 +626,14 @@ describe("manga finish filter", () => {
     }
     const out = await applyFilters({ data, width, height }, [{ name: "manga", args: [], opts: { betaMinSize: 1, lpi: 30 } }], 0.05);
     for (let x = 115; x < 120; x++) expect(out.data[(120 * width + x) * 4]).toBe(0);
-    expect(out.data[(120 * width + 112) * 4]).not.toBe(0);
+    let black = 0;
+    let count = 0;
+    for (let y = 100; y < 140; y++) for (let x = 90; x < 110; x++) {
+      if (out.data[(y * width + x) * 4] === 0) black++;
+      count++;
+    }
+    expect(black / count).toBeGreaterThan(0.3);
+    expect(black / count).toBeLessThan(0.95);
   });
 
   it("ignores RGB values under fully transparent pixels", async () => {
