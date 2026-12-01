@@ -828,7 +828,7 @@ describe("manga finish filter", () => {
     }
   });
 
-  it("clears vertical and 45-degree soft marks of the same width", async () => {
+  it.each(["vertical", "45-degree"] as const)("clears parallel %s soft marks of the same width", async (orientation) => {
     const width = 120;
     const height = 80;
     const data = new Uint8Array(width * height * 4);
@@ -840,12 +840,22 @@ describe("manga finish filter", () => {
       const i = (y * width + x) * 4;
       data[i] = data[i + 1] = data[i + 2] = 0;
     };
-    for (let y = 20; y <= 50; y++) for (let x = 25; x <= 26; x++) mark(x, y);
-    for (let step = 0; step <= 30; step++) for (let dx = 0; dx <= 1; dx++) mark(60 + step + dx, 20 + step);
+    if (orientation === "vertical") {
+      for (let y = 32; y <= 44; y++) for (const x of [28, 29, 38, 39]) mark(x, y);
+    } else {
+      for (let step = 0; step <= 12; step++) for (let dx = 0; dx <= 1; dx++) {
+        mark(34 + step + dx, 32 + step);
+        mark(43 + step + dx, 32 + step);
+      }
+    }
     const out = await applyFilters({ data, width, height }, [{ name: "manga", args: [], opts: { paper: 0.15, lpi: 30 } }], 0.05);
-    for (let y = 20; y <= 50; y++) for (let x = 25; x <= 26; x++) expect(out.data[(y * width + x) * 4]).toBe(255);
-    for (let step = 0; step <= 30; step++) for (let dx = 0; dx <= 1; dx++) {
-      expect(out.data[((20 + step) * width + 60 + step + dx) * 4]).toBe(255);
+    if (orientation === "vertical") {
+      for (let y = 32; y <= 44; y++) for (const x of [28, 29, 38, 39]) expect(out.data[(y * width + x) * 4]).toBe(255);
+    } else {
+      for (let step = 0; step <= 12; step++) for (let dx = 0; dx <= 1; dx++) {
+        expect(out.data[((32 + step) * width + 34 + step + dx) * 4]).toBe(255);
+        expect(out.data[((32 + step) * width + 43 + step + dx) * 4]).toBe(255);
+      }
     }
   });
 
