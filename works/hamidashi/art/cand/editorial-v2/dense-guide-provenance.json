@@ -1,0 +1,14 @@
+{
+  "purpose": "Sogni conditioning only, never canonical artwork",
+  "source": "p6-3.6.png",
+  "sourceSha256": "a8ff8cdcb43b1f3f3c1914cca26ce9fb24559f3995f72068f18ddd47bbea503c",
+  "editorialCrop": {
+    "left": 64,
+    "top": 100,
+    "width": 1408,
+    "height": 1440
+  },
+  "threshold": 245,
+  "guideSha256": "bc0c613b79ed24d0915a7567d658d5b6c98baf3af6f76966cad8eb0be92aaa1b",
+  "candidate6Decision": "Reject: broad uniform diamond-screen sky band remains, despite cleared decorative stars."
+}

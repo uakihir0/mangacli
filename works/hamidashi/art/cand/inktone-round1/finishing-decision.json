@@ -1,0 +1,12 @@
+{
+  "decision": "rejected; do not apply to canonical artwork",
+  "boards": ["out/audit/inktone-finish-p2.png", "out/audit/inktone-finish-p6.png", "out/audit/inktone-finish-p10.png"],
+  "tested": "Generated sources before/after the same 60-lpi component-aware finishing pass, in the actual day/night/flashback page layouts",
+  "positive": "Broad black masses become visible tone; pupils and most human hair remain solid",
+  "rejectionReasons": [
+    "Existing generated dot/hatch textures become doubled, noisy screens, especially the P6 sky/creature and P10 robe/floor/shelves",
+    "Rectangular human-head protection leaves an artificial hard black patch on Gensai's arm beside the child in P10-3",
+    "Fine pen detail becomes stippled and less clean at reading size"
+  ],
+  "canonicalAction": "Retain the unfiltered selected Sogni crops. Residual broad solid-black creature/robe/ink masses remain a rendering limitation of these selected generations, not a claimed successful tone conversion."
+}

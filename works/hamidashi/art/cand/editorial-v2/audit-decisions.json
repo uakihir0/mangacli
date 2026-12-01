@@ -1,0 +1,21 @@
+{
+  "selectionRecord": "selected.json",
+  "heldSources": {},
+  "resolvedFollowupsV3": {
+    "p2-1": "Superseded by V4: restored 150 mm full-width tier with existing-source crop [448,96,1472,640], genuinely RTX VSR upscaled to 2944x1280 / >498 ppi. Camera adult excluded; no new scene generation. Provenance art/cand/p2-v4/.",
+    "p17-2": "Original source bytes retained. Top alignment and quieter 1-degree diagonal preserve full hair/headband at >346 ppi. No generation or moderation workaround.",
+    "p8-3": "Candidate 4 source-only img2img restores open black jacket/white T-shirt. Accepted small two-arm/brush-grip variation within airborne strike beat. 15% crop excludes bare feet; actual painted ppi >459. No inpaint mask field in sample/tools; no further seed needed.",
+    "p6-3": "Candidate 10 selected over 7 for continuous thin white silhouette rim. 8 rejected: party balloons and bright star-like points. 9 rejected: upper crown still insufficiently separated. 10 preserves horror composition and quiet lower-right lettering room. No uniform sky screen, floating five-point symbols or finishing filter. Physical hair accessory retained."
+  },
+  "otherRejectedOutputs": {
+    "p6-2.1.png": "Satchel improved but retained long sleeves; candidate 2 matches the short-sleeve sheet.",
+    "p9-1.1.png": "Open jacket/shoes improved but inner shirt retained two buttons; candidate 2 restores plain T-shirt.",
+    "p10-3.1.png": "Upper head still resembles bristles/paddle. Candidate 2 has a thin rounded wooden upper handle.",
+    "p16-3.1.png": "Multi-reference edit adds a third arm and second brush. Source-only candidate 2 has two arms and one brush."
+  },
+  "conditioning": {
+    "p6-3": "sky-guide-provenance.json and dense-guide-provenance.json record earlier conditioning only; installed candidate 10 is native Sogni output, using candidate 7 as its sole reference.",
+    "p10-3": "p10-3.1.png plus p10-3-handle-conditioning.svg creates p10-3-handle-guide.png as model input only. It replaces the upper paddle with a thin round-ended wooden shaft. Only native p10-3.2.png is installed."
+  },
+  "knownItem11": "No global tonal filter or workaround applied. Broad solid blacks and screened/gradient shading on other panels remain known item 11, not a new engine gap."
+}

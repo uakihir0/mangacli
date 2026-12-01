@@ -1,0 +1,10 @@
+{
+  "workflowId": "wf_durable_workflow_4a338626-8580-4aff-8f7d-985d9c00f48f",
+  "status": "failed",
+  "error": "Unlimited plan: maximum queued jobs reached — wait for queued jobs to complete before submitting more",
+  "retryable": false,
+  "time": "2026-11-23T09:35:50.603Z",
+  "source": "p2-2-selected.png",
+  "operation": "upscale_image scale=2; REST-only workflow, no additional daemon/socket",
+  "action": "Stopped without changing billing mode, canceling shared projects or submitting another workflow; candidate files and canonical manuscript unchanged."
+}

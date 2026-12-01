@@ -1,0 +1,1167 @@
+{
+  "p1-1": {
+    "workflowId": "wf_durable_workflow_64e492b9-cdf8-4409-ae46-f970df834f7c",
+    "id": "p1-1",
+    "model": "NVIDIA RTX Video Super Resolution",
+    "scale": 3,
+    "source": [
+      1024,
+      1472
+    ]
+  },
+  "p3-5": {
+    "workflowId": "wf_durable_workflow_276473bc-270a-4ea6-9eba-4131bfbeda63",
+    "id": "p3-5",
+    "model": "NVIDIA RTX Video Super Resolution",
+    "scale": 2,
+    "source": [
+      912,
+      794
+    ]
+  },
+  "p6-1": {
+    "id": "p6-1",
+    "model": "qwen_image_edit_2511_lightning_8bit",
+    "candidate": 1,
+    "promptSpec": "art/cand/inktone-round1/prompts.json",
+    "queueJobs": [
+      {
+        "f": "1795422139055-002-p6-1.1.json",
+        "d": "done"
+      }
+    ],
+    "selection": "Best exact giant-creature scale and girl pose; correct plain sailor blouse/star hairclip. Candidate 2 adds shirt stars; candidate 3 shrinks reveal and adds a second moon. Broad black masses require recorded screen finishing.",
+    "source": [
+      3560,
+      3320
+    ],
+    "sourceSha256": "f2cc2044022b1a160d673b7c9c845070b667d763ca488bb7e0d99770faeccf44",
+    "crop": {
+      "left": 5,
+      "top": 0,
+      "width": 1781,
+      "height": 1664
+    },
+    "measurementsSourcePx": {
+      "size": [
+        3560,
+        3320
+      ],
+      "people": [
+        {
+          "who": "nagui",
+          "mouth": [
+            1599,
+            1716
+          ],
+          "face": [
+            1039,
+            579,
+            1069,
+            1656
+          ]
+        },
+        {
+          "who": "hiyori",
+          "mouth": [
+            700,
+            2614
+          ],
+          "face": [
+            540,
+            2424,
+            270,
+            279
+          ]
+        }
+      ]
+    },
+    "selectedAt": "2026-11-23T09:55:59.198Z",
+    "superResolution": {
+      "workflowId": "wf_durable_workflow_e0e7e49f-690e-470a-888c-1cacfe8521d7",
+      "startedAt": "2026-11-23T09:54:40.823Z",
+      "model": "NVIDIA RTX Video Super Resolution",
+      "scale": 2,
+      "source": [
+        1781,
+        1664
+      ],
+      "candidate": 1
+    },
+    "finishingDecision": {
+      "decision": "rejected; do not apply to canonical artwork",
+      "boards": [
+        "out/audit/inktone-finish-p2.png",
+        "out/audit/inktone-finish-p6.png",
+        "out/audit/inktone-finish-p10.png"
+      ],
+      "tested": "Generated sources before/after the same 60-lpi component-aware finishing pass, in the actual day/night/flashback page layouts",
+      "positive": "Broad black masses become visible tone; pupils and most human hair remain solid",
+      "rejectionReasons": [
+        "Existing generated dot/hatch textures become doubled, noisy screens, especially the P6 sky/creature and P10 robe/floor/shelves",
+        "Rectangular human-head protection leaves an artificial hard black patch on Gensai's arm beside the child in P10-3",
+        "Fine pen detail becomes stippled and less clean at reading size"
+      ],
+      "canonicalAction": "Retain the unfiltered selected Sogni crops. Residual broad solid-black creature/robe/ink masses remain a rendering limitation of these selected generations, not a claimed successful tone conversion."
+    }
+  },
+  "p7-4": {
+    "workflowId": "wf_durable_workflow_091f94fb-42f6-4b08-99c6-258772240cd1",
+    "id": "p7-4",
+    "model": "NVIDIA RTX Video Super Resolution",
+    "scale": 2,
+    "source": [
+      1664,
+      960
+    ]
+  },
+  "p8-1": {
+    "workflowId": "wf_durable_workflow_f2c98126-7d2e-4dfd-8625-e5b68ef7e573",
+    "id": "p8-1",
+    "model": "NVIDIA RTX Video Super Resolution",
+    "scale": 2,
+    "source": [
+      1280,
+      1152
+    ]
+  },
+  "p10-3": {
+    "id": "p10-3",
+    "model": "qwen_image_edit_2511_lightning_8bit",
+    "candidate": 2,
+    "promptSpec": "art/cand/editorial-v2/jobs.json",
+    "queueJobs": [
+      {
+        "f": "hamidashi-editorial-v2-p10-3-2-1796088452142.json",
+        "d": "done"
+      }
+    ],
+    "selection": "Rejected candidate 1 still looked double-ended. Candidate 2 has a thin plain rounded wooden upper handle and one lower bristle head. Both characters, workshop, hand resting on child's head and grandfather's brush grip retained. Native Sogni output, not the conditioning guide.",
+    "source": [
+      2048,
+      1056
+    ],
+    "sourceSha256": "22d257714f7a18e590f0b34e2dba9d44d1eaa9baa3fc465c5fdb12d2e0c1cb7c",
+    "previousSourceSha256": "84345414acb4ac62c280790b5b1a4dfd84d4882fba4c4d3931da4ca8897fd8a6",
+    "effectivePpi": 346.79466666666667,
+    "measurementsSourcePx": {
+      "size": [
+        2048,
+        1056
+      ],
+      "people": [
+        {
+          "who": "gensai",
+          "mouth": [
+            1151,
+            300
+          ],
+          "face": [
+            1031,
+            76,
+            247,
+            339
+          ]
+        },
+        {
+          "who": "childSouma",
+          "mouth": [
+            1480,
+            520
+          ],
+          "face": [
+            1422,
+            420,
+            171,
+            143
+          ]
+        }
+      ]
+    },
+    "selectedAt": "2026-12-01T01:57:35.320Z",
+    "finishingDecision": "No global tone filter applied; known item 11 remains separate."
+  },
+  "p11-1": {
+    "workflowId": "wf_durable_workflow_997ee6cf-1f1d-4155-8a4e-3a3abf11dbb4",
+    "id": "p11-1",
+    "model": "NVIDIA RTX Video Super Resolution",
+    "scale": 2,
+    "source": [
+      1728,
+      896
+    ]
+  },
+  "p11-2": {
+    "method": "Aspect-matched Sogni context-edit regeneration",
+    "candidate": "cand/aspect-round1/p11-2.2.png",
+    "selected": "cand/aspect-round1/p11-2.2.png",
+    "dimensions": [
+      1248,
+      1312
+    ],
+    "mouth": [
+      870,
+      445
+    ],
+    "face": [
+      650,
+      230,
+      500,
+      340
+    ],
+    "sha256": "9c663585d24127fd83d83c95091786a88928c639a333e1d8269ce136b0c3b35e",
+    "original": "aspect-before/p11-2.png"
+  },
+  "p12-1": {
+    "workflowId": "wf_durable_workflow_91f92a19-a691-44a4-98cd-1a87e21bd7db",
+    "id": "p12-1",
+    "model": "NVIDIA RTX Video Super Resolution",
+    "scale": 2,
+    "source": [
+      1280,
+      1216
+    ]
+  },
+  "p12-2": {
+    "id": "p12-2",
+    "model": "qwen_image_edit_2511_lightning_8bit",
+    "candidate": 1,
+    "promptSpec": "art/cand/editorial-v2/jobs.json",
+    "queueJobs": [
+      {
+        "f": "hamidashi-editorial-v2-p12-2-1-1796087476764.json",
+        "d": "done"
+      }
+    ],
+    "selection": "Four foreground attack limbs now taper as continuous liquid ink rather than pale detached brush heads. Single eye, threatening mouth, street, moon and folded story-paper scraps retained.",
+    "source": [
+      2048,
+      1376
+    ],
+    "sourceSha256": "3075aca30f8271ffe93621f4fae5c98fe5ce10809a7063bd802f079cd358cf33",
+    "previousSourceSha256": "8817e8cec8855f26374569093ea302fe853f2f3c13d312d76674a7d10b90b242",
+    "effectivePpi": 502.2556972830393,
+    "measurementsSourcePx": {
+      "size": [
+        2048,
+        1376
+      ],
+      "people": [
+        {
+          "who": "nagui",
+          "mouth": [
+            876,
+            480
+          ],
+          "face": [
+            746,
+            240,
+            293,
+            335
+          ]
+        }
+      ]
+    },
+    "selectedAt": "2026-12-01T01:57:35.351Z",
+    "finishingDecision": "No global tone filter applied; known item 11 remains separate."
+  },
+  "p13-1": {
+    "workflowId": "wf_durable_workflow_552afd49-7ace-4458-bcac-731f85e553c2",
+    "id": "p13-1",
+    "model": "NVIDIA RTX Video Super Resolution",
+    "scale": 2,
+    "source": [
+      1280,
+      1216
+    ]
+  },
+  "p13-3": {
+    "method": "Aspect-matched Sogni context-edit regeneration",
+    "candidate": "cand/aspect-round1/p13-3.2.png",
+    "selected": "cand/aspect-round1/p13-3.2.png",
+    "dimensions": [
+      1536,
+      1216
+    ],
+    "mouth": [
+      430,
+      730
+    ],
+    "face": [
+      50,
+      250,
+      720,
+      680
+    ],
+    "sha256": "c83fbd83134140a7990517a994dfc3bb7051977cfc6d182a12a7bb1a575f28ef",
+    "original": "aspect-before/p13-3.png"
+  },
+  "p14-1": {
+    "workflowId": "wf_durable_workflow_b4545d7b-7f18-4505-8860-6da9cbc5bcd0",
+    "id": "p14-1",
+    "model": "NVIDIA RTX Video Super Resolution",
+    "scale": 4,
+    "source": [
+      1472,
+      1024
+    ]
+  },
+  "p14-2": {
+    "method": "Full-size context-edited regeneration, not crop enlargement",
+    "candidate": "cand/quality-round1/p14-2.1.png",
+    "edgeCrop": [
+      36,
+      36,
+      1204,
+      1204
+    ]
+  },
+  "p16-1": {
+    "workflowId": "wf_durable_workflow_19256e93-93c7-402c-9f44-59f21fee716b",
+    "id": "p16-1",
+    "model": "NVIDIA RTX Video Super Resolution",
+    "scale": 2,
+    "source": [
+      1536,
+      1024
+    ]
+  },
+  "p17-1": {
+    "id": "p17-1",
+    "model": "qwen_image_edit_2511_lightning_8bit",
+    "candidate": 1,
+    "promptSpec": "art/cand/editorial-v2/jobs.json",
+    "queueJobs": [
+      {
+        "f": "hamidashi-editorial-v2-p17-1-1-1796087669744.json",
+        "d": "done"
+      }
+    ],
+    "selection": "Intact two-eyed muscular humanoid removed: only a dissolving ink cloud, ribbons and puddle remain, as required by the story's defeated-monster beat. No standing body or face remains; moon, street and paper debris retained.",
+    "source": [
+      2048,
+      1280
+    ],
+    "sourceSha256": "e86f4a9626ccfa4138a8aaeb7c1a2a251c73748ab3a7224bffc9c92d729e59e0",
+    "previousSourceSha256": "ff405f07d48dd7cc91f8885b7802c3c9ab1d23d9accd4114d44b9c6866b82edf",
+    "effectivePpi": 341.11129763303677,
+    "measurementsSourcePx": {
+      "size": [
+        2048,
+        1280
+      ],
+      "people": []
+    },
+    "selectedAt": "2026-12-01T01:57:35.391Z",
+    "finishingDecision": "No global tone filter applied; known item 11 remains separate.",
+    "paintedPpiProof": "out/audit/followups-v3/framing-proof.json"
+  },
+  "p20-4": {
+    "id": "p20-4",
+    "model": "qwen_image_edit_2511_lightning_8bit",
+    "candidate": 1,
+    "promptSpec": "art/cand/editorial-v2/jobs.json",
+    "queueJobs": [
+      {
+        "f": "hamidashi-editorial-v2-p20-4-1-1796088056440.json",
+        "d": "done"
+      }
+    ],
+    "selection": "Impossible frontal face on back-view torso replaced by a natural rear three-quarter/profile glance toward Hiyori. Closing river, bridge, giant brush, headband knot, clothes and both bodies preserved.",
+    "source": [
+      2048,
+      1056
+    ],
+    "sourceSha256": "91c19d13ed30cb6d513872be1bd813c82da8f5c4ba67df6c570549a102f49aab",
+    "previousSourceSha256": "563a0bd7bb46e060a74131e7924d5e5433b181a634aa32c1051cc08ef974c5c6",
+    "effectivePpi": 346.79466666666667,
+    "measurementsSourcePx": {
+      "size": [
+        2048,
+        1056
+      ],
+      "people": [
+        {
+          "who": "souma",
+          "mouth": [
+            1040,
+            446
+          ],
+          "face": [
+            966,
+            359,
+            103,
+            132
+          ]
+        },
+        {
+          "who": "hiyori",
+          "mouth": [
+            1183,
+            532
+          ],
+          "face": [
+            1168,
+            463,
+            81,
+            114
+          ]
+        }
+      ]
+    },
+    "selectedAt": "2026-12-01T01:57:35.510Z",
+    "finishingDecision": "No global tone filter applied; known item 11 remains separate."
+  },
+  "p9-1": {
+    "id": "p9-1",
+    "model": "qwen_image_edit_2511_lightning_8bit",
+    "candidate": 2,
+    "promptSpec": "art/cand/editorial-v2/jobs.json",
+    "queueJobs": [
+      {
+        "f": "hamidashi-editorial-v2-p9-1-2-1796088362800.json",
+        "d": "done"
+      }
+    ],
+    "selection": "Open black jacket, plain white T-shirt without buttons and black shoes restore established costume; preserves painful wall collision, two hands/two feet, cracks and speed direction.",
+    "source": [
+      2048,
+      928
+    ],
+    "sourceSha256": "4d3e83d92efdb7f1524ba17fa64e9ec3e6c4c081f210ccd19bc35e899d2f0488",
+    "previousSourceSha256": "80945058f31b738318aa3d28f9514c369c5b414a55f1f31d76a43a9f998ea689",
+    "effectivePpi": 309.39035120020765,
+    "measurementsSourcePx": {
+      "size": [
+        2048,
+        928
+      ],
+      "people": [
+        {
+          "who": "souma",
+          "mouth": [
+            684,
+            360
+          ],
+          "face": [
+            591,
+            257,
+            190,
+            150
+          ]
+        }
+      ]
+    },
+    "selectedAt": "2026-12-01T01:57:35.287Z",
+    "finishingDecision": "No global tone filter applied; known item 11 remains separate."
+  },
+  "p9-4": {
+    "id": "p9-4",
+    "workflowId": "wf_durable_workflow_875c722f-e21c-42c7-819f-7fd25aa4afdf",
+    "model": "NVIDIA RTX Video Super Resolution",
+    "scale": 2,
+    "source": [
+      2048,
+      768
+    ],
+    "original": "editor-super-resolved/p9-4-original.png"
+  },
+  "p10-4": {
+    "method": "Aspect-matched Sogni context-edit regeneration",
+    "candidate": "cand/aspect-round1/p10-4.1.png",
+    "selected": "cand/aspect-round1/p10-4-selected-vsr.png",
+    "dimensions": [
+      3840,
+      1664
+    ],
+    "mouth": [
+      920,
+      1020
+    ],
+    "face": [
+      290,
+      40,
+      1370,
+      1540
+    ],
+    "sha256": "c58ecc4d7e21709135feb51a61d2411ef3dbe2768e75e8b889867c42622eddb9",
+    "edgeCrop": [
+      0,
+      0,
+      1920,
+      832
+    ],
+    "superResolution": {
+      "workflowId": "wf_durable_workflow_ae307737-d4c3-4c3d-9cae-7753ba161521",
+      "model": "NVIDIA RTX Video Super Resolution",
+      "scale": 2,
+      "source": [
+        1920,
+        832
+      ],
+      "candidate": 1,
+      "edgeCrop": [
+        0,
+        0,
+        1920,
+        832
+      ]
+    },
+    "original": "aspect-before/p10-4.png"
+  },
+  "p8-2": {
+    "id": "p8-2",
+    "workflowId": "wf_durable_workflow_831efc18-4481-453a-bb53-a55333050cec",
+    "model": "NVIDIA RTX Video Super Resolution",
+    "scale": 2,
+    "source": [
+      1216,
+      1280
+    ],
+    "original": "editor-super-resolved/p8-2-original.png"
+  },
+  "p8-3": {
+    "id": "p8-3",
+    "model": "qwen_image_edit_2511_lightning_8bit",
+    "candidate": 4,
+    "promptSpec": "art/cand/editorial-v2/jobs.json",
+    "queueJobs": [
+      {
+        "f": "hamidashi-editorial-v2-p8-3-4-1796089860955.json",
+        "d": "done"
+      }
+    ],
+    "selection": "Source-only img2img edit with simpler prompt restores an open black jacket over a visible white crew-neck T-shirt, without badge or extra limbs. Accepted clearer two-arm pose and brush grip within the same airborne ink-neck-strike beat; he can drop the brush during the following open-handed wall collision. Bare feet remain outside the final triangle. No masked inpaint interface exists in sample/tools.",
+    "source": [
+      1952,
+      2048
+    ],
+    "sourceSha256": "2e8a65d4e7ab242e077b71f89fbfc1a22a9da5a10afe9b55ca1bab471ad291f5",
+    "previousSourceSha256": "0debabaf7f5538219fe710eada505c02a37f287b0604d0af03574213b571a55b",
+    "effectivePpi": 459.7366327883341,
+    "measurementsSourcePx": {
+      "size": [
+        1952,
+        2048
+      ],
+      "people": [
+        {
+          "who": "souma",
+          "mouth": [
+            535,
+            880
+          ],
+          "face": [
+            285,
+            680,
+            380,
+            285
+          ]
+        }
+      ]
+    },
+    "selectedAt": "2026-12-01T01:57:35.530Z",
+    "finishingDecision": "No global tone filter applied; known item 11 remains separate.",
+    "paintedPpiProof": "out/audit/followups-v3/framing-proof.json"
+  },
+  "p2-2": {
+    "id": "p2-2",
+    "model": "qwen_image_edit_2511_lightning_8bit",
+    "candidate": 3,
+    "promptSpec": "art/cand/inktone-round1/prompts-v2.json",
+    "queueJobs": [
+      {
+        "f": "1795422932707-000-p2-2.3.json",
+        "d": "done"
+      }
+    ],
+    "selection": "Only clean unlettered redraw; editorial zoom restores teacher mouth, paper and ceiling to the approved staging. Candidates 1/2 invented balloons.",
+    "source": [
+      886,
+      1088
+    ],
+    "sourceSha256": "65449e708160d0dd8b22608ffccddda624e1fcbe318ea91c265b4f97af9c3d81",
+    "crop": {
+      "left": 197,
+      "top": 241,
+      "width": 886,
+      "height": 1088
+    },
+    "measurementsSourcePx": {
+      "size": [
+        886,
+        1088
+      ],
+      "people": [
+        {
+          "who": "teacher",
+          "mouth": [
+            443,
+            247
+          ],
+          "face": [
+            380,
+            151,
+            126,
+            106
+          ]
+        }
+      ]
+    },
+    "selectedAt": "2026-11-23T09:55:59.157Z",
+    "finishingDecision": {
+      "decision": "rejected; do not apply to canonical artwork",
+      "boards": [
+        "out/audit/inktone-finish-p2.png",
+        "out/audit/inktone-finish-p6.png",
+        "out/audit/inktone-finish-p10.png"
+      ],
+      "tested": "Generated sources before/after the same 60-lpi component-aware finishing pass, in the actual day/night/flashback page layouts",
+      "positive": "Broad black masses become visible tone; pupils and most human hair remain solid",
+      "rejectionReasons": [
+        "Existing generated dot/hatch textures become doubled, noisy screens, especially the P6 sky/creature and P10 robe/floor/shelves",
+        "Rectangular human-head protection leaves an artificial hard black patch on Gensai's arm beside the child in P10-3",
+        "Fine pen detail becomes stippled and less clean at reading size"
+      ],
+      "canonicalAction": "Retain the unfiltered selected Sogni crops. Residual broad solid-black creature/robe/ink masses remain a rendering limitation of these selected generations, not a claimed successful tone conversion."
+    }
+  },
+  "p6-2": {
+    "id": "p6-2",
+    "model": "qwen_image_edit_2511_lightning_8bit",
+    "candidate": 2,
+    "promptSpec": "art/cand/editorial-v2/jobs.json",
+    "queueJobs": [
+      {
+        "f": "hamidashi-editorial-v2-p6-2-2-1796088140267.json",
+        "d": "done"
+      }
+    ],
+    "selection": "Plain satchel replaces the eye-like bag artifact; short white sailor sleeves restored to match the character sheet and adjacent night panels. Same falling pose, moon, street and expression; anatomically plausible five-finger hands. Existing screened sky is known item 11, not represented as fixed.",
+    "source": [
+      1152,
+      1024
+    ],
+    "sourceSha256": "af440be5cdd7727c83ed414b9e662b1594d89e066134156d93d46af031db13ca",
+    "previousSourceSha256": "9f851c52246bcd8f483fcced0efdfe39234aa18c303d06df45ededee1fce3bf9",
+    "effectivePpi": 369.99164582432024,
+    "measurementsSourcePx": {
+      "size": [
+        1152,
+        1024
+      ],
+      "people": [
+        {
+          "who": "hiyori",
+          "mouth": [
+            450,
+            542
+          ],
+          "face": [
+            350,
+            420,
+            190,
+            167
+          ]
+        }
+      ]
+    },
+    "selectedAt": "2026-12-01T01:57:35.255Z",
+    "finishingDecision": "No global tone filter applied; known item 11 remains separate."
+  },
+  "p6-3": {
+    "id": "p6-3",
+    "model": "qwen_image_edit_2511_lightning_8bit",
+    "candidate": 10,
+    "promptSpec": "art/cand/editorial-v2/jobs.json",
+    "queueJobs": [
+      {
+        "f": "hamidashi-editorial-v2-p6-3-10-1796089773592.json",
+        "d": "done"
+      }
+    ],
+    "selection": "V3: thin white rim separates the complete creature silhouette from the dark sky, with lighter low-horizon tone. Same moon, street, floating girl and lower-right lettering room. Candidate 8 adds party balloons; 9 improves the sides but the crown still merges. Candidate 10 beats candidate 7 at reading size. No floating graphic symbols or flat sky screening; physical hairpin retained. Native output, no finishing filter.",
+    "source": [
+      1536,
+      1600
+    ],
+    "sourceSha256": "c21a39cf5838f98e173cc2ee0c43708d7a5e025ce081a5a4ffc7943048813628",
+    "previousSourceSha256": "daf3d339414309b8ad17843d466fa4d6dc7b98d67eefe3ec852467887ef5f48f",
+    "effectivePpi": 508.59123731337684,
+    "measurementsSourcePx": {
+      "size": [
+        1536,
+        1600
+      ],
+      "people": [
+        {
+          "who": "hiyori",
+          "mouth": [
+            724,
+            770
+          ],
+          "face": [
+            666,
+            692,
+            122,
+            118
+          ]
+        },
+        {
+          "who": "nagui",
+          "mouth": [
+            796,
+            512
+          ],
+          "face": [
+            590,
+            170,
+            420,
+            520
+          ]
+        }
+      ]
+    },
+    "selectedAt": "2026-12-01T01:57:35.241Z",
+    "finishingDecision": "No global tone filter applied; known item 11 remains separate.",
+    "paintedPpiProof": "out/audit/followups-v3/framing-proof.json"
+  },
+  "p10-1": {
+    "id": "p10-1",
+    "model": "qwen_image_edit_2511_lightning_8bit",
+    "candidate": 1,
+    "promptSpec": "art/cand/inktone-round1/prompts.json",
+    "queueJobs": [
+      {
+        "f": "1795422139056-008-p10-1.1.json",
+        "d": "done"
+      }
+    ],
+    "selection": "Keeps existing frontal close-up and face proportions with clean facial lines; 2 changes eye/eyebrow attitude, 3 widens the shot.",
+    "source": [
+      1408,
+      1336
+    ],
+    "sourceSha256": "c7a1ceaed7212054cac63706f658b764fcd232952bc7347bf91458d971a4ad62",
+    "crop": {
+      "left": 0,
+      "top": 4,
+      "width": 1408,
+      "height": 1336
+    },
+    "measurementsSourcePx": {
+      "size": [
+        1408,
+        1336
+      ],
+      "people": [
+        {
+          "who": "souma",
+          "mouth": [
+            737,
+            997
+          ],
+          "face": [
+            119,
+            294,
+            1200,
+            944
+          ]
+        }
+      ]
+    },
+    "selectedAt": "2026-11-23T09:55:59.226Z",
+    "finishingDecision": {
+      "decision": "rejected; do not apply to canonical artwork",
+      "boards": [
+        "out/audit/inktone-finish-p2.png",
+        "out/audit/inktone-finish-p6.png",
+        "out/audit/inktone-finish-p10.png"
+      ],
+      "tested": "Generated sources before/after the same 60-lpi component-aware finishing pass, in the actual day/night/flashback page layouts",
+      "positive": "Broad black masses become visible tone; pupils and most human hair remain solid",
+      "rejectionReasons": [
+        "Existing generated dot/hatch textures become doubled, noisy screens, especially the P6 sky/creature and P10 robe/floor/shelves",
+        "Rectangular human-head protection leaves an artificial hard black patch on Gensai's arm beside the child in P10-3",
+        "Fine pen detail becomes stippled and less clean at reading size"
+      ],
+      "canonicalAction": "Retain the unfiltered selected Sogni crops. Residual broad solid-black creature/robe/ink masses remain a rendering limitation of these selected generations, not a claimed successful tone conversion."
+    }
+  },
+  "p10-2": {
+    "id": "p10-2",
+    "model": "qwen_image_edit_2511_lightning_8bit",
+    "candidate": 2,
+    "promptSpec": "art/cand/inktone-round1/prompts.json",
+    "queueJobs": [
+      {
+        "f": "1795422139056-011-p10-2.2.json",
+        "d": "done"
+      }
+    ],
+    "selection": "Faithful brush/floor-paper/child staging and restrained dot shading; 1 retains more smooth robe shading, 3 widens shot and loses action scale.",
+    "source": [
+      1408,
+      1336
+    ],
+    "sourceSha256": "2cd097266cda68d921f8b96a6f88a27cec2818738baab663c918ff4858623993",
+    "crop": {
+      "left": 0,
+      "top": 4,
+      "width": 1408,
+      "height": 1336
+    },
+    "measurementsSourcePx": {
+      "size": [
+        1408,
+        1336
+      ],
+      "people": [
+        {
+          "who": "gensai",
+          "mouth": [
+            549,
+            427
+          ],
+          "face": [
+            440,
+            164,
+            249,
+            340
+          ]
+        },
+        {
+          "who": "childSouma",
+          "mouth": [
+            1170,
+            415
+          ],
+          "face": [
+            1080,
+            250,
+            220,
+            205
+          ]
+        }
+      ]
+    },
+    "selectedAt": "2026-11-23T09:55:59.234Z",
+    "finishingDecision": {
+      "decision": "rejected; do not apply to canonical artwork",
+      "boards": [
+        "out/audit/inktone-finish-p2.png",
+        "out/audit/inktone-finish-p6.png",
+        "out/audit/inktone-finish-p10.png"
+      ],
+      "tested": "Generated sources before/after the same 60-lpi component-aware finishing pass, in the actual day/night/flashback page layouts",
+      "positive": "Broad black masses become visible tone; pupils and most human hair remain solid",
+      "rejectionReasons": [
+        "Existing generated dot/hatch textures become doubled, noisy screens, especially the P6 sky/creature and P10 robe/floor/shelves",
+        "Rectangular human-head protection leaves an artificial hard black patch on Gensai's arm beside the child in P10-3",
+        "Fine pen detail becomes stippled and less clean at reading size"
+      ],
+      "canonicalAction": "Retain the unfiltered selected Sogni crops. Residual broad solid-black creature/robe/ink masses remain a rendering limitation of these selected generations, not a claimed successful tone conversion."
+    }
+  },
+  "p9-2": {
+    "id": "p9-2",
+    "model": "qwen_image_edit_2511_lightning_8bit",
+    "candidate": 1,
+    "promptSpec": "art/cand/editorial-v2/jobs.json",
+    "queueJobs": [
+      {
+        "f": "hamidashi-editorial-v2-p9-2-1-1796087303907.json",
+        "d": "done"
+      }
+    ],
+    "selection": "Restored black open jacket and white T-shirt; braced kneeling recovery, both five-finger hands, brush and street preserved. Strained teeth read as a painful grimace.",
+    "source": [
+      1152,
+      1408
+    ],
+    "sourceSha256": "b53972cd5c562708f24c6ac6d2d202ab497b09a14f12f4f5f0ee6a555174cc84",
+    "previousSourceSha256": "fd48c685672d0562e26c0fd01eec441d395d515dadc7f333a44b4b2fd23671c8",
+    "effectivePpi": 352.3469690309168,
+    "measurementsSourcePx": {
+      "size": [
+        1152,
+        1408
+      ],
+      "people": [
+        {
+          "who": "souma",
+          "mouth": [
+            468,
+            689
+          ],
+          "face": [
+            276,
+            547,
+            292,
+            215
+          ]
+        }
+      ]
+    },
+    "selectedAt": "2026-12-01T01:57:35.303Z",
+    "finishingDecision": "No global tone filter applied; known item 11 remains separate."
+  },
+  "p16-3": {
+    "id": "p16-3",
+    "model": "qwen_image_edit_2511_lightning_8bit",
+    "candidate": 2,
+    "promptSpec": "art/cand/editorial-v2/jobs.json",
+    "queueJobs": [
+      {
+        "f": "hamidashi-editorial-v2-p16-3-2-1796088550589.json",
+        "d": "done"
+      }
+    ],
+    "selection": "Rejected multi-reference candidate 1 had a third arm and extra brush. Source-only candidate 2 restores the open black jacket over a white T-shirt with exactly two arms and one brush; confident declaration face and pose retained.",
+    "source": [
+      1024,
+      1536
+    ],
+    "sourceSha256": "e6b4c9d2a0afde7814cd975d8b0e1aae61e59963db8aaa0b825fc356cdb75924",
+    "previousSourceSha256": "4a4f51fb3265ea7739d908c857f48bbe95e0935fe130b2076d4fa831d07e12fb",
+    "effectivePpi": 311.39394145121474,
+    "measurementsSourcePx": {
+      "size": [
+        1024,
+        1536
+      ],
+      "people": [
+        {
+          "who": "souma",
+          "mouth": [
+            488,
+            693
+          ],
+          "face": [
+            348,
+            541,
+            281,
+            220
+          ]
+        }
+      ]
+    },
+    "selectedAt": "2026-12-01T01:57:35.364Z",
+    "finishingDecision": "No global tone filter applied; known item 11 remains separate."
+  },
+  "p18-3": {
+    "id": "p18-3",
+    "model": "qwen_image_edit_2511_lightning_8bit",
+    "candidate": 1,
+    "promptSpec": "art/cand/editorial-v2/jobs.json",
+    "queueJobs": [
+      {
+        "f": "hamidashi-editorial-v2-p18-3-1-1796087811064.json",
+        "d": "done"
+      }
+    ],
+    "selection": "Unintended blackboard pseudo-writing removed; board is plain dark with small unlettered fixtures. Two classmates, gestures and classroom remain.",
+    "source": [
+      1152,
+      1344
+    ],
+    "sourceSha256": "b8529650a7652ad7f9f793ed3768b3aff4f4bf3cddc36133c40995417de6c342",
+    "previousSourceSha256": "b053b7a897dd4a6616e93b785e09ce64eccbd6d5dcbabde4b2919817a5d8c59c",
+    "effectivePpi": 396.7566101694915,
+    "measurementsSourcePx": {
+      "size": [
+        1152,
+        1344
+      ],
+      "people": [
+        {
+          "who": "mob1",
+          "mouth": [
+            838,
+            550
+          ],
+          "face": [
+            826,
+            490,
+            92,
+            91
+          ]
+        },
+        {
+          "who": "mob2",
+          "mouth": [
+            714,
+            567
+          ],
+          "face": [
+            699,
+            514,
+            96,
+            88
+          ]
+        }
+      ]
+    },
+    "selectedAt": "2026-12-01T01:57:35.404Z",
+    "finishingDecision": "No global tone filter applied; known item 11 remains separate."
+  },
+  "p19-3": {
+    "id": "p19-3",
+    "model": "qwen_image_edit_2511_lightning_8bit",
+    "candidate": 1,
+    "promptSpec": "art/cand/editorial-v2/jobs.json",
+    "queueJobs": [
+      {
+        "f": "hamidashi-editorial-v2-p19-3-1-1796087868967.json",
+        "d": "done"
+      }
+    ],
+    "selection": "White short-sleeve sailor blouse restores same-scene uniform continuity; thinking pose, hair clip, expression, bag, desk and ink circle preserved.",
+    "source": [
+      1792,
+      832
+    ],
+    "sourceSha256": "8cd108d4753bf056624c7061e4a2c45c00be7500b329d1d330a8e348fb2e15b6",
+    "previousSourceSha256": "78fdd758f068587b1355aa452e3dbd23fd0e7e8aaee4f4946a99cf2c5dea1b8b",
+    "effectivePpi": 301.89714285714285,
+    "measurementsSourcePx": {
+      "size": [
+        1792,
+        832
+      ],
+      "people": [
+        {
+          "who": "hiyori",
+          "mouth": [
+            884,
+            315
+          ],
+          "face": [
+            771,
+            170,
+            230,
+            200
+          ]
+        }
+      ]
+    },
+    "selectedAt": "2026-12-01T01:57:35.436Z",
+    "finishingDecision": "No global tone filter applied; known item 11 remains separate."
+  },
+  "p19-5": {
+    "id": "p19-5",
+    "model": "qwen_image_edit_2511_lightning_8bit",
+    "candidate": 1,
+    "promptSpec": "art/cand/editorial-v2/jobs.json",
+    "queueJobs": [
+      {
+        "f": "hamidashi-editorial-v2-p19-5-1-1796087930135.json",
+        "d": "done"
+      }
+    ],
+    "selection": "White short-sleeve sailor blouse restores continuity; tearful recognition, both five-finger palms on desk, standing lean and bag retained.",
+    "source": [
+      1216,
+      1280
+    ],
+    "sourceSha256": "b27ea0694ea4f10ecd8083b0c24725b75773570227b108a639e1318ec524549f",
+    "previousSourceSha256": "7abd9e042c695402a7fe595ad4926af3d0419634cd67e845df291877637de156",
+    "effectivePpi": 397.0503640386331,
+    "measurementsSourcePx": {
+      "size": [
+        1216,
+        1280
+      ],
+      "people": [
+        {
+          "who": "hiyori",
+          "mouth": [
+            613,
+            425
+          ],
+          "face": [
+            465,
+            252,
+            306,
+            268
+          ]
+        }
+      ]
+    },
+    "selectedAt": "2026-12-01T01:57:35.463Z",
+    "finishingDecision": "No global tone filter applied; known item 11 remains separate."
+  },
+  "p20-2": {
+    "id": "p20-2",
+    "model": "qwen_image_edit_2511_lightning_8bit",
+    "candidate": 1,
+    "promptSpec": "art/cand/editorial-v2/jobs.json",
+    "queueJobs": [
+      {
+        "f": "hamidashi-editorial-v2-p20-2-1-1796087992029.json",
+        "d": "done"
+      }
+    ],
+    "selection": "White sailor blouse now matches adjacent panels; close-up smile, bob, physical hair clip and shoulder strap retained. Existing coarse hair tone is known item 11, not a claimed finish fix.",
+    "source": [
+      1344,
+      1152
+    ],
+    "sourceSha256": "613ebcf52f05b9a702dab550e53cb01e877eab4f953bcb004035cd05d363d114",
+    "previousSourceSha256": "ec5d190ad8cc8a9b90efdc352b57c86e00068b487ed49d902922da9ea21f63fd",
+    "effectivePpi": 462.88271186440676,
+    "measurementsSourcePx": {
+      "size": [
+        1344,
+        1152
+      ],
+      "people": [
+        {
+          "who": "hiyori",
+          "mouth": [
+            642,
+            553
+          ],
+          "face": [
+            436,
+            273,
+            515,
+            398
+          ]
+        }
+      ]
+    },
+    "selectedAt": "2026-12-01T01:57:35.482Z",
+    "finishingDecision": "No global tone filter applied; known item 11 remains separate."
+  },
+  "p2-1": {
+    "id": "p2-1",
+    "crop": {
+      "left": 448,
+      "top": 96,
+      "width": 1472,
+      "height": 640
+    },
+    "parentSha256": "2268e4eae99c7641f76b15a512d87b0f6d0acda736a3d8e4c4a61fe42cfd82e4",
+    "cropSha256": "60223db615846c4b539585677ec4791bd382d027e78a8ad808ab02985551381f",
+    "workflowId": "wf_durable_workflow_0797f02d-7494-4f27-9366-389b76c1f306",
+    "source": [
+      2944,
+      1280
+    ],
+    "scale": 2,
+    "model": "NVIDIA RTX Video Super Resolution",
+    "startedAt": "2026-12-01T02:06:54.767Z",
+    "sourceSha256": "11d70d4ee9264cb97fc2299db9a972291efe006c3e75e4eb22b6eb7e1ba573f4",
+    "effectivePpi": 498.5173333333333,
+    "selection": "Approved genuine VSR of existing-source crop: full-width establishing shot, camera adult excluded, ink/faces/pen hands retained. No new scene generation.",
+    "paintedPpiProof": "out/audit/followups-v3/framing-proof.json"
+  },
+  "p17-2": {
+    "id": "p17-2",
+    "effectivePpi": 346.79466666666667,
+    "paintedPpiProof": "out/audit/followups-v3/framing-proof.json",
+    "sourceSha256": "fcee36ca496cde9cf2b59c5a961213baca5d4dda64c337f784efc83c57a91107",
+    "manuscriptFix": "Original source bytes; framing/focus only. No new generation."
+  }
+}

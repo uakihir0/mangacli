@@ -1,0 +1,9 @@
+{
+  "model": "qwen_image_2512_lightning",
+  "editModel": "qwen_image_edit_2511_lightning_8bit",
+  "refs": { "souma": "souma.png" },
+  "panels": [
+    { "id": "souma-ref-test", "w": 1024, "h": 1280, "chars": ["souma"], "prompt": "the same boy (Souma) running down a night street, dynamic low angle, black and white shonen manga panel, no text" },
+    { "id": "souma-plain-test", "w": 1024, "h": 1280, "prompt": "the same boy (Souma) running down a night street, dynamic low angle, black and white shonen manga panel, no text" }
+  ]
+}

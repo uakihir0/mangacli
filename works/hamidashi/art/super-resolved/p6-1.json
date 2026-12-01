@@ -1,0 +1,10 @@
+{
+  "workflowId": "wf_durable_workflow_bfb0b543-6419-404e-a45b-8787b53d8068",
+  "id": "p6-1",
+  "model": "NVIDIA RTX Video Super Resolution",
+  "scale": 2,
+  "source": [
+    1280,
+    1216
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "purpose": "Sogni conditioning inputs ONLY, never installed as final artwork",
+  "source": "approved composition images",
+  "filters": [
+    "grayscale",
+    "levels(-0.333333,1,1)",
+    "posterize(5)",
+    "AM 45deg, 8px period"
+  ],
+  "p6_3": "Upper-right former reservation patch filled with dark tone in conditioning guide only; Sogni must redraw continuous scenery.",
+  "rejections": {
+    "p2-2.1": "invented balloon; ceiling remains gradient",
+    "p6-1.2": "large creature remains solid black, some hatching"
+  }
+}

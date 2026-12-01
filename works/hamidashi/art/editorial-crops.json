@@ -1,0 +1,9 @@
+{
+  "p3-5": {"source":"cand/round1/p3-5.1.png","box":[0,0.38,0.75,0.62],"reason":"Tighten the paper-and-rising-ink detail after two service failures in round two"},
+  "p10-3": {"source":"cand/round1/p10-3.2.png","box":[0,0,0.80,1],"reason":"Exclude duplicated portrait at right while retaining both complete figures"},
+  "p10-4": {"source":"cand/p10-4.1.png","box":[0.56,0,0.44,1],"reason":"Isolate Gensai's close-up and exclude the duplicated full-body figure"},
+  "p11-2": {"source":"cand/round2/p11-2.1.png","box":[0,0.35,1,0.65],"reason":"Exclude generated balloon above the hand-and-face action"},
+  "p12-2": {"source":"cand/round2/p12-2.2.png","box":[0,0.34,1,0.66],"reason":"Exclude generated caption rectangle in the sky"},
+  "p13-3": {"source":"cand/round2/p13-3.1.png","box":[0.30,0.20,0.69,0.64],"reason":"Isolate the roaring face, excluding upper balloon and lower-left duplicate figures"},
+  "p14-2": {"source":"cand/p14-2.1.png","box":[0.32,0.14,0.23,0.30],"reason":"Isolate Nagui's correct cracked single eye rather than the human-eye reworks"}
+}

@@ -1,0 +1,1296 @@
+{
+  "workflowId": "wf_durable_workflow_0797f02d-7494-4f27-9366-389b76c1f306",
+  "title": "Hamidashi P2-1 crop VSR",
+  "ownerAddressSID": 463897,
+  "ownerWalletAddress": "0x3Dd3Bd1F70FFE8452bdDedFcf2f8918fbe34DdD6",
+  "idempotencyKey": "hamidashi-p2-v4-f44af2ba-5c97-4d25-9a05-55cf0d713d44",
+  "appSource": "sogni-api",
+  "safeContentFilter": true,
+  "billingMode": "subscription",
+  "agentTelemetry": {
+    "appSource": "sogni-api",
+    "interactionKind": "service",
+    "workloadKind": "service",
+    "agentFramework": "unknown",
+    "agentSurface": "direct_api",
+    "executionMode": "server",
+    "operationScope": "top_level",
+    "operationId": "wf_durable_workflow_0797f02d-7494-4f27-9366-389b76c1f306",
+    "rootOperationId": "wf_durable_workflow_0797f02d-7494-4f27-9366-389b76c1f306",
+    "costOwnership": "derived"
+  },
+  "llmAttribution": {
+    "authMethod": "api_key",
+    "apiKeyFingerprint": "b47f8d919097cb98",
+    "apiKeyId": "9fa36f35-6aca-4cb1-8e0b-20d99f5a0774"
+  },
+  "status": "completed",
+  "input": {
+    "title": "Hamidashi P2-1 crop VSR",
+    "mediaReferences": [
+      {
+        "type": "image",
+        "url": "https://media-input.sogni.ai/2026-12-01/f44af2ba-5c97-4d25-9a05-55cf0d713d44/referenceImage.png?verify=1796083200-TkCwk3VqdqD8TTwaVuKDuFAre-_UAEQl0dW0guoO9eQ"
+      }
+    ],
+    "steps": [
+      {
+        "id": "upscale",
+        "toolName": "upscale_image",
+        "arguments": {
+          "sourceImageIndex": -1,
+          "scale": 2
+        }
+      }
+    ],
+    "assetManifest": {
+      "assets": [],
+      "next_index": 1,
+      "updated_at": "2026-12-01T02:06:54.750Z"
+    }
+  },
+  "plan": {
+    "workflowId": "wf_durable_workflow_0797f02d-7494-4f27-9366-389b76c1f306",
+    "status": "completed",
+    "backbone": {
+      "schemaVersion": "2026-07-18.1",
+      "modelKnowledgeVersion": "2026-07-18.1",
+      "routingPolicyVersion": "2026-04-27.1"
+    },
+    "title": "Hamidashi P2-1 crop VSR",
+    "input": {
+      "title": "Hamidashi P2-1 crop VSR",
+      "mediaReferences": [
+        {
+          "type": "image",
+          "url": "https://media-input.sogni.ai/2026-12-01/f44af2ba-5c97-4d25-9a05-55cf0d713d44/referenceImage.png?verify=1796083200-TkCwk3VqdqD8TTwaVuKDuFAre-_UAEQl0dW0guoO9eQ"
+        }
+      ],
+      "steps": [
+        {
+          "id": "upscale",
+          "toolName": "upscale_image",
+          "arguments": {
+            "sourceImageIndex": -1,
+            "scale": 2
+          }
+        }
+      ],
+      "assetManifest": {
+        "assets": [],
+        "next_index": 1,
+        "updated_at": "2026-12-01T02:06:54.750Z"
+      }
+    },
+    "steps": [
+      {
+        "id": "upscale",
+        "sequence": 0,
+        "toolName": "upscale_image",
+        "arguments": {
+          "sourceImageIndex": -1,
+          "scale": 2
+        }
+      }
+    ],
+    "events": [
+      {
+        "id": "evt_upscale_started",
+        "workflowId": "wf_durable_workflow_0797f02d-7494-4f27-9366-389b76c1f306",
+        "sequence": 0,
+        "timestamp": "2026-12-01T02:07:06.962Z",
+        "type": "step_started",
+        "status": "running",
+        "message": "Executing upscale_image",
+        "data": {
+          "stepId": "upscale",
+          "toolName": "upscale_image"
+        }
+      },
+      {
+        "id": "evt_upscale_completed",
+        "workflowId": "wf_durable_workflow_0797f02d-7494-4f27-9366-389b76c1f306",
+        "sequence": 1,
+        "timestamp": "2026-12-01T02:07:06.962Z",
+        "type": "step_completed",
+        "status": "completed",
+        "message": "Completed upscale_image",
+        "data": {
+          "stepId": "upscale",
+          "toolName": "upscale_image",
+          "artifactIds": [
+            "art_wf_durable_workflow_0797f02d-7494-4f27-9366-389b76c1f306_upscale_1"
+          ],
+          "billingPreview": {
+            "authority": "sogni-api",
+            "status": "available",
+            "source": "sdk-estimate-cost",
+            "requested": {
+              "model": "rtx_vsr_pro",
+              "imageCount": 1,
+              "stepCount": 1,
+              "previewCount": 0,
+              "cnEnabled": false,
+              "startingImageStrength": 1,
+              "tokenType": "spark",
+              "network": "fast",
+              "guidance": 0,
+              "contextImages": 0,
+              "width": 2944,
+              "height": 1280,
+              "outputFormat": "png"
+            },
+            "quote": {
+              "token": "0.7870437427578215",
+              "usd": "0.003935218713789071"
+            }
+          },
+          "billingActual": {
+            "authority": "sogni-api",
+            "status": "available",
+            "projectId": "3552A69A-91CC-44EA-A300-88CC4F7F3205",
+            "project": {
+              "source": "sogni-project",
+              "projectId": "3552A69A-91CC-44EA-A300-88CC4F7F3205",
+              "projectSID": 34535625,
+              "status": "completed",
+              "reason": "allJobsCompleted",
+              "network": "fast",
+              "tokenType": "spark",
+              "costEstimate": {
+                "rate": {
+                  "costPerBaseHQRenderInUSD": "0.005",
+                  "marketUSDPriceSogni": "0.003139",
+                  "costPerRenderSecUSD": "0.000057937427578215",
+                  "costPerRenderSecToken": "0.011587485515643105",
+                  "costPerRenderSecSpark": "0.011587485515643105",
+                  "costPerRenderSecSogni": "0.018457288174009406",
+                  "network": "fast",
+                  "networkCostMultiplier": "1"
+                },
+                "quote": {
+                  "model": {
+                    "weight": "0.787043742757821552",
+                    "secPerStep": "75.6",
+                    "secPerPreview": "0",
+                    "secForCN": "0"
+                  },
+                  "job": {
+                    "costInRenderSec": "67.921875",
+                    "costInUSD": "0.003935218713789071",
+                    "costInToken": "0.787043742757821522",
+                    "costInSpark": "0.787043742757821522",
+                    "costInSogni": "1.253653620194045123",
+                    "calculatedStepCount": 1
+                  },
+                  "project": {
+                    "costInRenderSec": "67.921875",
+                    "costInUSD": "0.003935218713789071",
+                    "costInToken": "0.787043742757821522",
+                    "costInSpark": "0.787043742757821522",
+                    "costInSogni": "1.253653620194045123"
+                  }
+                }
+              },
+              "costActual": {
+                "costInRenderSec": "67.921875",
+                "costInUSD": "0.003935218713789071",
+                "costInToken": "0.787043742757821522",
+                "costInSpark": "0.787043742757821522",
+                "costInSogni": "1.253653620194045123"
+              },
+              "completedWorkerJobs": [
+                {
+                  "id": "3552A69A-91CC-44EA-A300-88CC4F7F3205-0",
+                  "SID": "34535625-1",
+                  "workerAddressSID": 429695,
+                  "network": "fast",
+                  "costActual": {
+                    "costInRenderSec": "67.921875",
+                    "costInUSD": "0.003935218713789071",
+                    "costInToken": "0.787043742757821522",
+                    "costInSpark": "0.787043742757821522",
+                    "costInSogni": "1.253653620194045123"
+                  }
+                }
+              ]
+            },
+            "settlement": {
+              "status": "project-cost-actual-available",
+              "source": "sogni-project",
+              "tokenType": "spark"
+            }
+          }
+        }
+      }
+    ],
+    "artifacts": [
+      {
+        "id": "art_wf_durable_workflow_0797f02d-7494-4f27-9366-389b76c1f306_upscale_1",
+        "kind": "image",
+        "url": "https://media.sogni.ai/2026-12-01/3552A69A-91CC-44EA-A300-88CC4F7F3205/complete-B32C3BF9-1C9D-4ED9-A07B-177F8BDF9BF4.png?verify=1796083200-0COgDCtjK2LmWeoU4jeUFh6LqGPlLvbahONjd_ZySx0",
+        "mimeType": "image/png",
+        "toolName": "upscale_image",
+        "stepId": "upscale",
+        "metadata": {
+          "modelId": "rtx_vsr_pro",
+          "projectId": "3552A69A-91CC-44EA-A300-88CC4F7F3205"
+        }
+      }
+    ],
+    "timestamps": {
+      "createdAt": "2026-12-01T02:06:54.741Z",
+      "updatedAt": "2026-12-01T02:07:06.982Z",
+      "completedAt": "2026-12-01T02:07:06.976Z"
+    },
+    "quality": {
+      "postflightAudits": [
+        {
+          "id": "audit_wf_durable_workflow_0797f02d-7494-4f27-9366-389b76c1f306_upscale_0",
+          "workflowId": "wf_durable_workflow_0797f02d-7494-4f27-9366-389b76c1f306",
+          "stepId": "upscale",
+          "timestamp": "2026-12-01T02:07:06.970Z",
+          "ok": true,
+          "expectedCount": 1,
+          "producedCount": 1,
+          "fatalIssues": [],
+          "minorIssues": [],
+          "warnings": [
+            "audit_rules_applied:1/1"
+          ]
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "upscale",
+      "workflowId": "wf_durable_workflow_0797f02d-7494-4f27-9366-389b76c1f306",
+      "sequence": 0,
+      "status": "completed",
+      "backbone": {
+        "schemaVersion": "2026-07-18.1",
+        "modelKnowledgeVersion": "2026-07-18.1",
+        "routingPolicyVersion": "2026-04-27.1"
+      },
+      "implementation": {
+        "runtime": "sogni-api",
+        "version": "82520623e446-20261201T000627Z"
+      },
+      "tool": {
+        "name": "upscale_image",
+        "schemaVersion": "2026-07-18.1"
+      },
+      "input": {
+        "arguments": {
+          "sourceImageIndex": -1,
+          "scale": 2
+        },
+        "normalizedArguments": {
+          "sourceImageIndex": -1,
+          "scale": 2,
+          "model": "rtx_vsr_pro",
+          "numberOfMedia": 1
+        }
+      },
+      "generation": {
+        "selectedModel": "rtx_vsr_pro",
+        "params": {
+          "type": "image",
+          "modelId": "rtx_vsr_pro",
+          "positivePrompt": "",
+          "negativePrompt": "",
+          "stylePrompt": "",
+          "numberOfMedia": 1,
+          "width": 2944,
+          "height": 1280,
+          "steps": 1,
+          "numberOfPreviews": 0,
+          "startingImage": "[Blob]",
+          "startingImageStrength": 1,
+          "outputFormat": "png",
+          "sourceType": "upscale-rtx-vsr"
+        }
+      },
+      "routing": {
+        "selectedBy": "runtime-default",
+        "reasons": [
+          "selected runtime model \"rtx_vsr_pro\""
+        ],
+        "alternatives": [
+          {
+            "modelId": "rtx_vsr_pro",
+            "available": true,
+            "reason": "executed model"
+          }
+        ]
+      },
+      "cost": {
+        "estimate": {
+          "costClass": "image.standard",
+          "unit": "image",
+          "quantity": 1
+        },
+        "actual": {
+          "authority": "sogni-api",
+          "status": "available",
+          "projectId": "3552A69A-91CC-44EA-A300-88CC4F7F3205",
+          "project": {
+            "source": "sogni-project",
+            "projectId": "3552A69A-91CC-44EA-A300-88CC4F7F3205",
+            "projectSID": 34535625,
+            "status": "completed",
+            "reason": "allJobsCompleted",
+            "network": "fast",
+            "tokenType": "spark",
+            "costEstimate": {
+              "rate": {
+                "costPerBaseHQRenderInUSD": "0.005",
+                "marketUSDPriceSogni": "0.003139",
+                "costPerRenderSecUSD": "0.000057937427578215",
+                "costPerRenderSecToken": "0.011587485515643105",
+                "costPerRenderSecSpark": "0.011587485515643105",
+                "costPerRenderSecSogni": "0.018457288174009406",
+                "network": "fast",
+                "networkCostMultiplier": "1"
+              },
+              "quote": {
+                "model": {
+                  "weight": "0.787043742757821552",
+                  "secPerStep": "75.6",
+                  "secPerPreview": "0",
+                  "secForCN": "0"
+                },
+                "job": {
+                  "costInRenderSec": "67.921875",
+                  "costInUSD": "0.003935218713789071",
+                  "costInToken": "0.787043742757821522",
+                  "costInSpark": "0.787043742757821522",
+                  "costInSogni": "1.253653620194045123",
+                  "calculatedStepCount": 1
+                },
+                "project": {
+                  "costInRenderSec": "67.921875",
+                  "costInUSD": "0.003935218713789071",
+                  "costInToken": "0.787043742757821522",
+                  "costInSpark": "0.787043742757821522",
+                  "costInSogni": "1.253653620194045123"
+                }
+              }
+            },
+            "costActual": {
+              "costInRenderSec": "67.921875",
+              "costInUSD": "0.003935218713789071",
+              "costInToken": "0.787043742757821522",
+              "costInSpark": "0.787043742757821522",
+              "costInSogni": "1.253653620194045123"
+            },
+            "completedWorkerJobs": [
+              {
+                "id": "3552A69A-91CC-44EA-A300-88CC4F7F3205-0",
+                "SID": "34535625-1",
+                "workerAddressSID": 429695,
+                "network": "fast",
+                "costActual": {
+                  "costInRenderSec": "67.921875",
+                  "costInUSD": "0.003935218713789071",
+                  "costInToken": "0.787043742757821522",
+                  "costInSpark": "0.787043742757821522",
+                  "costInSogni": "1.253653620194045123"
+                }
+              }
+            ]
+          },
+          "settlement": {
+            "status": "project-cost-actual-available",
+            "source": "sogni-project",
+            "tokenType": "spark"
+          }
+        }
+      },
+      "artifacts": [
+        {
+          "id": "art_wf_durable_workflow_0797f02d-7494-4f27-9366-389b76c1f306_upscale_1",
+          "kind": "image",
+          "url": "https://media.sogni.ai/2026-12-01/3552A69A-91CC-44EA-A300-88CC4F7F3205/complete-B32C3BF9-1C9D-4ED9-A07B-177F8BDF9BF4.png?verify=1796083200-0COgDCtjK2LmWeoU4jeUFh6LqGPlLvbahONjd_ZySx0",
+          "mimeType": "image/png",
+          "toolName": "upscale_image",
+          "stepId": "upscale",
+          "metadata": {
+            "modelId": "rtx_vsr_pro",
+            "projectId": "3552A69A-91CC-44EA-A300-88CC4F7F3205"
+          }
+        }
+      ],
+      "idempotencyKey": "wf_durable_workflow_0797f02d-7494-4f27-9366-389b76c1f306:upscale:v1",
+      "retry": {
+        "count": 0,
+        "classification": "none"
+      },
+      "timestamps": {
+        "createdAt": "2026-12-01T02:07:06.962Z",
+        "updatedAt": "2026-12-01T02:07:06.962Z",
+        "completedAt": "2026-12-01T02:07:06.962Z"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "evt_wf_durable_workflow_0797f02d-7494-4f27-9366-389b76c1f306_lease_lease_wf_durable_workflow_0797f02d-7494-4f27-9366-389b76c1f306_e105d965-5619-4da6-bebc-ed5c5762c2a7",
+      "workflowId": "wf_durable_workflow_0797f02d-7494-4f27-9366-389b76c1f306",
+      "sequence": 0,
+      "timestamp": "2026-12-01T02:06:54.752Z",
+      "type": "workflow_progress",
+      "status": "running",
+      "message": "Workflow lease acquired by executor",
+      "data": {
+        "leaseId": "lease_wf_durable_workflow_0797f02d-7494-4f27-9366-389b76c1f306_e105d965-5619-4da6-bebc-ed5c5762c2a7",
+        "ownerId": "sogni-api:local:2336826",
+        "expiresAt": "2026-12-01T02:08:54.752Z",
+        "recovering": false
+      }
+    },
+    {
+      "id": "evt_upscale_started",
+      "workflowId": "wf_durable_workflow_0797f02d-7494-4f27-9366-389b76c1f306",
+      "sequence": 0,
+      "timestamp": "2026-12-01T02:07:06.962Z",
+      "type": "step_started",
+      "status": "running",
+      "message": "Executing upscale_image",
+      "data": {
+        "stepId": "upscale",
+        "toolName": "upscale_image"
+      }
+    },
+    {
+      "id": "evt_upscale_completed",
+      "workflowId": "wf_durable_workflow_0797f02d-7494-4f27-9366-389b76c1f306",
+      "sequence": 1,
+      "timestamp": "2026-12-01T02:07:06.962Z",
+      "type": "step_completed",
+      "status": "completed",
+      "message": "Completed upscale_image",
+      "data": {
+        "stepId": "upscale",
+        "toolName": "upscale_image",
+        "artifactIds": [
+          "art_wf_durable_workflow_0797f02d-7494-4f27-9366-389b76c1f306_upscale_1"
+        ],
+        "billingPreview": {
+          "authority": "sogni-api",
+          "status": "available",
+          "source": "sdk-estimate-cost",
+          "requested": {
+            "model": "rtx_vsr_pro",
+            "imageCount": 1,
+            "stepCount": 1,
+            "previewCount": 0,
+            "cnEnabled": false,
+            "startingImageStrength": 1,
+            "tokenType": "spark",
+            "network": "fast",
+            "guidance": 0,
+            "contextImages": 0,
+            "width": 2944,
+            "height": 1280,
+            "outputFormat": "png"
+          },
+          "quote": {
+            "token": "0.7870437427578215",
+            "usd": "0.003935218713789071"
+          }
+        },
+        "billingActual": {
+          "authority": "sogni-api",
+          "status": "available",
+          "projectId": "3552A69A-91CC-44EA-A300-88CC4F7F3205",
+          "project": {
+            "source": "sogni-project",
+            "projectId": "3552A69A-91CC-44EA-A300-88CC4F7F3205",
+            "projectSID": 34535625,
+            "status": "completed",
+            "reason": "allJobsCompleted",
+            "network": "fast",
+            "tokenType": "spark",
+            "costEstimate": {
+              "rate": {
+                "costPerBaseHQRenderInUSD": "0.005",
+                "marketUSDPriceSogni": "0.003139",
+                "costPerRenderSecUSD": "0.000057937427578215",
+                "costPerRenderSecToken": "0.011587485515643105",
+                "costPerRenderSecSpark": "0.011587485515643105",
+                "costPerRenderSecSogni": "0.018457288174009406",
+                "network": "fast",
+                "networkCostMultiplier": "1"
+              },
+              "quote": {
+                "model": {
+                  "weight": "0.787043742757821552",
+                  "secPerStep": "75.6",
+                  "secPerPreview": "0",
+                  "secForCN": "0"
+                },
+                "job": {
+                  "costInRenderSec": "67.921875",
+                  "costInUSD": "0.003935218713789071",
+                  "costInToken": "0.787043742757821522",
+                  "costInSpark": "0.787043742757821522",
+                  "costInSogni": "1.253653620194045123",
+                  "calculatedStepCount": 1
+                },
+                "project": {
+                  "costInRenderSec": "67.921875",
+                  "costInUSD": "0.003935218713789071",
+                  "costInToken": "0.787043742757821522",
+                  "costInSpark": "0.787043742757821522",
+                  "costInSogni": "1.253653620194045123"
+                }
+              }
+            },
+            "costActual": {
+              "costInRenderSec": "67.921875",
+              "costInUSD": "0.003935218713789071",
+              "costInToken": "0.787043742757821522",
+              "costInSpark": "0.787043742757821522",
+              "costInSogni": "1.253653620194045123"
+            },
+            "completedWorkerJobs": [
+              {
+                "id": "3552A69A-91CC-44EA-A300-88CC4F7F3205-0",
+                "SID": "34535625-1",
+                "workerAddressSID": 429695,
+                "network": "fast",
+                "costActual": {
+                  "costInRenderSec": "67.921875",
+                  "costInUSD": "0.003935218713789071",
+                  "costInToken": "0.787043742757821522",
+                  "costInSpark": "0.787043742757821522",
+                  "costInSogni": "1.253653620194045123"
+                }
+              }
+            ]
+          },
+          "settlement": {
+            "status": "project-cost-actual-available",
+            "source": "sogni-project",
+            "tokenType": "spark"
+          }
+        }
+      }
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "art_wf_durable_workflow_0797f02d-7494-4f27-9366-389b76c1f306_upscale_1",
+      "kind": "image",
+      "url": "https://media.sogni.ai/2026-12-01/3552A69A-91CC-44EA-A300-88CC4F7F3205/complete-B32C3BF9-1C9D-4ED9-A07B-177F8BDF9BF4.png?verify=1796083200-0COgDCtjK2LmWeoU4jeUFh6LqGPlLvbahONjd_ZySx0",
+      "mimeType": "image/png",
+      "toolName": "upscale_image",
+      "stepId": "upscale",
+      "metadata": {
+        "modelId": "rtx_vsr_pro",
+        "projectId": "3552A69A-91CC-44EA-A300-88CC4F7F3205"
+      }
+    }
+  ],
+  "billingPreviews": [
+    {
+      "id": "upscale",
+      "authority": "sogni-api",
+      "estimate": {
+        "costClass": "image.standard",
+        "unit": "image",
+        "quantity": 1
+      },
+      "preview": {
+        "authority": "sogni-api",
+        "status": "available",
+        "source": "sdk-estimate-cost",
+        "requested": {
+          "model": "rtx_vsr_pro",
+          "imageCount": 1,
+          "stepCount": 1,
+          "previewCount": 0,
+          "cnEnabled": false,
+          "startingImageStrength": 1,
+          "tokenType": "spark",
+          "network": "fast",
+          "guidance": 0,
+          "contextImages": 0,
+          "width": 2944,
+          "height": 1280,
+          "outputFormat": "png"
+        },
+        "quote": {
+          "token": "0.7870437427578215",
+          "usd": "0.003935218713789071"
+        }
+      },
+      "actual": {
+        "authority": "sogni-api",
+        "status": "available",
+        "projectId": "3552A69A-91CC-44EA-A300-88CC4F7F3205",
+        "project": {
+          "source": "sogni-project",
+          "projectId": "3552A69A-91CC-44EA-A300-88CC4F7F3205",
+          "projectSID": 34535625,
+          "status": "completed",
+          "reason": "allJobsCompleted",
+          "network": "fast",
+          "tokenType": "spark",
+          "costEstimate": {
+            "rate": {
+              "costPerBaseHQRenderInUSD": "0.005",
+              "marketUSDPriceSogni": "0.003139",
+              "costPerRenderSecUSD": "0.000057937427578215",
+              "costPerRenderSecToken": "0.011587485515643105",
+              "costPerRenderSecSpark": "0.011587485515643105",
+              "costPerRenderSecSogni": "0.018457288174009406",
+              "network": "fast",
+              "networkCostMultiplier": "1"
+            },
+            "quote": {
+              "model": {
+                "weight": "0.787043742757821552",
+                "secPerStep": "75.6",
+                "secPerPreview": "0",
+                "secForCN": "0"
+              },
+              "job": {
+                "costInRenderSec": "67.921875",
+                "costInUSD": "0.003935218713789071",
+                "costInToken": "0.787043742757821522",
+                "costInSpark": "0.787043742757821522",
+                "costInSogni": "1.253653620194045123",
+                "calculatedStepCount": 1
+              },
+              "project": {
+                "costInRenderSec": "67.921875",
+                "costInUSD": "0.003935218713789071",
+                "costInToken": "0.787043742757821522",
+                "costInSpark": "0.787043742757821522",
+                "costInSogni": "1.253653620194045123"
+              }
+            }
+          },
+          "costActual": {
+            "costInRenderSec": "67.921875",
+            "costInUSD": "0.003935218713789071",
+            "costInToken": "0.787043742757821522",
+            "costInSpark": "0.787043742757821522",
+            "costInSogni": "1.253653620194045123"
+          },
+          "completedWorkerJobs": [
+            {
+              "id": "3552A69A-91CC-44EA-A300-88CC4F7F3205-0",
+              "SID": "34535625-1",
+              "workerAddressSID": 429695,
+              "network": "fast",
+              "costActual": {
+                "costInRenderSec": "67.921875",
+                "costInUSD": "0.003935218713789071",
+                "costInToken": "0.787043742757821522",
+                "costInSpark": "0.787043742757821522",
+                "costInSogni": "1.253653620194045123"
+              }
+            }
+          ]
+        },
+        "settlement": {
+          "status": "project-cost-actual-available",
+          "source": "sogni-project",
+          "tokenType": "spark"
+        }
+      }
+    }
+  ],
+  "dispatchLedgerVersion": 1,
+  "createTime": 1796090814741,
+  "updateTime": 1796090826982,
+  "dispatchLedger": [
+    {
+      "entryId": "upscale:1:ac61216a-351d-4df1-bb30-3a3865816640",
+      "toolCallId": "wf_durable_workflow_0797f02d-7494-4f27-9366-389b76c1f306_upscale",
+      "toolName": "upscale_image",
+      "stepId": "upscale",
+      "attempt": 1,
+      "state": "resolved",
+      "projectIds": [
+        "3552A69A-91CC-44EA-A300-88CC4F7F3205"
+      ],
+      "appSource": "sogni-api",
+      "createdAt": 1796090814774,
+      "updatedAt": 1796090826967,
+      "createStartedAt": 1796090815293,
+      "result": {
+        "content": "{\"success\":true,\"message\":\"Successfully generated 1 image using rtx_vsr_pro. The result is already displayed to the user. Do NOT include any URLs or links in your response.\",\"mediaType\":\"image\",\"resultCount\":1,\"startIndex\":0,\"indices\":[0]}",
+        "mediaUrls": [
+          {
+            "url": "https://media.sogni.ai/2026-12-01/3552A69A-91CC-44EA-A300-88CC4F7F3205/complete-B32C3BF9-1C9D-4ED9-A07B-177F8BDF9BF4.png?verify=1796083200-0COgDCtjK2LmWeoU4jeUFh6LqGPlLvbahONjd_ZySx0",
+            "mediaType": "image",
+            "width": 2944,
+            "height": 1280,
+            "modelKey": "rtx_vsr_pro",
+            "modelDisplayName": "rtx_vsr_pro",
+            "toolName": "upscale_image"
+          }
+        ],
+        "creativeAgent": {
+          "workflowId": "wf_durable_workflow_0797f02d-7494-4f27-9366-389b76c1f306",
+          "status": "completed",
+          "step": {
+            "id": "upscale",
+            "workflowId": "wf_durable_workflow_0797f02d-7494-4f27-9366-389b76c1f306",
+            "sequence": 0,
+            "status": "completed",
+            "backbone": {
+              "schemaVersion": "2026-07-18.1",
+              "modelKnowledgeVersion": "2026-07-18.1",
+              "routingPolicyVersion": "2026-04-27.1"
+            },
+            "implementation": {
+              "runtime": "sogni-api",
+              "version": "82520623e446-20261201T000627Z"
+            },
+            "tool": {
+              "name": "upscale_image",
+              "schemaVersion": "2026-07-18.1"
+            },
+            "input": {
+              "arguments": {
+                "sourceImageIndex": -1,
+                "scale": 2
+              },
+              "normalizedArguments": {
+                "sourceImageIndex": -1,
+                "scale": 2,
+                "model": "rtx_vsr_pro",
+                "numberOfMedia": 1
+              }
+            },
+            "generation": {
+              "selectedModel": "rtx_vsr_pro",
+              "params": {
+                "type": "image",
+                "modelId": "rtx_vsr_pro",
+                "positivePrompt": "",
+                "negativePrompt": "",
+                "stylePrompt": "",
+                "numberOfMedia": 1,
+                "width": 2944,
+                "height": 1280,
+                "steps": 1,
+                "numberOfPreviews": 0,
+                "startingImage": "[Blob]",
+                "startingImageStrength": 1,
+                "outputFormat": "png",
+                "sourceType": "upscale-rtx-vsr"
+              }
+            },
+            "routing": {
+              "selectedBy": "runtime-default",
+              "reasons": [
+                "selected runtime model \"rtx_vsr_pro\""
+              ],
+              "alternatives": [
+                {
+                  "modelId": "rtx_vsr_pro",
+                  "available": true,
+                  "reason": "executed model"
+                }
+              ]
+            },
+            "cost": {
+              "estimate": {
+                "costClass": "image.standard",
+                "unit": "image",
+                "quantity": 1
+              },
+              "actual": {
+                "authority": "sogni-api",
+                "status": "available",
+                "projectId": "3552A69A-91CC-44EA-A300-88CC4F7F3205",
+                "project": {
+                  "source": "sogni-project",
+                  "projectId": "3552A69A-91CC-44EA-A300-88CC4F7F3205",
+                  "projectSID": 34535625,
+                  "status": "completed",
+                  "reason": "allJobsCompleted",
+                  "network": "fast",
+                  "tokenType": "spark",
+                  "costEstimate": {
+                    "rate": {
+                      "costPerBaseHQRenderInUSD": "0.005",
+                      "marketUSDPriceSogni": "0.003139",
+                      "costPerRenderSecUSD": "0.000057937427578215",
+                      "costPerRenderSecToken": "0.011587485515643105",
+                      "costPerRenderSecSpark": "0.011587485515643105",
+                      "costPerRenderSecSogni": "0.018457288174009406",
+                      "network": "fast",
+                      "networkCostMultiplier": "1"
+                    },
+                    "quote": {
+                      "model": {
+                        "weight": "0.787043742757821552",
+                        "secPerStep": "75.6",
+                        "secPerPreview": "0",
+                        "secForCN": "0"
+                      },
+                      "job": {
+                        "costInRenderSec": "67.921875",
+                        "costInUSD": "0.003935218713789071",
+                        "costInToken": "0.787043742757821522",
+                        "costInSpark": "0.787043742757821522",
+                        "costInSogni": "1.253653620194045123",
+                        "calculatedStepCount": 1
+                      },
+                      "project": {
+                        "costInRenderSec": "67.921875",
+                        "costInUSD": "0.003935218713789071",
+                        "costInToken": "0.787043742757821522",
+                        "costInSpark": "0.787043742757821522",
+                        "costInSogni": "1.253653620194045123"
+                      }
+                    }
+                  },
+                  "costActual": {
+                    "costInRenderSec": "67.921875",
+                    "costInUSD": "0.003935218713789071",
+                    "costInToken": "0.787043742757821522",
+                    "costInSpark": "0.787043742757821522",
+                    "costInSogni": "1.253653620194045123"
+                  },
+                  "completedWorkerJobs": [
+                    {
+                      "id": "3552A69A-91CC-44EA-A300-88CC4F7F3205-0",
+                      "SID": "34535625-1",
+                      "workerAddressSID": 429695,
+                      "network": "fast",
+                      "costActual": {
+                        "costInRenderSec": "67.921875",
+                        "costInUSD": "0.003935218713789071",
+                        "costInToken": "0.787043742757821522",
+                        "costInSpark": "0.787043742757821522",
+                        "costInSogni": "1.253653620194045123"
+                      }
+                    }
+                  ]
+                },
+                "settlement": {
+                  "status": "project-cost-actual-available",
+                  "source": "sogni-project",
+                  "tokenType": "spark"
+                }
+              }
+            },
+            "artifacts": [
+              {
+                "id": "art_wf_durable_workflow_0797f02d-7494-4f27-9366-389b76c1f306_upscale_1",
+                "kind": "image",
+                "url": "https://media.sogni.ai/2026-12-01/3552A69A-91CC-44EA-A300-88CC4F7F3205/complete-B32C3BF9-1C9D-4ED9-A07B-177F8BDF9BF4.png?verify=1796083200-0COgDCtjK2LmWeoU4jeUFh6LqGPlLvbahONjd_ZySx0",
+                "mimeType": "image/png",
+                "toolName": "upscale_image",
+                "stepId": "upscale",
+                "metadata": {
+                  "modelId": "rtx_vsr_pro",
+                  "projectId": "3552A69A-91CC-44EA-A300-88CC4F7F3205"
+                }
+              }
+            ],
+            "idempotencyKey": "wf_durable_workflow_0797f02d-7494-4f27-9366-389b76c1f306:upscale:v1",
+            "retry": {
+              "count": 0,
+              "classification": "none"
+            },
+            "timestamps": {
+              "createdAt": "2026-12-01T02:07:06.962Z",
+              "updatedAt": "2026-12-01T02:07:06.962Z",
+              "completedAt": "2026-12-01T02:07:06.962Z"
+            }
+          },
+          "events": [
+            {
+              "id": "evt_upscale_started",
+              "workflowId": "wf_durable_workflow_0797f02d-7494-4f27-9366-389b76c1f306",
+              "sequence": 0,
+              "timestamp": "2026-12-01T02:07:06.962Z",
+              "type": "step_started",
+              "status": "running",
+              "message": "Executing upscale_image",
+              "data": {
+                "stepId": "upscale",
+                "toolName": "upscale_image"
+              }
+            },
+            {
+              "id": "evt_upscale_completed",
+              "workflowId": "wf_durable_workflow_0797f02d-7494-4f27-9366-389b76c1f306",
+              "sequence": 1,
+              "timestamp": "2026-12-01T02:07:06.962Z",
+              "type": "step_completed",
+              "status": "completed",
+              "message": "Completed upscale_image",
+              "data": {
+                "stepId": "upscale",
+                "toolName": "upscale_image",
+                "artifactIds": [
+                  "art_wf_durable_workflow_0797f02d-7494-4f27-9366-389b76c1f306_upscale_1"
+                ],
+                "billingPreview": {
+                  "authority": "sogni-api",
+                  "status": "available",
+                  "source": "sdk-estimate-cost",
+                  "requested": {
+                    "model": "rtx_vsr_pro",
+                    "imageCount": 1,
+                    "stepCount": 1,
+                    "previewCount": 0,
+                    "cnEnabled": false,
+                    "startingImageStrength": 1,
+                    "tokenType": "spark",
+                    "network": "fast",
+                    "guidance": 0,
+                    "contextImages": 0,
+                    "width": 2944,
+                    "height": 1280,
+                    "outputFormat": "png"
+                  },
+                  "quote": {
+                    "token": "0.7870437427578215",
+                    "usd": "0.003935218713789071"
+                  }
+                },
+                "billingActual": {
+                  "authority": "sogni-api",
+                  "status": "available",
+                  "projectId": "3552A69A-91CC-44EA-A300-88CC4F7F3205",
+                  "project": {
+                    "source": "sogni-project",
+                    "projectId": "3552A69A-91CC-44EA-A300-88CC4F7F3205",
+                    "projectSID": 34535625,
+                    "status": "completed",
+                    "reason": "allJobsCompleted",
+                    "network": "fast",
+                    "tokenType": "spark",
+                    "costEstimate": {
+                      "rate": {
+                        "costPerBaseHQRenderInUSD": "0.005",
+                        "marketUSDPriceSogni": "0.003139",
+                        "costPerRenderSecUSD": "0.000057937427578215",
+                        "costPerRenderSecToken": "0.011587485515643105",
+                        "costPerRenderSecSpark": "0.011587485515643105",
+                        "costPerRenderSecSogni": "0.018457288174009406",
+                        "network": "fast",
+                        "networkCostMultiplier": "1"
+                      },
+                      "quote": {
+                        "model": {
+                          "weight": "0.787043742757821552",
+                          "secPerStep": "75.6",
+                          "secPerPreview": "0",
+                          "secForCN": "0"
+                        },
+                        "job": {
+                          "costInRenderSec": "67.921875",
+                          "costInUSD": "0.003935218713789071",
+                          "costInToken": "0.787043742757821522",
+                          "costInSpark": "0.787043742757821522",
+                          "costInSogni": "1.253653620194045123",
+                          "calculatedStepCount": 1
+                        },
+                        "project": {
+                          "costInRenderSec": "67.921875",
+                          "costInUSD": "0.003935218713789071",
+                          "costInToken": "0.787043742757821522",
+                          "costInSpark": "0.787043742757821522",
+                          "costInSogni": "1.253653620194045123"
+                        }
+                      }
+                    },
+                    "costActual": {
+                      "costInRenderSec": "67.921875",
+                      "costInUSD": "0.003935218713789071",
+                      "costInToken": "0.787043742757821522",
+                      "costInSpark": "0.787043742757821522",
+                      "costInSogni": "1.253653620194045123"
+                    },
+                    "completedWorkerJobs": [
+                      {
+                        "id": "3552A69A-91CC-44EA-A300-88CC4F7F3205-0",
+                        "SID": "34535625-1",
+                        "workerAddressSID": 429695,
+                        "network": "fast",
+                        "costActual": {
+                          "costInRenderSec": "67.921875",
+                          "costInUSD": "0.003935218713789071",
+                          "costInToken": "0.787043742757821522",
+                          "costInSpark": "0.787043742757821522",
+                          "costInSogni": "1.253653620194045123"
+                        }
+                      }
+                    ]
+                  },
+                  "settlement": {
+                    "status": "project-cost-actual-available",
+                    "source": "sogni-project",
+                    "tokenType": "spark"
+                  }
+                }
+              }
+            }
+          ],
+          "artifacts": [
+            {
+              "id": "art_wf_durable_workflow_0797f02d-7494-4f27-9366-389b76c1f306_upscale_1",
+              "kind": "image",
+              "url": "https://media.sogni.ai/2026-12-01/3552A69A-91CC-44EA-A300-88CC4F7F3205/complete-B32C3BF9-1C9D-4ED9-A07B-177F8BDF9BF4.png?verify=1796083200-0COgDCtjK2LmWeoU4jeUFh6LqGPlLvbahONjd_ZySx0",
+              "mimeType": "image/png",
+              "toolName": "upscale_image",
+              "stepId": "upscale",
+              "metadata": {
+                "modelId": "rtx_vsr_pro",
+                "projectId": "3552A69A-91CC-44EA-A300-88CC4F7F3205"
+              }
+            }
+          ],
+          "billingPreview": {
+            "authority": "sogni-api",
+            "estimate": {
+              "costClass": "image.standard",
+              "unit": "image",
+              "quantity": 1
+            },
+            "preview": {
+              "authority": "sogni-api",
+              "status": "available",
+              "source": "sdk-estimate-cost",
+              "requested": {
+                "model": "rtx_vsr_pro",
+                "imageCount": 1,
+                "stepCount": 1,
+                "previewCount": 0,
+                "cnEnabled": false,
+                "startingImageStrength": 1,
+                "tokenType": "spark",
+                "network": "fast",
+                "guidance": 0,
+                "contextImages": 0,
+                "width": 2944,
+                "height": 1280,
+                "outputFormat": "png"
+              },
+              "quote": {
+                "token": "0.7870437427578215",
+                "usd": "0.003935218713789071"
+              }
+            },
+            "actual": {
+              "authority": "sogni-api",
+              "status": "available",
+              "projectId": "3552A69A-91CC-44EA-A300-88CC4F7F3205",
+              "project": {
+                "source": "sogni-project",
+                "projectId": "3552A69A-91CC-44EA-A300-88CC4F7F3205",
+                "projectSID": 34535625,
+                "status": "completed",
+                "reason": "allJobsCompleted",
+                "network": "fast",
+                "tokenType": "spark",
+                "costEstimate": {
+                  "rate": {
+                    "costPerBaseHQRenderInUSD": "0.005",
+                    "marketUSDPriceSogni": "0.003139",
+                    "costPerRenderSecUSD": "0.000057937427578215",
+                    "costPerRenderSecToken": "0.011587485515643105",
+                    "costPerRenderSecSpark": "0.011587485515643105",
+                    "costPerRenderSecSogni": "0.018457288174009406",
+                    "network": "fast",
+                    "networkCostMultiplier": "1"
+                  },
+                  "quote": {
+                    "model": {
+                      "weight": "0.787043742757821552",
+                      "secPerStep": "75.6",
+                      "secPerPreview": "0",
+                      "secForCN": "0"
+                    },
+                    "job": {
+                      "costInRenderSec": "67.921875",
+                      "costInUSD": "0.003935218713789071",
+                      "costInToken": "0.787043742757821522",
+                      "costInSpark": "0.787043742757821522",
+                      "costInSogni": "1.253653620194045123",
+                      "calculatedStepCount": 1
+                    },
+                    "project": {
+                      "costInRenderSec": "67.921875",
+                      "costInUSD": "0.003935218713789071",
+                      "costInToken": "0.787043742757821522",
+                      "costInSpark": "0.787043742757821522",
+                      "costInSogni": "1.253653620194045123"
+                    }
+                  }
+                },
+                "costActual": {
+                  "costInRenderSec": "67.921875",
+                  "costInUSD": "0.003935218713789071",
+                  "costInToken": "0.787043742757821522",
+                  "costInSpark": "0.787043742757821522",
+                  "costInSogni": "1.253653620194045123"
+                },
+                "completedWorkerJobs": [
+                  {
+                    "id": "3552A69A-91CC-44EA-A300-88CC4F7F3205-0",
+                    "SID": "34535625-1",
+                    "workerAddressSID": 429695,
+                    "network": "fast",
+                    "costActual": {
+                      "costInRenderSec": "67.921875",
+                      "costInUSD": "0.003935218713789071",
+                      "costInToken": "0.787043742757821522",
+                      "costInSpark": "0.787043742757821522",
+                      "costInSogni": "1.253653620194045123"
+                    }
+                  }
+                ]
+              },
+              "settlement": {
+                "status": "project-cost-actual-available",
+                "source": "sogni-project",
+                "tokenType": "spark"
+              }
+            }
+          }
+        }
+      },
+      "checkpointed": true
+    }
+  ],
+  "billingPreview": {
+    "authority": "sogni-api",
+    "estimate": {
+      "costClass": "image.standard",
+      "unit": "image",
+      "quantity": 1
+    },
+    "preview": {
+      "authority": "sogni-api",
+      "status": "available",
+      "source": "sdk-estimate-cost",
+      "requested": {
+        "model": "rtx_vsr_pro",
+        "imageCount": 1,
+        "stepCount": 1,
+        "previewCount": 0,
+        "cnEnabled": false,
+        "startingImageStrength": 1,
+        "tokenType": "spark",
+        "network": "fast",
+        "guidance": 0,
+        "contextImages": 0,
+        "width": 2944,
+        "height": 1280,
+        "outputFormat": "png"
+      },
+      "quote": {
+        "token": "0.7870437427578215",
+        "usd": "0.003935218713789071"
+      }
+    },
+    "actual": {
+      "authority": "sogni-api",
+      "status": "available",
+      "projectId": "3552A69A-91CC-44EA-A300-88CC4F7F3205",
+      "project": {
+        "source": "sogni-project",
+        "projectId": "3552A69A-91CC-44EA-A300-88CC4F7F3205",
+        "projectSID": 34535625,
+        "status": "completed",
+        "reason": "allJobsCompleted",
+        "network": "fast",
+        "tokenType": "spark",
+        "costEstimate": {
+          "rate": {
+            "costPerBaseHQRenderInUSD": "0.005",
+            "marketUSDPriceSogni": "0.003139",
+            "costPerRenderSecUSD": "0.000057937427578215",
+            "costPerRenderSecToken": "0.011587485515643105",
+            "costPerRenderSecSpark": "0.011587485515643105",
+            "costPerRenderSecSogni": "0.018457288174009406",
+            "network": "fast",
+            "networkCostMultiplier": "1"
+          },
+          "quote": {
+            "model": {
+              "weight": "0.787043742757821552",
+              "secPerStep": "75.6",
+              "secPerPreview": "0",
+              "secForCN": "0"
+            },
+            "job": {
+              "costInRenderSec": "67.921875",
+              "costInUSD": "0.003935218713789071",
+              "costInToken": "0.787043742757821522",
+              "costInSpark": "0.787043742757821522",
+              "costInSogni": "1.253653620194045123",
+              "calculatedStepCount": 1
+            },
+            "project": {
+              "costInRenderSec": "67.921875",
+              "costInUSD": "0.003935218713789071",
+              "costInToken": "0.787043742757821522",
+              "costInSpark": "0.787043742757821522",
+              "costInSogni": "1.253653620194045123"
+            }
+          }
+        },
+        "costActual": {
+          "costInRenderSec": "67.921875",
+          "costInUSD": "0.003935218713789071",
+          "costInToken": "0.787043742757821522",
+          "costInSpark": "0.787043742757821522",
+          "costInSogni": "1.253653620194045123"
+        },
+        "completedWorkerJobs": [
+          {
+            "id": "3552A69A-91CC-44EA-A300-88CC4F7F3205-0",
+            "SID": "34535625-1",
+            "workerAddressSID": 429695,
+            "network": "fast",
+            "costActual": {
+              "costInRenderSec": "67.921875",
+              "costInUSD": "0.003935218713789071",
+              "costInToken": "0.787043742757821522",
+              "costInSpark": "0.787043742757821522",
+              "costInSogni": "1.253653620194045123"
+            }
+          }
+        ]
+      },
+      "settlement": {
+        "status": "project-cost-actual-available",
+        "source": "sogni-project",
+        "tokenType": "spark"
+      }
+    }
+  },
+  "quality": {
+    "postflightAudits": [
+      {
+        "id": "audit_wf_durable_workflow_0797f02d-7494-4f27-9366-389b76c1f306_upscale_0",
+        "workflowId": "wf_durable_workflow_0797f02d-7494-4f27-9366-389b76c1f306",
+        "stepId": "upscale",
+        "timestamp": "2026-12-01T02:07:06.970Z",
+        "ok": true,
+        "expectedCount": 1,
+        "producedCount": 1,
+        "fatalIssues": [],
+        "minorIssues": [],
+        "warnings": [
+          "audit_rules_applied:1/1"
+        ]
+      }
+    ]
+  }
+}

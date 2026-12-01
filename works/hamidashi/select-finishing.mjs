@@ -1,0 +1,11 @@
+import sharp from 'sharp';
+import {readFileSync,writeFileSync} from 'node:fs';
+import {dirname,join} from 'node:path';
+import {fileURLToPath} from 'node:url';
+const root=dirname(fileURLToPath(import.meta.url));
+const source='cand/finishing/p17-2.1.png';
+await sharp(join(root,'art',source)).grayscale().png().toFile(join(root,'art/p17-2.png'));
+const selections=JSON.parse(readFileSync(join(root,'art/selections.json')));
+selections['p17-2']=source;
+writeFileSync(join(root,'art/selections.json'),JSON.stringify(selections,null,2)+'\n');
+console.log('Selected P17-2 finishing candidate 1: one ground brush, shoulders clear');

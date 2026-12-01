@@ -1,0 +1,121 @@
+[
+  {
+    "id": "p2-2",
+    "candidate": 3,
+    "crop": {
+      "left": 197,
+      "top": 241,
+      "width": 886,
+      "height": 1088
+    },
+    "reason": "Only clean unlettered redraw; editorial zoom restores teacher mouth, paper and ceiling to the approved staging. Candidates 1/2 invented balloons.",
+    "prepared": "p2-2-selected.png",
+    "frameMm": {
+      "w": 73.75,
+      "h": 90.51724137931033
+    },
+    "superResolve": false
+  },
+  {
+    "id": "p6-1",
+    "candidate": 1,
+    "reason": "Best exact giant-creature scale and girl pose; correct plain sailor blouse/star hairclip. Candidate 2 adds shirt stars; candidate 3 shrinks reveal and adds a second moon. Broad black masses require recorded screen finishing.",
+    "prepared": "p6-1-selected.png",
+    "frameMm": {
+      "w": 188,
+      "h": 175.61336281
+    },
+    "crop": {
+      "left": 5,
+      "top": 0,
+      "width": 1781,
+      "height": 1664
+    },
+    "superResolve": true
+  },
+  {
+    "id": "p6-2",
+    "candidate": 3,
+    "crop": {
+      "left": 145,
+      "top": 102,
+      "width": 1151,
+      "height": 1035
+    },
+    "reason": "Clean unlettered pose, with editorial zoom restoring the falling girl scale and mouth position; 1/2 invent upper-right balloons.",
+    "prepared": "p6-2-selected.png",
+    "frameMm": {
+      "w": 78.19190162,
+      "h": 70.29780346000001
+    },
+    "superResolve": false
+  },
+  {
+    "id": "p6-3",
+    "candidate": 3,
+    "crop": {
+      "left": 300,
+      "top": 327,
+      "width": 1016,
+      "height": 1041
+    },
+    "reason": "Only candidate removes the baked-in reservation rectangle; editorial zoom restores monster/girl scale and hanging feet. 1/2 preserve the white patch.",
+    "prepared": "p6-3-selected.png",
+    "frameMm": {
+      "w": 76.71039051,
+      "h": 78.62171154999999
+    },
+    "superResolve": false
+  },
+  {
+    "id": "p10-1",
+    "candidate": 1,
+    "reason": "Keeps existing frontal close-up and face proportions with clean facial lines; 2 changes eye/eyebrow attitude, 3 widens the shot.",
+    "prepared": "p10-1-selected.png",
+    "frameMm": {
+      "w": 73.75,
+      "h": 70
+    },
+    "crop": {
+      "left": 0,
+      "top": 4,
+      "width": 1408,
+      "height": 1336
+    },
+    "superResolve": false
+  },
+  {
+    "id": "p10-2",
+    "candidate": 2,
+    "reason": "Faithful brush/floor-paper/child staging and restrained dot shading; 1 retains more smooth robe shading, 3 widens shot and loses action scale.",
+    "prepared": "p10-2-selected.png",
+    "frameMm": {
+      "w": 73.75,
+      "h": 70
+    },
+    "crop": {
+      "left": 0,
+      "top": 4,
+      "width": 1408,
+      "height": 1336
+    },
+    "superResolve": false
+  },
+  {
+    "id": "p10-3",
+    "candidate": 2,
+    "reason": "Preserves both faces, brush grip and reassuring hand at the current wide framing; 4 shrinks figures and adds a child headband.",
+    "prepared": "p10-3-selected.png",
+    "frameMm": {
+      "w": 150,
+      "h": 77
+    },
+    "crop": {
+      "left": 0,
+      "top": 18,
+      "width": 2048,
+      "height": 1051
+    },
+    "superResolve": false
+  }
+]

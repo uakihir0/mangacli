@@ -1,0 +1,3237 @@
+mangacli: 1
+engine: 1
+meta:
+  title: ハミダシ
+  lang: ja
+page:
+  size: B5
+  bleed: 3mm
+  color: mono
+  gutter:
+    col: 2.5mm
+    row: 5mm
+book:
+  binding: right
+  readingDirection: rtl
+  firstPageSide: left
+  pageNumbers:
+    position: bottom-outer
+characters:
+  souma:
+    name: 筆坂ソウマ
+  hiyori:
+    name: 白石陽和
+  gensai:
+    name: 筆坂ゲンサイ
+  nagui:
+    name: 名喰い
+  teacher:
+    name: 先生
+  mob1:
+    name: 級友Ａ
+  mob2:
+    name: 級友Ｂ
+  childSouma:
+    name: 幼いソウマ
+defaults:
+  panel:
+    border:
+      width: 0.5mm
+  balloon:
+    fontSize: 18Q
+    writing: vertical
+    lineHeight: 1.25
+    padding:
+      - 0.45em
+      - 0.55em
+    maxChars: 7
+assets:
+  p1-1:
+    src: ./art/p1-1.png
+  p2-1:
+    src: ./art/p2-1.png
+  p2-2:
+    src: ./art/p2-2.png
+    anchors:
+      teacher-mouth: &a1
+        - 576
+        - 310
+      mouth: *a1
+    regions:
+      face-teacher: &a2
+        - 507
+        - 183
+        - 138
+        - 155
+      face: *a2
+    character: teacher
+  p2-3:
+    src: ./art/p2-3.png
+    anchors:
+      souma-mouth: &a3
+        - 588
+        - 718
+      mouth: *a3
+    regions:
+      face-souma: &a4
+        - 461
+        - 535
+        - 230
+        - 239
+      face: *a4
+    character: souma
+  p2-4:
+    src: ./art/p2-4.png
+    anchors: {}
+    regions: {}
+    characters:
+      mob1:
+        anchors:
+          mouth:
+            - 1249
+            - 476
+        regions:
+          face:
+            - 1147
+            - 307
+            - 184
+            - 215
+      mob2:
+        anchors:
+          mouth:
+            - 1372
+            - 468
+        regions:
+          face:
+            - 1311
+            - 300
+            - 184
+            - 215
+  p3-1:
+    src: ./art/p3-1.png
+    anchors:
+      hiyori-mouth: &a5
+        - 790
+        - 614
+      mouth: *a5
+    regions:
+      face-hiyori: &a6
+        - 657
+        - 410
+        - 292
+        - 294
+      face: *a6
+    character: hiyori
+  p3-2:
+    src: ./art/p3-2.png
+    anchors:
+      souma-mouth: &a7
+        - 535
+        - 480
+      mouth: *a7
+    regions:
+      face-souma: &a8
+        - 450
+        - 307
+        - 304
+        - 256
+      face: *a8
+    character: souma
+  p3-3:
+    src: ./art/p3-3.png
+    anchors:
+      hiyori-mouth: &a9
+        - 942
+        - 253
+      mouth: *a9
+    regions:
+      face-hiyori: &a10
+        - 799
+        - 31
+        - 369
+        - 276
+      face: *a10
+    character: hiyori
+  p3-4:
+    src: ./art/p3-4.png
+    anchors:
+      souma-mouth: &a11
+        - 304
+        - 576
+      mouth: *a11
+    regions:
+      face-souma: &a12
+        - 231
+        - 371
+        - 280
+        - 269
+      face: *a12
+    character: souma
+  p3-5:
+    src: ./art/p3-5.png
+  p4-1:
+    src: ./art/p4-1.png
+  p4-2:
+    src: ./art/p4-2.png
+    anchors:
+      hiyori-mouth: &a13
+        - 737
+        - 538
+      mouth: *a13
+    regions:
+      face-hiyori: &a14
+        - 599
+        - 323
+        - 265
+        - 269
+      face: *a14
+    character: hiyori
+  p4-3:
+    src: ./art/p4-3.png
+    anchors:
+      souma-mouth: &a15
+        - 541
+        - 470
+      mouth: *a15
+    regions:
+      face-souma: &a16
+        - 380
+        - 309
+        - 265
+        - 228
+      face: *a16
+    character: souma
+  p4-4:
+    src: ./art/p4-4.png
+    anchors:
+      hiyori-mouth: &a17
+        - 1106
+        - 300
+      mouth: *a17
+    regions:
+      face-hiyori: &a18
+        - 901
+        - 31
+        - 471
+        - 315
+      face: *a18
+    character: hiyori
+  p5-1:
+    src: ./art/p5-1.png
+    anchors:
+      hiyori-mouth: &a19
+        - 1318
+        - 358
+      mouth: *a19
+      souma-mouth:
+        - 947
+        - 300
+    regions:
+      face-hiyori: &a20
+        - 1244
+        - 241
+        - 148
+        - 141
+      face: *a20
+      face-souma: &a21
+        - 817
+        - 125
+        - 241
+        - 208
+      avoid: *a21
+    character: hiyori
+  p5-2:
+    src: ./art/p5-2.png
+    anchors:
+      gensai-mouth: &a22
+        - 484
+        - 605
+      mouth: *a22
+      childSouma-mouth:
+        - 841
+        - 833
+    regions:
+      face-gensai: &a23
+        - 346
+        - 403
+        - 253
+        - 336
+      face: *a23
+      face-childSouma: &a24
+        - 783
+        - 699
+        - 207
+        - 202
+      avoid: *a24
+    character: gensai
+  p5-3:
+    src: ./art/p5-3.png
+    anchors:
+      souma-mouth: &a25
+        - 576
+        - 524
+      mouth: *a25
+    regions:
+      face-souma: &a26
+        - 461
+        - 390
+        - 230
+        - 228
+      face: *a26
+    character: souma
+  p5-4:
+    src: ./art/p5-4.png
+  p6-1:
+    src: ./art/p6-1.png
+  p6-2:
+    src: ./art/p6-2.png
+    anchors:
+      hiyori-mouth: &a27
+        - 486
+        - 666
+      mouth: *a27
+    regions:
+      face-hiyori: &a28
+        - 353
+        - 435
+        - 255
+        - 294
+      face: *a28
+    character: hiyori
+  p6-3:
+    src: ./art/p6-3.png
+    anchors:
+      nagui-mouth: &a29
+        - 693
+        - 410
+      mouth: *a29
+      hiyori-mouth:
+        - 596
+        - 614
+    regions:
+      face-nagui: &a30
+        - 450
+        - 90
+        - 426
+        - 410
+      face: *a30
+      face-hiyori: &a31
+        - 511
+        - 461
+        - 182
+        - 205
+      avoid: *a31
+    character: nagui
+  p7-1:
+    src: ./art/p7-1.png
+    anchors:
+      souma-mouth: &a32
+        - 986
+        - 664
+      mouth: *a32
+    regions:
+      face-souma: &a33
+        - 760
+        - 381
+        - 422
+        - 435
+      face: *a33
+    character: souma
+  p7-2:
+    src: ./art/p7-2.png
+  p7-3:
+    src: ./art/p7-3.png
+    anchors:
+      souma-mouth: &a34
+        - 1039
+        - 250
+      mouth: *a34
+    regions:
+      face-souma: &a35
+        - 909
+        - 125
+        - 241
+        - 183
+      face: *a35
+    character: souma
+  p7-4:
+    src: ./art/p7-4.png
+  p8-1:
+    src: ./art/p8-1.png
+    anchors:
+      souma-mouth: &a36
+        - 1280
+        - 829
+      mouth: *a36
+    regions:
+      face-souma: &a37
+        - 1050
+        - 461
+        - 486
+        - 484
+      face: *a37
+    character: souma
+  p8-2:
+    src: ./art/p8-2.png
+  p8-3:
+    src: ./art/p8-3.png
+  p9-1:
+    src: ./art/p9-1.png
+  p9-2:
+    src: ./art/p9-2.png
+    anchors:
+      souma-mouth: &a38
+        - 495
+        - 690
+      mouth: *a38
+    regions:
+      face-souma: &a39
+        - 334
+        - 549
+        - 230
+        - 239
+      face: *a39
+    character: souma
+  p9-3:
+    src: ./art/p9-3.png
+  p9-4:
+    src: ./art/p9-4.png
+    anchors:
+      hiyori-mouth: &a40
+        - 819
+        - 1044
+      mouth: *a40
+    regions:
+      face-hiyori: &a41
+        - 164
+        - 123
+        - 1393
+        - 1382
+      face: *a41
+    character: hiyori
+  p10-1:
+    src: ./art/p10-1.png
+    anchors:
+      souma-mouth: &a42
+        - 666
+        - 912
+      mouth: *a42
+    regions:
+      face-souma: &a43
+        - 90
+        - 304
+        - 1050
+        - 815
+      face: *a43
+    character: souma
+  p10-2:
+    src: ./art/p10-2.png
+  p10-3:
+    src: ./art/p10-3.png
+    anchors:
+      gensai-mouth: &a44
+        - 1573
+        - 696
+      mouth: *a44
+      childSouma-mouth:
+        - 2042
+        - 981
+    regions:
+      face-gensai: &a45
+        - 1352
+        - 303
+        - 386
+        - 428
+      face: *a45
+      face-childSouma: &a46
+        - 1904
+        - 714
+        - 331
+        - 339
+      avoid: *a46
+    character: gensai
+  p10-4:
+    src: ./art/p10-4.png
+    anchors:
+      gensai-mouth: &a47
+        - 920
+        - 1020
+      mouth: *a47
+    regions:
+      face-gensai: &a48
+        - 290
+        - 40
+        - 1370
+        - 1540
+      face: *a48
+    character: gensai
+  p11-1:
+    src: ./art/p11-1.png
+    anchors:
+      gensai-mouth: &a49
+        - 1728
+        - 645
+      mouth: *a49
+    regions:
+      face-gensai: &a50
+        - 1452
+        - 233
+        - 553
+        - 538
+      face: *a50
+    character: gensai
+  p11-2:
+    src: ./art/p11-2.png
+    anchors:
+      souma-mouth: &a51
+        - 870
+        - 445
+      mouth: *a51
+    regions:
+      face-souma: &a52
+        - 650
+        - 230
+        - 500
+        - 340
+      face: *a52
+    character: souma
+  p11-3:
+    src: ./art/p11-3.png
+  p11-4:
+    src: ./art/p11-4.png
+    anchors:
+      souma-mouth: &a53
+        - 1126
+        - 292
+      mouth: *a53
+    regions:
+      face-souma: &a54
+        - 1024
+        - 154
+        - 205
+        - 184
+      face: *a54
+    character: souma
+  p12-1:
+    src: ./art/p12-1.png
+    anchors:
+      souma-mouth: &a55
+        - 1229
+        - 851
+      mouth: *a55
+    regions:
+      face-souma: &a56
+        - 998
+        - 559
+        - 538
+        - 438
+      face: *a56
+    character: souma
+  p12-2:
+    src: ./art/p12-2.png
+  p12-3:
+    src: ./art/p12-3.png
+  p13-1:
+    src: ./art/p13-1.png
+    anchors:
+      souma-mouth: &a57
+        - 1306
+        - 584
+      mouth: *a57
+    regions:
+      face-souma: &a58
+        - 1203
+        - 413
+        - 205
+        - 219
+      face: *a58
+    character: souma
+  p13-2:
+    src: ./art/p13-2.png
+  p13-3:
+    src: ./art/p13-3.png
+    anchors:
+      souma-mouth: &a59
+        - 430
+        - 730
+      mouth: *a59
+    regions:
+      face-souma: &a60
+        - 50
+        - 250
+        - 720
+        - 680
+      face: *a60
+    character: souma
+  p14-1:
+    src: ./art/p14-1.png
+  p14-2:
+    src: ./art/p14-2.png
+  p14-3:
+    src: ./art/p14-3.png
+  p16-1:
+    src: ./art/p16-1.png
+    anchors:
+      nagui-mouth: &a61
+        - 1367
+        - 1137
+      mouth: *a61
+    regions:
+      face-nagui: &a62
+        - 430
+        - 154
+        - 1475
+        - 1352
+      face: *a62
+    character: nagui
+  p16-2:
+    src: ./art/p16-2.png
+    anchors:
+      souma-mouth: &a63
+        - 502
+        - 430
+      mouth: *a63
+      hiyori-mouth:
+        - 748
+        - 660
+    regions:
+      face-souma: &a64
+        - 399
+        - 292
+        - 164
+        - 169
+      face: *a64
+      face-hiyori: &a65
+        - 655
+        - 553
+        - 195
+        - 169
+      avoid: *a65
+    character: souma
+  p16-3:
+    src: ./art/p16-3.png
+    anchors:
+      souma-mouth: &a66
+        - 471
+        - 707
+      mouth: *a66
+    regions:
+      face-souma: &a67
+        - 317
+        - 522
+        - 276
+        - 246
+      face: *a67
+    character: souma
+  p17-1:
+    src: ./art/p17-1.png
+  p17-2:
+    src: ./art/p17-2.png
+    anchors:
+      hiyori-mouth: &a68
+        - 858
+        - 401
+      mouth: *a68
+      souma-mouth:
+        - 1055
+        - 225
+    regions:
+      face-hiyori: &a69
+        - 737
+        - 323
+        - 154
+        - 146
+      face: *a69
+      face-souma: &a70
+        - 983
+        - 161
+        - 154
+        - 100
+      avoid: *a70
+    character: hiyori
+  p17-3:
+    src: ./art/p17-3.png
+    anchors:
+      souma-mouth: &a71
+        - 766
+        - 541
+      mouth: *a71
+    regions:
+      face-souma: &a72
+        - 564
+        - 369
+        - 376
+        - 253
+      face: *a72
+    character: souma
+  p17-4:
+    src: ./art/p17-4.png
+  p18-1:
+    src: ./art/p18-1.png
+  p18-2:
+    src: ./art/p18-2.png
+    anchors:
+      souma-mouth: &a73
+        - 588
+        - 457
+      mouth: *a73
+    regions:
+      face-souma: &a74
+        - 495
+        - 349
+        - 173
+        - 148
+      face: *a74
+    character: souma
+  p18-3:
+    src: ./art/p18-3.png
+    anchors: {}
+    regions: {}
+    characters:
+      mob1:
+        anchors:
+          mouth:
+            - 749
+            - 511
+        regions:
+          face:
+            - 714
+            - 403
+            - 150
+            - 175
+      mob2:
+        anchors:
+          mouth:
+            - 611
+            - 551
+        regions:
+          face:
+            - 576
+            - 430
+            - 104
+            - 175
+  p18-4:
+    src: ./art/p18-4.png
+    anchors:
+      teacher-mouth: &a75
+        - 896
+        - 333
+      mouth: *a75
+    regions:
+      face-teacher: &a76
+        - 788
+        - 50
+        - 305
+        - 324
+      face: *a76
+    character: teacher
+  p19-1:
+    src: ./art/p19-1.png
+    anchors:
+      souma-mouth: &a77
+        - 672
+        - 495
+      mouth: *a77
+    regions:
+      face-souma: &a78
+        - 511
+        - 323
+        - 309
+        - 242
+      face: *a78
+    character: souma
+  p19-2:
+    src: ./art/p19-2.png
+    anchors:
+      souma-mouth: &a79
+        - 444
+        - 426
+      mouth: *a79
+    regions:
+      face-souma: &a80
+        - 376
+        - 276
+        - 282
+        - 207
+      face: *a80
+    character: souma
+  p19-3:
+    src: ./art/p19-3.png
+    anchors:
+      hiyori-mouth: &a81
+        - 896
+        - 291
+      mouth: *a81
+    regions:
+      face-hiyori: &a82
+        - 771
+        - 108
+        - 305
+        - 241
+      face: *a82
+    character: hiyori
+  p19-4:
+    src: ./art/p19-4.png
+  p19-5:
+    src: ./art/p19-5.png
+    anchors:
+      hiyori-mouth: &a83
+        - 608
+        - 448
+      mouth: *a83
+    regions:
+      face-hiyori: &a84
+        - 438
+        - 256
+        - 340
+        - 294
+      face: *a84
+    character: hiyori
+  p20-1:
+    src: ./art/p20-1.png
+    anchors:
+      hiyori-mouth: &a85
+        - 645
+        - 369
+      mouth: *a85
+    regions:
+      face-hiyori: &a86
+        - 538
+        - 253
+        - 215
+        - 173
+      face: *a86
+    character: hiyori
+  p20-2:
+    src: ./art/p20-2.png
+    anchors:
+      hiyori-mouth: &a87
+        - 632
+        - 553
+      mouth: *a87
+    regions:
+      face-hiyori: &a88
+        - 376
+        - 253
+        - 511
+        - 403
+      face: *a88
+    character: hiyori
+  p20-3:
+    src: ./art/p20-3.png
+    anchors:
+      souma-mouth: &a89
+        - 824
+        - 532
+      mouth: *a89
+    regions:
+      face-souma: &a90
+        - 591
+        - 208
+        - 538
+        - 541
+      face: *a90
+    character: souma
+  p20-4:
+    src: ./art/p20-4.png
+pages:
+  - id: p1
+    layout:
+      rows:
+        - cols:
+            - 1
+          height: 1
+    panels:
+      - id: p1-1
+        layers:
+          - image: p1-1
+            focus:
+              - 0.5
+              - 0.5
+            id: art-p1-1
+            at:
+              - 50%
+              - 50%
+            fit: cover
+          - text: <b>ハミダシ</b>
+            at:
+              - 63%
+              - 17%
+            fontSize: 22mm
+            writing: horizontal
+            font: brush
+            rotate: -6deg
+            color: white
+            outline: 0.7mm black
+          - text: |-
+              その筆は、
+              枠に収まらない。
+            at:
+              - 87%
+              - 39%
+            fontSize: 5mm
+            writing: vertical
+            color: black
+            outline: 0.3mm white
+          - text: 作画・構成　ハミダシ制作室
+            at:
+              - 84%
+              - 82%
+            fontSize: 3mm
+            writing: horizontal
+            anchor: right
+            outline: 0.6mm white
+          - text: 特別読切　二十頁
+            at:
+              - 87%
+              - 68%
+            fontSize: 3.5mm
+            writing: vertical
+            outline: 0.6mm white
+        bleed: all
+  - id: p2
+    layout:
+      rows:
+        - cols:
+            - 1
+          height: 0.9
+        - cols:
+            - 1
+            - 1
+          height: 1.25
+        - cols:
+            - 1
+          height: 0.75
+    panels:
+      - id: p2-1
+        layers:
+          - image: p2-1
+            focus:
+              - 0.5
+              - 0.5
+            id: art-p2-1
+            size:
+              - 100%
+              - 100%
+            at:
+              - 50%
+              - 50%
+            fit: cover
+          - id: p2-1-dialogue-1
+            balloon: |-
+              墨ヶ丘高校
+              書道室
+            as: narration
+            attach: top-right
+        border:
+          width: 0.4mm
+      - id: p2-2
+        layers:
+          - image: p2-2
+            focus:
+              - 0.5
+              - 0.5
+            id: art-p2-2
+            size:
+              - 100%
+              - 100%
+            at:
+              - 50%
+              - 50%
+            fit: cover
+          - id: p2-2-dialogue-1
+            balloon: 筆坂くん！
+            at:
+              - 76%
+              - 24%
+            as: shout
+            who: teacher
+            fontScale: 1.1
+            fontSize: 19Q
+            stroke:
+              width: 0.4mm
+          - id: p2-2-dialogue-2
+            balloon: |-
+              また枠から
+              はみ出してる！
+            at:
+              - 64%
+              - 73%
+            as: say
+            who: teacher
+            stroke:
+              width: 0.25mm
+        border:
+          width: 0.4mm
+      - id: p2-3
+        layers:
+          - image: p2-3
+            focus:
+              - 0.5
+              - 0.5
+            id: art-p2-3
+            size:
+              - 100%
+              - 100%
+            at:
+              - 50%
+              - 50%
+            fit: cover
+          - id: p2-3-dialogue-1
+            balloon: |-
+              いや〜　字が　勝手にデカく
+              なるんスよ
+            at:
+              - 81%
+              - 25%
+            as: say
+            who: souma
+            stroke:
+              width: 0.25mm
+        border:
+          width: 0.4mm
+      - id: p2-4
+        layers:
+          - image: p2-4
+            focus:
+              - 0.5
+              - 0.5
+            id: art-p2-4
+            size:
+              - 100%
+              - 100%
+            at:
+              - 50%
+              - 50%
+            fit: cover
+          - id: p2-4-dialogue-1
+            balloon: またかよ
+            at:
+              - 85%
+              - 29%
+            as: whisper
+            who: mob2
+            stroke:
+              width: 0.2mm
+            fontSize: 17Q
+          - id: p2-4-dialogue-2
+            balloon: |-
+              ハミダシ
+              筆坂……
+            at:
+              - 44%
+              - 35%
+            as: whisper
+            who: mob1
+            stroke:
+              width: 0.2mm
+            fontSize: 17Q
+        border:
+          width: 0.4mm
+  - id: p3
+    layout:
+      rows:
+        - cols:
+            - 1
+            - 1
+          height: 1.1
+        - cols:
+            - 1
+          height: 0.8
+        - cols:
+            - 1
+            - 1
+          height: 1.1
+    panels:
+      - id: p3-1
+        layers:
+          - image: p3-1
+            focus:
+              - 0.5
+              - 0.5
+            id: art-p3-1
+            size:
+              - 100%
+              - 100%
+            at:
+              - 50%
+              - 50%
+            fit: cover
+          - id: p3-1-dialogue-1
+            balloon: |-
+              ほんと
+              はみ出すの
+              得意だよね
+            at:
+              - 20%
+              - 28%
+            as: say
+            who: hiyori
+            stroke:
+              width: 0.25mm
+        border:
+          width: 0.4mm
+      - id: p3-2
+        layers:
+          - image: p3-2
+            focus:
+              - 0.5
+              - 0.5
+            id: art-p3-2
+            size:
+              - 100%
+              - 100%
+            at:
+              - 50%
+              - 50%
+            fit: cover
+          - id: p3-2-dialogue-1
+            balloon: うっせ
+            at:
+              - 76%
+              - 25%
+            as: say
+            who: souma
+            stroke:
+              width: 0.22mm
+          - id: p3-2-dialogue-2
+            balloon: |-
+              じいちゃんの
+              字はもっと
+              デカかったぞ
+            at:
+              - 69%
+              - 64%
+            as: say
+            who: souma
+            stroke:
+              width: 0.25mm
+            connect:
+              to: p3-2-dialogue-1
+              style: neck
+              width: 2mm
+            tail: none
+        border:
+          width: 0.4mm
+      - id: p3-3
+        layers:
+          - image: p3-3
+            focus:
+              - 0.5
+              - 0.5
+            id: art-p3-3
+            size:
+              - 100%
+              - 100%
+            at:
+              - 50%
+              - 50%
+            fit: cover
+          - id: p3-3-dialogue-1
+            balloon: はいはい
+            at:
+              - 70%
+              - 37%
+            as: say
+            who: hiyori
+            stroke:
+              width: 0.22mm
+          - text: 白石陽和
+            at:
+              - 31%
+              - 78%
+            fontSize: 3mm
+            writing: horizontal
+            font: calligraphy
+            rotate: -5deg
+            outline: none
+        border:
+          width: 0.4mm
+      - id: p3-4
+        layers:
+          - image: p3-4
+            focus:
+              - 0.5
+              - 0.5
+            id: art-p3-4
+            size:
+              - 100%
+              - 100%
+            at:
+              - 50%
+              - 50%
+            fit: cover
+          - id: p3-4-dialogue-1
+            balloon: じいちゃん……
+            at:
+              - 69%
+              - 24%
+            as: monologue
+            who: souma
+            font: dialogue
+            fontSize: 17Q
+            textOutline: 0.25mm white
+        border:
+          width: 0.4mm
+      - id: p3-5
+        layers:
+          - image: p3-5
+            focus:
+              - 0.5
+              - 0.5
+            id: art-p3-5
+            size:
+              - 100%
+              - 100%
+            at:
+              - 50%
+              - 50%
+            fit: cover
+          - id: p3-5-dialogue-1
+            balloon: |-
+              その時——
+              誰も　気づか
+              なかった
+            as: narration
+            attach: top-right
+        border:
+          width: 0.4mm
+    hashira:
+      text: その名は、まだ誰も知らない。
+      fontSize: 2.5mm
+      align: center
+  - id: p4
+    layout:
+      rows:
+        - cols:
+            - 1
+          height: 1
+        - cols:
+            - 1
+            - 1
+          height: 1.2
+        - cols:
+            - 1
+          height: 0.8
+    panels:
+      - id: p4-1
+        layers:
+          - image: p4-1
+            focus:
+              - 0.5
+              - 0.5
+            id: art-p4-1
+            size:
+              - 100%
+              - 100%
+            at:
+              - 50%
+              - 50%
+            fit: cover
+          - id: p4-1-dialogue-1
+            balloon: 放課後
+            as: narration
+            attach: top-right
+        border:
+          width: 0.4mm
+      - id: p4-2
+        layers:
+          - image: p4-2
+            focus:
+              - 0.5
+              - 0.5
+            id: art-p4-2
+            size:
+              - 100%
+              - 100%
+            at:
+              - 50%
+              - 50%
+            fit: cover
+          - id: p4-2-dialogue-1
+            balloon: |-
+              ねえ　最近
+              変じゃない？
+            at:
+              - 23%
+              - 29%
+            as: say
+            who: hiyori
+            stroke:
+              width: 0.25mm
+        border:
+          width: 0.4mm
+      - id: p4-3
+        layers:
+          - image: p4-3
+            focus:
+              - 0.5
+              - 0.5
+            id: art-p4-3
+            size:
+              - 100%
+              - 100%
+            at:
+              - 50%
+              - 50%
+            fit: cover
+          - id: p4-3-dialogue-1
+            balloon: |-
+              名前のない
+              張り紙……？
+            at:
+              - 81%
+              - 23%
+            as: say
+            who: souma
+            stroke:
+              width: 0.25mm
+        border:
+          width: 0.4mm
+      - id: p4-4
+        layers:
+          - image: p4-4
+            focus:
+              - 0.5
+              - 0.5
+            id: art-p4-4
+            size:
+              - 100%
+              - 100%
+            at:
+              - 50%
+              - 50%
+            fit: cover
+          - id: p4-4-dialogue-1
+            balloon: |-
+              となりの
+              クラスの子も
+              自分の名前
+              思い出せなく
+              なったって……
+            at:
+              - 83%
+              - 47%
+            as: say
+            who: hiyori
+            stroke:
+              width: 0.28mm
+        border:
+          width: 0.4mm
+  - id: p5
+    layout:
+      rows:
+        - cols:
+            - 1
+          height: 1
+        - cols:
+            - 1
+            - 1
+          height: 1.25
+        - cols:
+            - 1
+          height: 0.9
+    panels:
+      - id: p5-1
+        layers:
+          - image: p5-1
+            focus:
+              - 0.5
+              - 0.5
+            id: art-p5-1
+            size:
+              - 100%
+              - 100%
+            at:
+              - 50%
+              - 50%
+            fit: cover
+          - id: p5-1-dialogue-1
+            balloon: |-
+              ……ここ
+              おじいさんの
+            at:
+              - 86%
+              - 42%
+            as: say
+            who: hiyori
+            stroke:
+              width: 0.25mm
+      - id: p5-2
+        layers:
+          - image: p5-2
+            focus:
+              - 0.5
+              - 0.5
+            id: art-p5-2
+            size:
+              - 100%
+              - 100%
+            at:
+              - 50%
+              - 50%
+            fit: cover
+          - id: p5-2-dialogue-1
+            balloon: |-
+              ソウマ
+              字はな
+            at:
+              - 79%
+              - 18%
+            as: say
+            who: gensai
+            stroke:
+              width: 0.25mm
+          - id: p5-2-dialogue-2
+            balloon: |-
+              人を守る
+              ために
+              あるんじゃ
+            at:
+              - 40%
+              - 70%
+            as: say
+            who: gensai
+            stroke:
+              width: 0.25mm
+            tail: none
+      - id: p5-3
+        layers:
+          - image: p5-3
+            focus:
+              - 0.5
+              - 0.5
+            id: art-p5-3
+            size:
+              - 100%
+              - 100%
+            at:
+              - 50%
+              - 50%
+            fit: cover
+          - id: p5-3-dialogue-1
+            balloon: |-
+              守るって
+              なんだよ……
+              じいちゃん
+            at:
+              - 76%
+              - 31%
+            as: say
+            who: souma
+            stroke:
+              width: 0.25mm
+      - id: p5-4
+        layers:
+          - image: p5-4
+            focus:
+              - 0.5
+              - 0.5
+            id: art-p5-4
+            size:
+              - 100%
+              - 100%
+            at:
+              - 50%
+              - 50%
+            fit: cover
+          - id: p5-4-dialogue-1
+            balloon: |-
+              ソウマ？
+              帰ろ
+            at:
+              - 78%
+              - 38%
+            as: offscreen
+            who: hiyori
+            tail:
+              offscreen: top
+            stroke:
+              width: 0.25mm
+  - id: p6
+    layout:
+      rows:
+        - cols:
+            - 1
+          height: 1.8
+          slant: 6deg
+        - cols:
+            - 1
+            - 1
+          height: 1
+          colSlant:
+            - -6deg
+    panels:
+      - id: p6-1
+        layers:
+          - image: p6-1
+            focus:
+              - 0.5
+              - 0.5
+            id: art-p6-1
+            at:
+              - 50%
+              - 50%
+            fit: cover
+          - id: p6-1-sound-1
+            sfx: ズオオオッ
+            at:
+              - 82%
+              - 35%
+            writing: vertical
+            rotate: -8deg
+            clip: panel
+        border:
+          width: 0.65mm
+        dominant:
+          overlap: 6mm
+      - id: p6-2
+        layers:
+          - image: p6-2
+            focus:
+              - 0.5
+              - 0.5
+            id: art-p6-2
+            size:
+              - 100%
+              - 100%
+            at:
+              - 50%
+              - 50%
+            fit: cover
+          - id: p6-2-dialogue-1
+            balloon: きゃあっ！
+            at:
+              - 65%
+              - 48%
+            as: scream
+            who: hiyori
+            fontScale: 1.3
+            fontSize: 18Q
+            stroke:
+              width: 0.5mm
+        border:
+          width: 0.45mm
+      - id: p6-3
+        layers:
+          - image: p6-3
+            focus:
+              - 0.5
+              - 0.5
+            id: art-p6-3
+            size:
+              - 100%
+              - 100%
+            at:
+              - 50%
+              - 50%
+            fit: cover
+          - id: p6-3-dialogue-1
+            balloon: |-
+              ナ……
+              マエ……
+            at:
+              - 84%
+              - 25%
+            as: inverted
+            who: nagui
+            shape: wavy
+            fill: black
+            color: white
+            size:
+              - 42%
+              - 56%
+          - id: p6-3-dialogue-2
+            balloon: ヨコセ……
+            at:
+              - 80%
+              - 51%
+            as: inverted
+            who: nagui
+            shape: wavy
+            fill: black
+            color: white
+            connect:
+              to: p6-3-dialogue-1
+              style: neck
+              width: 2mm
+            tail: none
+        border:
+          width: 0.45mm
+  - id: p7
+    layout:
+      rows:
+        - cols:
+            - 1
+            - 1
+          height: 0.85
+          slant: -10deg
+          colSlant:
+            - 12deg
+        - cols:
+            - 1
+          height: 45mm
+          slant: -7deg
+        - cols:
+            - 1
+          height: 1.2
+    panels:
+      - id: p7-1
+        layers:
+          - image: p7-1
+            focus:
+              - 0.5
+              - 0.5
+            id: art-p7-1
+            size:
+              - 100%
+              - 100%
+            at:
+              - 50%
+              - 50%
+            fit: cover
+          - id: p7-1-dialogue-1
+            balloon: ヒヨリ！！
+            at:
+              - 31%
+              - 40%
+            as: shout
+            who: souma
+            fontScale: 1.22
+            fontSize: 19Q
+            stroke:
+              width: 0.4mm
+        border:
+          width: 0.65mm
+      - id: p7-2
+        layers:
+          - image: p7-2
+            focus:
+              - 0.6
+              - 0.4
+            id: art-p7-2
+            size:
+              - 100%
+              - 100%
+            at:
+              - 50%
+              - 50%
+            fit: cover
+            zoom: 1.05
+        border:
+          width: 0.45mm
+      - id: p7-3
+        layers:
+          - image: p7-3
+            focus:
+              - 0.5
+              - 0.5
+            id: art-p7-3
+            size:
+              - 100%
+              - 100%
+            at:
+              - 50%
+              - 50%
+            fit: cover
+          - id: p7-3-motion
+            effect: speed-lines
+            angle: -6deg
+            color: black
+            spacing:
+              - 1mm
+              - 3.2mm
+            length:
+              - 18%
+              - 58%
+            thickness:
+              - 0.08mm
+              - 0.28mm
+            taper: both
+            align: random
+            cluster: 0.55
+            opacity: 0.7
+            clear:
+              ellipse:
+                - 56%
+                - 43%
+                - 29%
+                - 43%
+            clip: panel
+          - id: p7-3-dialogue-1
+            balloon: 離れろォ！！
+            at:
+              - 82%
+              - 52%
+            as: shout
+            who: souma
+            fontScale: 1.22
+            fontSize: 19Q
+            stroke:
+              width: 0.4mm
+        border:
+          width: 0.45mm
+      - id: p7-4
+        layers:
+          - image: p7-4
+            focus:
+              - 0.5
+              - 0.5
+            id: art-p7-4
+            size:
+              - 100%
+              - 100%
+            at:
+              - 50%
+              - 50%
+            fit: cover
+          - id: p7-4-motion
+            effect: speed-lines
+            angle: -18deg
+            color: black
+            spacing:
+              - 1mm
+              - 3.2mm
+            length:
+              - 18%
+              - 58%
+            thickness:
+              - 0.08mm
+              - 0.28mm
+            taper: both
+            align: random
+            cluster: 0.55
+            opacity: 0.7
+            clear:
+              ellipse:
+                - 53%
+                - 50%
+                - 34%
+                - 39%
+            clip: panel
+          - id: p7-4-sound-1
+            sfx: ブォン
+            at:
+              - 22%
+              - 39%
+            writing: vertical
+            rotate: -18deg
+            brush:
+              style: speed
+            clip: panel
+        border:
+          width: 0.45mm
+  - id: p8
+    layout:
+      split: rows
+      sizes:
+        - 0.65
+        - 0.35
+      slant:
+        - -10deg
+      children:
+        - panel: p8-1
+        - split:
+            line:
+              - - 0%
+                - 0%
+              - - 65%
+                - 100%
+          children:
+            - panel: p8-2
+            - panel: p8-3
+    panels:
+      - id: p8-1
+        layers:
+          - image: p8-1
+            focus:
+              - 0.5
+              - 0.5
+            id: art-p8-1
+            size:
+              - 100%
+              - 100%
+            at:
+              - 50%
+              - 50%
+            fit: cover
+          - id: p8-1-motion
+            effect: speed-lines
+            angle: -12deg
+            color: black
+            spacing:
+              - 1mm
+              - 3.2mm
+            length:
+              - 18%
+              - 58%
+            thickness:
+              - 0.08mm
+              - 0.28mm
+            taper: both
+            align: random
+            cluster: 0.55
+            opacity: 0.7
+            clear:
+              ellipse:
+                - 48%
+                - 49%
+                - 33%
+                - 43%
+            clip: panel
+          - id: p8-1-dialogue-1
+            balloon: |-
+              枠の中に……
+              丁寧に……！
+            at:
+              - 82%
+              - 24%
+            as: think
+            who: souma
+            stroke:
+              width: 0.2mm
+          - text: 斬
+            at:
+              - 47%
+              - 85%
+            fontSize: 6mm
+            writing: vertical
+            font: narration
+            outline: 0.4mm white
+        border:
+          width: 0.65mm
+      - id: p8-2
+        layers:
+          - image: p8-2
+            focus:
+              - 0.5
+              - 0.3
+            id: art-p8-2
+            size:
+              - 100%
+              - 100%
+            at:
+              - 50%
+              - 50%
+            fit: cover
+          - id: p8-2-sound-1
+            sfx: ペシャ
+            at:
+              - 82%
+              - 35%
+            writing: vertical
+            rotate: 9deg
+            clip: panel
+            font: softSfx
+        border:
+          width: 0.45mm
+      - id: p8-3
+        layers:
+          - image: p8-3
+            focus:
+              - 0.5
+              - 0.2
+            id: art-p8-3
+            size:
+              - 100%
+              - 100%
+            at:
+              - 50%
+              - 50%
+            fit: cover
+          - id: p8-3-sound-1
+            sfx: ドゴォッ
+            at:
+              - 55%
+              - 75%
+            writing: vertical
+            rotate: -12deg
+            clip: panel
+            fontSize: 8.5mm
+        border:
+          width: 0.45mm
+  - id: p9
+    layout:
+      rows:
+        - cols:
+            - 1
+          height: 0.9
+          slant: 10deg
+        - cols:
+            - 1
+            - 1
+          height: 1.3
+          slant: -8deg
+          colSlant:
+            - -11deg
+        - cols:
+            - 1
+          height: 0.8
+    panels:
+      - id: p9-1
+        layers:
+          - image: p9-1
+            focus:
+              - 0.5
+              - 0.5
+            id: art-p9-1
+            size:
+              - 100%
+              - 100%
+            at:
+              - 50%
+              - 50%
+            fit: cover
+          - id: p9-1-sound-1
+            sfx: ガシャアッ
+            at:
+              - 77%
+              - 48%
+            writing: vertical
+            rotate: -12deg
+            clip: panel
+        border:
+          width: 0.65mm
+      - id: p9-2
+        layers:
+          - image: p9-2
+            focus:
+              - 0.5
+              - 0.5
+            id: art-p9-2
+            size:
+              - 100%
+              - 100%
+            at:
+              - 50%
+              - 50%
+            fit: cover
+          - id: p9-2-dialogue-1
+            balloon: ぐっ……
+            at:
+              - 83%
+              - 20%
+            as: tremble
+            who: souma
+            stroke:
+              width: 0.22mm
+          - id: p9-2-dialogue-2
+            balloon: なんで……
+            at:
+              - 81%
+              - 69%
+            as: tremble
+            who: souma
+            stroke:
+              width: 0.22mm
+            connect:
+              to: p9-2-dialogue-1
+              style: neck
+              width: 2mm
+            tail: none
+        border:
+          width: 0.45mm
+      - id: p9-3
+        layers:
+          - image: p9-3
+            focus:
+              - 0.5
+              - 0.5
+            id: art-p9-3
+            size:
+              - 100%
+              - 100%
+            at:
+              - 50%
+              - 50%
+            fit: cover
+        border:
+          width: 0.45mm
+      - id: p9-4
+        layers:
+          - image: p9-4
+            focus:
+              - 0.5
+              - 0.5
+            id: art-p9-4
+            size:
+              - 100%
+              - 100%
+            at:
+              - 50%
+              - 50%
+            fit: cover
+          - id: p9-4-dialogue-1
+            balloon: わたし……
+            at:
+              - 82%
+              - 37%
+            as: tremble
+            who: hiyori
+            stroke:
+              width: 0.22mm
+            tail: none
+          - id: p9-4-dialogue-2
+            balloon: |-
+              わたしの
+              名前……
+              なんだっけ
+              ……？
+            at:
+              - 61%
+              - 45%
+            as: tremble
+            who: hiyori
+            stroke:
+              width: 0.25mm
+            connect:
+              to: p9-4-dialogue-1
+              style: neck
+              width: 2mm
+        border:
+          width: 0.45mm
+  - id: p10
+    layout:
+      rows:
+        - cols:
+            - 1
+            - 1
+          height: 1
+        - cols:
+            - 1
+          height: 1.1
+        - cols:
+            - 1
+          height: 0.9
+    panels:
+      - id: p10-1
+        layers:
+          - image: p10-1
+            focus:
+              - 0.5
+              - 0.5
+            id: art-p10-1
+            size:
+              - 100%
+              - 100%
+            at:
+              - 50%
+              - 50%
+            fit: cover
+          - id: p10-1-dialogue-1
+            balloon: ！！
+            at:
+              - 88%
+              - 12%
+            as: shock
+            who: souma
+            stroke:
+              width: 0.22mm
+      - id: p10-2
+        layers:
+          - image: p10-2
+            focus:
+              - 0.5
+              - 0.5
+            id: art-p10-2
+            size:
+              - 100%
+              - 100%
+            at:
+              - 50%
+              - 50%
+            fit: cover
+          - id: p10-2-dialogue-1
+            balloon: |-
+              ——じいちゃん
+              の字は　いつも
+              紙から
+              はみ出してた
+            as: narration
+            attach: bottom-right
+      - id: p10-3
+        layers:
+          - image: p10-3
+            focus:
+              - 0.5
+              - 0.5
+            id: art-p10-3
+            size:
+              - 100%
+              - 100%
+            at:
+              - 50%
+              - 50%
+            fit: cover
+          - id: p10-3-dialogue-1
+            balloon: |-
+              枠に収まる
+              字なんぞ
+              誰も守れん
+            at:
+              - 21%
+              - 39%
+            as: say
+            who: gensai
+            stroke:
+              width: 0.25mm
+      - id: p10-4
+        layers:
+          - image: p10-4
+            focus:
+              - 0.5
+              - 0
+            id: art-p10-4
+            size:
+              - 100%
+              - 100%
+            at:
+              - 50%
+              - 50%
+            fit: cover
+          - id: p10-4-dialogue-1
+            balloon: |-
+              はみ出せソウマ
+              ただしこの筆は
+              書き手の名を
+              墨にする
+            at:
+              - 68%
+              - 49%
+            as: say
+            who: gensai
+            stroke:
+              width: 0.28mm
+    mood: flashback
+    flashbackBorder: white
+  - id: p11
+    layout:
+      rows:
+        - cols:
+            - 1
+          height: 1.1
+        - cols:
+            - 1
+            - 1
+          height: 1.1
+        - cols:
+            - 1
+          height: 0.8
+    panels:
+      - id: p11-1
+        layers:
+          - image: p11-1
+            focus:
+              - 0.5
+              - 0.5
+            id: art-p11-1
+            size:
+              - 100%
+              - 100%
+            at:
+              - 50%
+              - 50%
+            fit: cover
+          - id: p11-1-dialogue-1
+            balloon: |-
+              本気で書けば
+              お前の名は
+              誰からも
+              消える
+            at:
+              - 84%
+              - 43%
+            as: say
+            who: gensai
+            stroke:
+              width: 0.28mm
+          - id: p11-1-dialogue-2
+            balloon: |-
+              それでも
+              書くか？
+            at:
+              - 18%
+              - 46%
+            as: say
+            who: gensai
+            stroke:
+              width: 0.25mm
+        mood: flashback
+        flashbackBorder: white
+      - id: p11-2
+        layers:
+          - image: p11-2
+            id: art-p11-2
+            size:
+              - 100%
+              - 100%
+            at:
+              - 50%
+              - 50%
+            fit: cover
+          - id: p11-2-dialogue-1
+            balloon: |-
+              おれの名前が
+              ……消える
+            at:
+              - 20%
+              - 41%
+            as: monologue
+            who: souma
+            font: dialogue
+            fontSize: 17Q
+            textOutline: 0.25mm white
+      - id: p11-3
+        layers:
+          - image: p11-3
+            focus:
+              - 0.5
+              - 0.5
+            id: art-p11-3
+            size:
+              - 100%
+              - 100%
+            at:
+              - 50%
+              - 50%
+            fit: cover
+      - id: p11-4
+        layers:
+          - image: p11-4
+            focus:
+              - 0.5
+              - 0.5
+            id: art-p11-4
+            size:
+              - 100%
+              - 100%
+            at:
+              - 50%
+              - 50%
+            fit: cover
+          - id: p11-4-dialogue-1
+            balloon: 上等だ
+            at:
+              - 69%
+              - 41%
+            as: say
+            who: souma
+            stroke:
+              width: 0.22mm
+  - id: p12
+    layout:
+      rows:
+        - cols:
+            - 1
+          height: 1.8
+          slant: 10deg
+        - cols:
+            - 1
+            - 1
+          height: 1
+          colSlant:
+            - -11deg
+    panels:
+      - id: p12-1
+        layers:
+          - image: p12-1
+            focus:
+              - 0.5
+              - 0.5
+            id: art-p12-1
+            at:
+              - 50%
+              - 50%
+            fit: cover
+          - id: p12-1-motion
+            effect: speed-lines
+            angle: -16deg
+            color: black
+            spacing:
+              - 1mm
+              - 3.2mm
+            length:
+              - 18%
+              - 58%
+            thickness:
+              - 0.08mm
+              - 0.28mm
+            taper: both
+            align: random
+            cluster: 0.55
+            opacity: 0.7
+            clear:
+              ellipse:
+                - 40%
+                - 52%
+                - 35%
+                - 43%
+            clip: panel
+          - id: p12-1-dialogue-1
+            balloon: |-
+              うおお
+              おおお！！
+            at:
+              - 76%
+              - 28%
+            as: scream
+            who: souma
+            fontScale: 1.3
+            fontSize: 19Q
+            stroke:
+              width: 0.5mm
+        border:
+          width: 0.65mm
+        dominant:
+          overlap: 6mm
+      - id: p12-2
+        layers:
+          - image: p12-2
+            focus:
+              - 0.5
+              - 0.5
+            id: art-p12-2
+            size:
+              - 100%
+              - 100%
+            at:
+              - 50%
+              - 50%
+            fit: cover
+          - id: p12-2-sound-1
+            sfx: ビュッ
+            at:
+              - 78%
+              - 39%
+            writing: vertical
+            rotate: -20deg
+            brush:
+              style: speed
+            clip: panel
+        border:
+          width: 0.45mm
+      - id: p12-3
+        layers:
+          - image: p12-3
+            focus:
+              - 0.5
+              - 0.5
+            id: art-p12-3
+            size:
+              - 100%
+              - 100%
+            at:
+              - 50%
+              - 50%
+            fit: cover
+          - id: p12-3-sound-1
+            sfx: ダンッ
+            at:
+              - 80%
+              - 38%
+            writing: vertical
+            rotate: -12deg
+            clip: panel
+        border:
+          width: 0.45mm
+  - id: p13
+    layout:
+      rows:
+        - cols:
+            - 1
+          height: 1.8
+          slant: -10deg
+        - cols:
+            - 0.8
+            - 1.2
+          height: 1
+          colSlant:
+            - 12deg
+    panels:
+      - id: p13-1
+        layers:
+          - image: p13-1
+            focus:
+              - 0.5
+              - 0.5
+            id: art-p13-1
+            at:
+              - 50%
+              - 50%
+            fit: cover
+          - id: p13-1-focus
+            effect: focus-lines
+            center:
+              - 42%
+              - 35%
+            inner:
+              - 35%
+              - 42%
+            innerJitter: 0.45
+            angleJitter: 0.85
+            count: 90
+            thickness:
+              - 0.08mm
+              - 0.35mm
+            taper: in
+            cluster: 0.5
+            clear:
+              ellipse:
+                - 42%
+                - 45%
+                - 34%
+                - 43%
+            opacity: 0.7
+            clip: panel
+          - id: p13-1-dialogue-1
+            balloon: |-
+              おれの
+              全部で——
+            at:
+              - 75%
+              - 36%
+            as: say
+            who: souma
+            stroke:
+              width: 0.25mm
+        border:
+          width: 0.65mm
+        dominant:
+          overlap: 6mm
+      - id: p13-2
+        layers:
+          - image: p13-2
+            focus:
+              - 0.5
+              - 0.5
+            id: art-p13-2
+            size:
+              - 100%
+              - 100%
+            at:
+              - 50%
+              - 50%
+            fit: cover
+          - id: p13-2-sound-1
+            sfx: ボッ
+            at:
+              - 81%
+              - 25%
+            writing: vertical
+            rotate: 15deg
+            clip: panel
+        border:
+          width: 0.45mm
+      - id: p13-3
+        layers:
+          - image: p13-3
+            id: art-p13-3
+            size:
+              - 100%
+              - 100%
+            at:
+              - 50%
+              - 50%
+            fit: cover
+          - id: p13-3-dialogue-1
+            balloon: |-
+              はみ出して
+              やらぁ！！！
+            at:
+              - 68%
+              - 52%
+            as: scream
+            who: souma
+            fontScale: 1.15
+            fontSize: 19Q
+            stroke:
+              width: 0.5mm
+        border:
+          width: 0.45mm
+  - id: p14
+    type: spread
+    layout:
+      rows:
+        - cols:
+            - 1
+          height: 1
+    panels:
+      - id: p14-1
+        layers:
+          - image: p14-1
+            focus:
+              - 0.5
+              - 0.5
+            id: art-p14-1
+            at:
+              - 50%
+              - 50%
+            fit: cover
+          - id: p14-1-sound-1
+            sfx: ズバアアアッ
+            at:
+              - 9%
+              - 45%
+            writing: vertical
+            rotate: -10deg
+            clip: panel
+          - text: <b>守</b>
+            at:
+              - 75%
+              - 29%
+            fontSize: 62mm
+            writing: vertical
+            font: brush
+            outline: 1.2mm white
+        bleed: all
+        dominant:
+          overlap: 6mm
+      - id: p14-2
+        layers:
+          - image: p14-2
+            focus:
+              - 0.5
+              - 0.5
+            id: art-p14-2
+            size:
+              - 100%
+              - 100%
+            at:
+              - 50%
+              - 50%
+            fit: cover
+        overlay: true
+        coords: page
+        z: 2
+        knockout: 1mm
+        order: 2
+        polygon:
+          - - 87mm
+            - 190mm
+          - - 157mm
+            - 176mm
+          - - 157mm
+            - 232mm
+          - - 87mm
+            - 246mm
+      - id: p14-3
+        layers:
+          - image: p14-3
+            focus:
+              - 0.5
+              - 0.5
+            id: art-p14-3
+            size:
+              - 100%
+              - 100%
+            at:
+              - 50%
+              - 50%
+            fit: cover
+        overlay: true
+        coords: page
+        z: 2
+        knockout: 1mm
+        order: 3
+        polygon:
+          - - 9mm
+            - 190mm
+          - - 79mm
+            - 176mm
+          - - 79mm
+            - 232mm
+          - - 9mm
+            - 246mm
+  - id: p16
+    layout:
+      rows:
+        - cols:
+            - 1
+          height: 1.2
+          slant: 9deg
+        - cols:
+            - 1
+            - 1
+          height: 1.3
+          colSlant:
+            - 9deg
+    panels:
+      - id: p16-1
+        layers:
+          - image: p16-1
+            focus:
+              - 0.5
+              - 0.5
+            id: art-p16-1
+            at:
+              - 50%
+              - 50%
+            fit: cover
+          - id: p16-1-dialogue-1
+            balloon: |-
+              ギャア
+              アアア
+            at:
+              - 79%
+              - 42%
+            as: scream
+            who: nagui
+            fontScale: 1.3
+            fontSize: 19Q
+            stroke:
+              width: 0.5mm
+        border:
+          width: 0.65mm
+        dominant:
+          overlap: 6mm
+      - id: p16-2
+        layers:
+          - image: p16-2
+            focus:
+              - 0.5
+              - 0.5
+            id: art-p16-2
+            size:
+              - 100%
+              - 100%
+            at:
+              - 50%
+              - 50%
+            fit: cover
+          - id: p16-2-dialogue-1
+            balloon: 返せ！
+            at:
+              - 81%
+              - 20%
+            as: shout
+            who: souma
+            fontScale: 1.22
+            fontSize: 19Q
+            stroke:
+              width: 0.4mm
+        border:
+          width: 0.45mm
+      - id: p16-3
+        layers:
+          - image: p16-3
+            focus:
+              - 0.5
+              - 0.5
+            id: art-p16-3
+            size:
+              - 100%
+              - 100%
+            at:
+              - 50%
+              - 50%
+            fit: cover
+          - id: p16-3-motion
+            effect: speed-lines
+            angle: -65deg
+            color: white
+            spacing:
+              - 1mm
+              - 3.2mm
+            length:
+              - 18%
+              - 58%
+            thickness:
+              - 0.08mm
+              - 0.28mm
+            taper: both
+            align: random
+            cluster: 0.55
+            opacity: 0.7
+            clear:
+              ellipse:
+                - 48%
+                - 49%
+                - 40%
+                - 44%
+            clip: panel
+          - id: p16-3-dialogue-1
+            balloon: |-
+              そいつは
+              こいつの
+              名前だ！！
+            at:
+              - 63%
+              - 18%
+            as: shout
+            who: souma
+            fontScale: 1.22
+            fontSize: 19Q
+            stroke:
+              width: 0.4mm
+          - text: <ruby=しらいし／ひより>白石／陽和</ruby>
+            at:
+              - 26%
+              - 77%
+            fontSize: 8mm
+            writing: vertical
+            font: calligraphy
+            rotate: -10deg
+            outline: 0.7mm white
+        border:
+          width: 0.45mm
+  - id: p17
+    layout:
+      template: impact-diagonal
+      area:
+        - 16mm
+        - 18.5mm
+        - 150mm
+        - 146mm
+      params:
+        angle: -10
+        ratio: 0.67
+        bleed: false
+    panels:
+      - id: p17-1
+        layers:
+          - image: p17-1
+            focus:
+              - 0.5
+              - 0.5
+            id: art-p17-1
+            size:
+              - 100%
+              - 100%
+            at:
+              - 50%
+              - 50%
+            fit: cover
+          - id: p17-1-sound-1
+            sfx: パアアンッ
+            at:
+              - 83%
+              - 48%
+            writing: vertical
+            rotate: -12deg
+            clip: panel
+        order: 1
+        border:
+          width: 0.7mm
+      - id: p17-2
+        layers:
+          - image: p17-2
+            focus:
+              - 0.5
+              - 0.5
+            id: art-p17-2
+            size:
+              - 100%
+              - 100%
+            at:
+              - 50%
+              - 50%
+            fit: cover
+          - id: p17-2-dialogue-1
+            balloon: ……ソウマ……
+            at:
+              - 24%
+              - 65%
+            as: whisper
+            who: hiyori
+            stroke:
+              width: 0.2mm
+            fontSize: 17Q
+        order: 2
+        border:
+          width: 0.4mm
+      - id: p17-3
+        layers:
+          - image: p17-3
+            focus:
+              - 0.5
+              - 0.5
+            id: art-p17-3
+            size:
+              - 100%
+              - 100%
+            at:
+              - 50%
+              - 50%
+            fit: cover
+          - id: p17-3-dialogue-1
+            balloon: おう
+            at:
+              - 83%
+              - 25%
+            as: say
+            who: souma
+            stroke:
+              width: 0.22mm
+        order: 3
+        border:
+          width: 0.4mm
+        overlay: true
+        coords: page
+        box:
+          - 92.25mm
+          - 177.53mm
+          - 73.75mm
+          - 60.97mm
+      - id: p17-4
+        layers:
+          - image: p17-4
+            focus:
+              - 0.5
+              - 0.5
+            id: art-p17-4
+            size:
+              - 100%
+              - 100%
+            at:
+              - 50%
+              - 50%
+            fit: cover
+          - id: p17-4-dialogue-1
+            balloon: |-
+              その夜——
+              筆坂ソウマの
+              名前は　世界
+              から消えた
+            as: narration
+            attach: top-right
+          - text: 筆坂颯真
+            at:
+              - 44%
+              - 60%
+            fontSize: 3.5mm
+            writing: horizontal
+            font: calligraphy
+            color: "#aaa"
+            outline: none
+        order: 4
+        border:
+          width: 0.4mm
+        overlay: true
+        coords: page
+        box:
+          - 16mm
+          - 177.53mm
+          - 73.75mm
+          - 60.97mm
+  - id: p18
+    layout:
+      rows:
+        - cols:
+            - 1
+          height: 0.8
+        - cols:
+            - 1
+            - 1
+          height: 1.2
+        - cols:
+            - 1
+          height: 1
+    panels:
+      - id: p18-1
+        layers:
+          - image: p18-1
+            focus:
+              - 0.5
+              - 0.5
+            id: art-p18-1
+            size:
+              - 100%
+              - 100%
+            at:
+              - 50%
+              - 50%
+            fit: cover
+          - id: p18-1-dialogue-1
+            balloon: 翌朝
+            as: narration
+            attach: top-right
+        border:
+          width: 0.4mm
+      - id: p18-2
+        layers:
+          - image: p18-2
+            focus:
+              - 0.5
+              - 0.5
+            id: art-p18-2
+            size:
+              - 100%
+              - 100%
+            at:
+              - 50%
+              - 50%
+            fit: cover
+          - id: p18-2-dialogue-1
+            balloon: おーっす
+            at:
+              - 82%
+              - 23%
+            as: say
+            who: souma
+            stroke:
+              width: 0.22mm
+        border:
+          width: 0.4mm
+      - id: p18-3
+        layers:
+          - image: p18-3
+            focus:
+              - 0.5
+              - 0.5
+            id: art-p18-3
+            size:
+              - 100%
+              - 100%
+            at:
+              - 50%
+              - 50%
+            fit: cover
+          - id: p18-3-dialogue-1
+            balloon: ……誰？
+            at:
+              - 83%
+              - 18%
+            as: say
+            who: mob1
+            stroke:
+              width: 0.22mm
+          - id: p18-3-dialogue-2
+            balloon: 転校生？
+            at:
+              - 26%
+              - 41%
+            as: say
+            who: mob2
+            stroke:
+              width: 0.22mm
+        border:
+          width: 0.4mm
+      - id: p18-4
+        layers:
+          - image: p18-4
+            focus:
+              - 0.5
+              - 0.5
+            id: art-p18-4
+            size:
+              - 100%
+              - 100%
+            at:
+              - 50%
+              - 50%
+            fit: cover
+          - id: p18-4-dialogue-1
+            balloon: |-
+              筆坂……？
+              そんな生徒
+              いたかしら
+            at:
+              - 83%
+              - 43%
+            as: say
+            who: teacher
+            stroke:
+              width: 0.25mm
+        border:
+          width: 0.4mm
+  - id: p19
+    layout:
+      rows:
+        - cols:
+            - 1
+            - 1
+          height: 0.9
+        - cols:
+            - 1
+          height: 1
+        - cols:
+            - 1
+            - 1
+          height: 1.1
+          colSlant:
+            - -6deg
+    panels:
+      - id: p19-1
+        layers:
+          - image: p19-1
+            focus:
+              - 0.5
+              - 0.5
+            id: art-p19-1
+            size:
+              - 100%
+              - 100%
+            at:
+              - 50%
+              - 50%
+            fit: cover
+          - id: p19-1-dialogue-1
+            balloon: |-
+              ……ま
+              そうなるわな
+            at:
+              - 74%
+              - 35%
+            as: say
+            who: souma
+            stroke:
+              width: 0.25mm
+        border:
+          width: 0.4mm
+      - id: p19-2
+        layers:
+          - image: p19-2
+            focus:
+              - 0.5
+              - 0.5
+            id: art-p19-2
+            size:
+              - 100%
+              - 100%
+            at:
+              - 50%
+              - 50%
+            fit: cover
+          - id: p19-2-dialogue-1
+            balloon: |-
+              ヒヨリが
+              無事なら
+              それでいい
+            at:
+              - 82%
+              - 36%
+            as: monologue
+            who: souma
+            font: dialogue
+            fontSize: 17Q
+            textOutline: 0.25mm white
+        border:
+          width: 0.4mm
+      - id: p19-3
+        layers:
+          - image: p19-3
+            focus:
+              - 0.5
+              - 0.5
+            id: art-p19-3
+            size:
+              - 100%
+              - 100%
+            at:
+              - 50%
+              - 50%
+            fit: cover
+          - id: p19-3-dialogue-1
+            balloon: この字……
+            at:
+              - 84%
+              - 36%
+            as: think
+            who: hiyori
+            stroke:
+              width: 0.2mm
+        border:
+          width: 0.4mm
+      - id: p19-4
+        layers:
+          - image: p19-4
+            focus:
+              - 0.5
+              - 0.5
+            id: art-p19-4
+            size:
+              - 100%
+              - 100%
+            at:
+              - 50%
+              - 50%
+            fit: cover
+          - text: ソウマ
+            at:
+              - 56%
+              - 69%
+            fontSize: 8mm
+            writing: horizontal
+            font: calligraphy
+            rotate: -24deg
+            outline: none
+        border:
+          width: 0.4mm
+      - id: p19-5
+        layers:
+          - image: p19-5
+            focus:
+              - 0.5
+              - 0.5
+            id: art-p19-5
+            size:
+              - 100%
+              - 100%
+            at:
+              - 50%
+              - 50%
+            fit: cover
+          - id: p19-5-dialogue-1
+            balloon: |-
+              ……
+              はみ出してる
+            at:
+              - 83%
+              - 29%
+            as: say
+            who: hiyori
+            stroke:
+              width: 0.25mm
+          - id: p19-5-sound-1
+            sfx: ガタッ
+            at:
+              - 22%
+              - 77%
+            writing: vertical
+            rotate: -10deg
+            clip: panel
+        border:
+          width: 0.4mm
+    hashira:
+      text: 消えても、残るもの。
+      fontSize: 2.5mm
+      align: center
+  - id: p20
+    layout:
+      rows:
+        - cols:
+            - 1
+            - 1
+          height: 0.9
+        - cols:
+            - 1
+          height: 1
+        - cols:
+            - 1
+          height: 1.1
+    panels:
+      - id: p20-1
+        layers:
+          - image: p20-1
+            focus:
+              - 0.5
+              - 0.5
+            id: art-p20-1
+            size:
+              - 100%
+              - 100%
+            at:
+              - 50%
+              - 50%
+            fit: cover
+          - id: p20-1-dialogue-1
+            balloon: |-
+              字、
+              はみ出しすぎ
+            at:
+              - 83%
+              - 32%
+            as: say
+            who: hiyori
+            stroke:
+              width: 0.25mm
+        border:
+          width: 0.4mm
+      - id: p20-2
+        layers:
+          - image: p20-2
+            focus:
+              - 0.5
+              - 0.5
+            id: art-p20-2
+            size:
+              - 100%
+              - 100%
+            at:
+              - 50%
+              - 50%
+            fit: cover
+          - id: p20-2-dialogue-1
+            balloon: |-
+              ——
+              ソウマ
+            at:
+              - 82%
+              - 29%
+            as: say
+            who: hiyori
+            stroke:
+              width: 0.22mm
+        border:
+          width: 0.4mm
+      - id: p20-3
+        layers:
+          - image: p20-3
+            focus:
+              - 0.5
+              - 0.5
+            id: art-p20-3
+            size:
+              - 100%
+              - 100%
+            at:
+              - 50%
+              - 50%
+            fit: cover
+          - id: p20-3-dialogue-1
+            balloon: |-
+              ……
+              おう！！
+            at:
+              - 84%
+              - 40%
+            as: shout
+            who: souma
+            fontScale: 1.22
+            fontSize: 19Q
+            stroke:
+              width: 0.4mm
+        border:
+          width: 0.4mm
+      - id: p20-4
+        layers:
+          - image: p20-4
+            focus:
+              - 0.5
+              - 0.5
+            id: art-p20-4
+            size:
+              - 100%
+              - 100%
+            at:
+              - 50%
+              - 50%
+            fit: cover
+          - id: p20-4-dialogue-1
+            balloon: |-
+              ハミダシ
+              〈完〉
+            as: narration
+            attach: bottom-right
+        border:
+          width: 0.4mm
+fonts:
+  brush: catalog:yuji-boku
+  calligraphy: catalog:yuji-syuku
+  antique: catalog:zen-antique
+  gothic: catalog:noto-sans-jp@600
+  dialogue:
+    compose:
+      - font: antique
+        ranges:
+          - kana
+          - punct
+        scale: 1.04
+      - font: gothic
+    fallback:
+      - gothic
+  thought: dialogue
+  whisper: dialogue
+  shout: catalog:zen-kaku-gothic-new@900
+  softSfx: catalog:mochiy-pop-one
+  narration: catalog:shippori-mincho@500

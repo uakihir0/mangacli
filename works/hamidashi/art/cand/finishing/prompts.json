@@ -1,0 +1,18 @@
+{
+  "style": "Black and white Weekly Shonen Jump one-shot quality, top pro artist, clean confident G-pen lineart, crisp black fills, screentone, dynamic camera, no text, no letters, no speech bubbles, no sound effects, no borders, no frames, no white boxes.",
+  "model": "qwen_image_2512_lightning",
+  "editModel": "qwen_image_edit_2511_lightning_8bit",
+  "steps": 4,
+  "guidance": 1,
+  "panels": [
+    {
+      "id": "p17-2",
+      "w": 2048,
+      "h": 768,
+      "context": [
+        "../../../chars/souma-face.png"
+      ],
+      "prompt": "Exactly two people in a single seamless moonlit Japanese residential street: a spiky black-haired boy in white headband and open black school jacket over white T-shirt KNEELS on asphalt, cradling ONE unconscious bob-haired girl with star hairclip and navy sailor uniform across his lap. Her eyes are closed. Both his arms support her back and knees, his expression is gentle and exhausted. ONE giant calligraphy brush lies horizontally on the ground in front of his knees. His back and shoulders are completely clear, no diagonal pole or second brush behind him. Fine black ink droplets fall around them. Two-story tiled houses, concrete walls, utility poles and overhead wires recede behind them. Dark sky continuous to all edges, pale full moon at upper left. No captions, no text, no white rectangles, no inset portraits."
+    }
+  ]
+}

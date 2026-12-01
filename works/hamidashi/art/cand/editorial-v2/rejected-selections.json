@@ -1,0 +1,33 @@
+{
+  "historicalDecisionBeforeCandidate7": true,
+  "canonicalWasUnchangedAtRejection": true,
+  "supersededBy": "selected.json / p6-3 candidate 7 is now installed",
+  "candidates": [
+    {
+      "file": "p6-3.1.png",
+      "sha256": "4e98632a7f8907ea03ceb911e0e7410f52a5c97493f6e018dd45cab9417989d0",
+      "decision": "1 REJECT: stars + digital screen"
+    },
+    {
+      "file": "p6-3.2.png",
+      "sha256": "9747b24444c47a13f86a351946f8947fd7809942b255f9641e75412692e98253",
+      "decision": "2 REJECT: stars + digital screen"
+    },
+    {
+      "file": "p6-3.3.png",
+      "sha256": "120052ef7a3f701c408ef18afb71085cc6d7348b8e5782fce90d74a11f556a1b",
+      "decision": "3 REJECT: stars + digital screen"
+    },
+    {
+      "file": "p6-3.4.png",
+      "sha256": "939baa967d0a2962585659810149867923cdbdcac6f5c323c1c2ca49a016484a",
+      "decision": "4 REJECT: checkerboard + gibberish"
+    },
+    {
+      "file": "p6-3.5.png",
+      "sha256": "4edf154d8f3e6ade3c13155ea92c6deab876ce3f15f593b52bb5a31e5ff5d2ca",
+      "decision": "5 REJECT: party balloons + hard masking"
+    }
+  ],
+  "decision": "No source installed. Initial queue-cap condition cleared after serial ten-minute backoff, but all output directions failed visual acceptance. No VSR needed: all candidates already exceed 300 effective ppi."
+}

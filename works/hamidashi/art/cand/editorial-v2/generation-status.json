@@ -1,0 +1,669 @@
+{
+  "recordedAt": "2026-12-01T01:33:26.135Z",
+  "canonicalP6_3Sha256": "1855a4639dc39a45ddd24890ac0c2682d50c435502863863c3e0652cc90b41df",
+  "beforeP6_3Sha256": "daf3d339414309b8ad17843d466fa4d6dc7b98d67eefe3ec852467887ef5f48f",
+  "attempts": [
+    {
+      "file": "hamidashi-editorial-v2-p10-3-1-1796087397865.json",
+      "status": "done",
+      "id": "p10-3",
+      "candidate": 1,
+      "steps": 4,
+      "requested": [
+        2048,
+        1056
+      ],
+      "out": "../works/hamidashi/art/cand/editorial-v2/p10-3.1.png",
+      "at": "2026-12-01T01:09:57.864Z"
+    },
+    {
+      "file": "hamidashi-editorial-v2-p10-3-2-1796088452142.json",
+      "status": "done",
+      "id": "p10-3",
+      "candidate": 2,
+      "steps": 4,
+      "requested": [
+        2048,
+        1056
+      ],
+      "out": "../works/hamidashi/art/cand/editorial-v2/p10-3.2.png",
+      "at": "2026-12-01T01:27:32.141Z"
+    },
+    {
+      "file": "hamidashi-editorial-v2-p12-2-1-1796087476764.json",
+      "status": "done",
+      "id": "p12-2",
+      "candidate": 1,
+      "steps": 4,
+      "requested": [
+        2048,
+        1376
+      ],
+      "out": "../works/hamidashi/art/cand/editorial-v2/p12-2.1.png",
+      "at": "2026-12-01T01:11:16.763Z"
+    },
+    {
+      "file": "hamidashi-editorial-v2-p16-3-1-1796087577029.json",
+      "status": "done",
+      "id": "p16-3",
+      "candidate": 1,
+      "steps": 4,
+      "requested": [
+        1024,
+        1536
+      ],
+      "out": "../works/hamidashi/art/cand/editorial-v2/p16-3.1.png",
+      "at": "2026-12-01T01:12:57.028Z"
+    },
+    {
+      "file": "hamidashi-editorial-v2-p16-3-2-1796088550589.json",
+      "status": "done",
+      "id": "p16-3",
+      "candidate": 2,
+      "steps": 4,
+      "requested": [
+        1024,
+        1536
+      ],
+      "out": "../works/hamidashi/art/cand/editorial-v2/p16-3.2.png",
+      "at": "2026-12-01T01:29:10.588Z"
+    },
+    {
+      "file": "hamidashi-editorial-v2-p17-1-1-1796087669744.json",
+      "status": "done",
+      "id": "p17-1",
+      "candidate": 1,
+      "steps": 4,
+      "requested": [
+        2048,
+        1280
+      ],
+      "out": "../works/hamidashi/art/cand/editorial-v2/p17-1.1.png",
+      "at": "2026-12-01T01:14:29.743Z"
+    },
+    {
+      "file": "hamidashi-editorial-v2-p18-3-1-1796087811064.json",
+      "status": "done",
+      "id": "p18-3",
+      "candidate": 1,
+      "steps": 4,
+      "requested": [
+        1152,
+        1344
+      ],
+      "out": "../works/hamidashi/art/cand/editorial-v2/p18-3.1.png",
+      "at": "2026-12-01T01:16:51.063Z"
+    },
+    {
+      "file": "hamidashi-editorial-v2-p19-3-1-1796087868967.json",
+      "status": "done",
+      "id": "p19-3",
+      "candidate": 1,
+      "steps": 4,
+      "requested": [
+        1792,
+        832
+      ],
+      "out": "../works/hamidashi/art/cand/editorial-v2/p19-3.1.png",
+      "at": "2026-12-01T01:17:48.966Z"
+    },
+    {
+      "file": "hamidashi-editorial-v2-p19-5-1-1796087930135.json",
+      "status": "done",
+      "id": "p19-5",
+      "candidate": 1,
+      "steps": 4,
+      "requested": [
+        1216,
+        1280
+      ],
+      "out": "../works/hamidashi/art/cand/editorial-v2/p19-5.1.png",
+      "at": "2026-12-01T01:18:50.134Z"
+    },
+    {
+      "file": "hamidashi-editorial-v2-p20-2-1-1796087992029.json",
+      "status": "done",
+      "id": "p20-2",
+      "candidate": 1,
+      "steps": 4,
+      "requested": [
+        1344,
+        1152
+      ],
+      "out": "../works/hamidashi/art/cand/editorial-v2/p20-2.1.png",
+      "at": "2026-12-01T01:19:52.028Z"
+    },
+    {
+      "file": "hamidashi-editorial-v2-p20-4-1-1796088056440.json",
+      "status": "done",
+      "id": "p20-4",
+      "candidate": 1,
+      "steps": 4,
+      "requested": [
+        2048,
+        1056
+      ],
+      "out": "../works/hamidashi/art/cand/editorial-v2/p20-4.1.png",
+      "at": "2026-12-01T01:20:56.439Z"
+    },
+    {
+      "file": "hamidashi-editorial-v2-p6-2-1-1796086958371.json",
+      "status": "done",
+      "id": "p6-2",
+      "candidate": 1,
+      "steps": 4,
+      "requested": [
+        1152,
+        1024
+      ],
+      "out": "../works/hamidashi/art/cand/editorial-v2/p6-2.1.png",
+      "at": "2026-12-01T01:02:38.371Z"
+    },
+    {
+      "file": "hamidashi-editorial-v2-p6-2-2-1796088140267.json",
+      "status": "done",
+      "id": "p6-2",
+      "candidate": 2,
+      "steps": 4,
+      "requested": [
+        1152,
+        1024
+      ],
+      "out": "../works/hamidashi/art/cand/editorial-v2/p6-2.2.png",
+      "at": "2026-12-01T01:22:20.266Z"
+    },
+    {
+      "file": "hamidashi-editorial-v2-p6-3-1-1795428322054.json",
+      "status": "done",
+      "id": "p6-3",
+      "candidate": 1,
+      "steps": 4,
+      "requested": [
+        1536,
+        1600
+      ],
+      "out": "../works/hamidashi/art/cand/editorial-v2/p6-3.1.png",
+      "at": "2026-11-23T10:05:22.053Z"
+    },
+    {
+      "file": "hamidashi-editorial-v2-p6-3-2-1795428587828.json",
+      "status": "done",
+      "id": "p6-3",
+      "candidate": 2,
+      "steps": 4,
+      "requested": [
+        1536,
+        1600
+      ],
+      "out": "../works/hamidashi/art/cand/editorial-v2/p6-3.2.png",
+      "at": "2026-11-23T10:09:47.827Z"
+    },
+    {
+      "file": "hamidashi-editorial-v2-p6-3-3-1795428773520.json",
+      "status": "done",
+      "id": "p6-3",
+      "candidate": 3,
+      "steps": 4,
+      "requested": [
+        1536,
+        1600
+      ],
+      "out": "../works/hamidashi/art/cand/editorial-v2/p6-3.3.png",
+      "at": "2026-11-23T10:12:53.519Z"
+    },
+    {
+      "file": "hamidashi-editorial-v2-p6-3-4-1795430294696.json",
+      "status": "done",
+      "id": "p6-3",
+      "candidate": 4,
+      "steps": 8,
+      "requested": [
+        1536,
+        1600
+      ],
+      "out": "../works/hamidashi/art/cand/editorial-v2/p6-3.4.png",
+      "at": "2026-11-23T10:38:14.695Z"
+    },
+    {
+      "file": "hamidashi-editorial-v2-p6-3-5-1795430515209.json",
+      "status": "done",
+      "id": "p6-3",
+      "candidate": 5,
+      "steps": 4,
+      "requested": [
+        1536,
+        1600
+      ],
+      "out": "../works/hamidashi/art/cand/editorial-v2/p6-3.5.png",
+      "at": "2026-11-23T10:41:55.208Z"
+    },
+    {
+      "file": "hamidashi-editorial-v2-p6-3-6-1796086719745.json",
+      "status": "done",
+      "id": "p6-3",
+      "candidate": 6,
+      "steps": 8,
+      "requested": [
+        1536,
+        1600
+      ],
+      "out": "../works/hamidashi/art/cand/editorial-v2/p6-3.6.png",
+      "at": "2026-12-01T00:58:39.744Z"
+    },
+    {
+      "file": "hamidashi-editorial-v2-p6-3-7-1796086864985.json",
+      "status": "done",
+      "id": "p6-3",
+      "candidate": 7,
+      "steps": 4,
+      "requested": [
+        1536,
+        1600
+      ],
+      "out": "../works/hamidashi/art/cand/editorial-v2/p6-3.7.png",
+      "at": "2026-12-01T01:01:04.984Z"
+    },
+    {
+      "file": "hamidashi-editorial-v2-p8-3-1-1796087014750.json",
+      "status": "done",
+      "id": "p8-3",
+      "candidate": 1,
+      "steps": 4,
+      "requested": [
+        1952,
+        2048
+      ],
+      "out": "../works/hamidashi/art/cand/editorial-v2/p8-3.1.png",
+      "at": "2026-12-01T01:03:34.749Z"
+    },
+    {
+      "file": "hamidashi-editorial-v2-p8-3-2-1796088198038.json",
+      "status": "done",
+      "id": "p8-3",
+      "candidate": 2,
+      "steps": 4,
+      "requested": [
+        1952,
+        2048
+      ],
+      "out": "../works/hamidashi/art/cand/editorial-v2/p8-3.2.png",
+      "at": "2026-12-01T01:23:18.037Z"
+    },
+    {
+      "file": "hamidashi-editorial-v2-p8-3-3-1796088654451.json",
+      "status": "done",
+      "id": "p8-3",
+      "candidate": 3,
+      "steps": 4,
+      "requested": [
+        1952,
+        2048
+      ],
+      "out": "../works/hamidashi/art/cand/editorial-v2/p8-3.3.png",
+      "at": "2026-12-01T01:30:54.450Z"
+    },
+    {
+      "file": "hamidashi-editorial-v2-p9-1-1-1796087198590.json",
+      "status": "done",
+      "id": "p9-1",
+      "candidate": 1,
+      "steps": 4,
+      "requested": [
+        2048,
+        928
+      ],
+      "out": "../works/hamidashi/art/cand/editorial-v2/p9-1.1.png",
+      "at": "2026-12-01T01:06:38.589Z"
+    },
+    {
+      "file": "hamidashi-editorial-v2-p9-1-2-1796088362800.json",
+      "status": "done",
+      "id": "p9-1",
+      "candidate": 2,
+      "steps": 4,
+      "requested": [
+        2048,
+        928
+      ],
+      "out": "../works/hamidashi/art/cand/editorial-v2/p9-1.2.png",
+      "at": "2026-12-01T01:26:02.799Z"
+    },
+    {
+      "file": "hamidashi-editorial-v2-p9-2-1-1796087303907.json",
+      "status": "done",
+      "id": "p9-2",
+      "candidate": 1,
+      "steps": 4,
+      "requested": [
+        1152,
+        1408
+      ],
+      "out": "../works/hamidashi/art/cand/editorial-v2/p9-2.1.png",
+      "at": "2026-12-01T01:08:23.906Z"
+    },
+    {
+      "file": "hamidashi-editorial-v2-p17-2-1-1796087762720.json",
+      "status": "failed",
+      "id": "p17-2",
+      "candidate": 1,
+      "steps": 4,
+      "requested": [
+        2048,
+        1024
+      ],
+      "out": "../works/hamidashi/art/cand/editorial-v2/p17-2.1.png",
+      "at": "2026-12-01T01:16:02.719Z"
+    },
+    {
+      "file": "hamidashi-editorial-v2-p2-1-1-1795430689872.json",
+      "status": "failed",
+      "id": "p2-1",
+      "candidate": 1,
+      "steps": 4,
+      "requested": [
+        1920,
+        832
+      ],
+      "out": "../works/hamidashi/art/cand/editorial-v2/p2-1.1.png",
+      "at": "2026-11-23T10:44:49.872Z"
+    },
+    {
+      "file": "hamidashi-editorial-v2-p6-2-1-1795430797352.json",
+      "status": "failed",
+      "id": "p6-2",
+      "candidate": 1,
+      "steps": 4,
+      "requested": [
+        1152,
+        1024
+      ],
+      "out": "../works/hamidashi/art/cand/editorial-v2/p6-2.1.png",
+      "at": "2026-11-23T10:46:37.351Z"
+    },
+    {
+      "file": "hamidashi-editorial-v2-p6-3-4-1795429065701.json",
+      "status": "failed",
+      "id": "p6-3",
+      "candidate": 4,
+      "steps": 8,
+      "requested": [
+        1536,
+        1600
+      ],
+      "out": "../works/hamidashi/art/cand/editorial-v2/p6-3.4.png",
+      "at": "2026-11-23T10:17:45.700Z"
+    },
+    {
+      "file": "hamidashi-editorial-v2-p6-3-4-1795429681841.json",
+      "status": "failed",
+      "id": "p6-3",
+      "candidate": 4,
+      "steps": 8,
+      "requested": [
+        1536,
+        1600
+      ],
+      "out": "../works/hamidashi/art/cand/editorial-v2/p6-3.4.png",
+      "at": "2026-11-23T10:28:01.840Z"
+    },
+    {
+      "file": "hamidashi-editorial-v2-p6-3-6-1796086307338.json",
+      "status": "failed",
+      "id": "p6-3",
+      "candidate": 6,
+      "steps": 8,
+      "requested": [
+        1536,
+        1600
+      ],
+      "out": "../works/hamidashi/art/cand/editorial-v2/p6-3.6.png",
+      "at": "2026-12-01T00:51:47.337Z"
+    }
+  ],
+  "files": [
+    {
+      "id": "p6-3",
+      "candidate": 1,
+      "size": [
+        1536,
+        1600
+      ],
+      "sha256": "4e98632a7f8907ea03ceb911e0e7410f52a5c97493f6e018dd45cab9417989d0",
+      "effectivePpi": 508.5934218378678
+    },
+    {
+      "id": "p6-3",
+      "candidate": 2,
+      "size": [
+        1536,
+        1600
+      ],
+      "sha256": "9747b24444c47a13f86a351946f8947fd7809942b255f9641e75412692e98253",
+      "effectivePpi": 508.5934218378678
+    },
+    {
+      "id": "p6-3",
+      "candidate": 3,
+      "size": [
+        1536,
+        1600
+      ],
+      "sha256": "120052ef7a3f701c408ef18afb71085cc6d7348b8e5782fce90d74a11f556a1b",
+      "effectivePpi": 508.5934218378678
+    },
+    {
+      "id": "p6-3",
+      "candidate": 4,
+      "size": [
+        1536,
+        1600
+      ],
+      "sha256": "939baa967d0a2962585659810149867923cdbdcac6f5c323c1c2ca49a016484a",
+      "effectivePpi": 508.5934218378678
+    },
+    {
+      "id": "p6-3",
+      "candidate": 5,
+      "size": [
+        1536,
+        1600
+      ],
+      "sha256": "4edf154d8f3e6ade3c13155ea92c6deab876ce3f15f593b52bb5a31e5ff5d2ca",
+      "effectivePpi": 508.5934218378678
+    },
+    {
+      "id": "p6-2",
+      "candidate": 1,
+      "size": [
+        1152,
+        1024
+      ],
+      "sha256": "e217bed4149e0dcb03d5d45e1455cf85e914e40035d4c2777d8162e4b16ab4a6"
+    },
+    {
+      "id": "p8-3",
+      "candidate": 1,
+      "size": [
+        1952,
+        2048
+      ],
+      "sha256": "30f063221e998790a7c3e3131bd04f5caf08918deb02caae0e938d5b69224500"
+    },
+    {
+      "id": "p9-1",
+      "candidate": 1,
+      "size": [
+        2048,
+        928
+      ],
+      "sha256": "3ba76cf755ccc5b747845d6d765bf163a7c52f71d117790d1911e82c515c26f0"
+    },
+    {
+      "id": "p9-2",
+      "candidate": 1,
+      "size": [
+        1152,
+        1408
+      ],
+      "sha256": "b53972cd5c562708f24c6ac6d2d202ab497b09a14f12f4f5f0ee6a555174cc84"
+    },
+    {
+      "id": "p10-3",
+      "candidate": 1,
+      "size": [
+        2048,
+        1056
+      ],
+      "sha256": "e0ab04a2afc5e38ed39519fcea5d2517e7e57c29665acedf987c27b372273895"
+    },
+    {
+      "id": "p12-2",
+      "candidate": 1,
+      "size": [
+        2048,
+        1376
+      ],
+      "sha256": "3075aca30f8271ffe93621f4fae5c98fe5ce10809a7063bd802f079cd358cf33"
+    },
+    {
+      "id": "p16-3",
+      "candidate": 1,
+      "size": [
+        1024,
+        1536
+      ],
+      "sha256": "b62437d84fc017f8bba51685e6e7c5c21379a7956b9a5dc85970b442ec8d45fc"
+    },
+    {
+      "id": "p17-1",
+      "candidate": 1,
+      "size": [
+        2048,
+        1280
+      ],
+      "sha256": "e86f4a9626ccfa4138a8aaeb7c1a2a251c73748ab3a7224bffc9c92d729e59e0"
+    },
+    {
+      "id": "p18-3",
+      "candidate": 1,
+      "size": [
+        1152,
+        1344
+      ],
+      "sha256": "b8529650a7652ad7f9f793ed3768b3aff4f4bf3cddc36133c40995417de6c342"
+    },
+    {
+      "id": "p19-3",
+      "candidate": 1,
+      "size": [
+        1792,
+        832
+      ],
+      "sha256": "8cd108d4753bf056624c7061e4a2c45c00be7500b329d1d330a8e348fb2e15b6"
+    },
+    {
+      "id": "p19-5",
+      "candidate": 1,
+      "size": [
+        1216,
+        1280
+      ],
+      "sha256": "b27ea0694ea4f10ecd8083b0c24725b75773570227b108a639e1318ec524549f"
+    },
+    {
+      "id": "p20-2",
+      "candidate": 1,
+      "size": [
+        1344,
+        1152
+      ],
+      "sha256": "613ebcf52f05b9a702dab550e53cb01e877eab4f953bcb004035cd05d363d114"
+    },
+    {
+      "id": "p20-4",
+      "candidate": 1,
+      "size": [
+        2048,
+        1056
+      ],
+      "sha256": "91c19d13ed30cb6d513872be1bd813c82da8f5c4ba67df6c570549a102f49aab"
+    },
+    {
+      "id": "p6-3",
+      "candidate": 6,
+      "size": [
+        1536,
+        1600
+      ],
+      "sha256": "a8ff8cdcb43b1f3f3c1914cca26ce9fb24559f3995f72068f18ddd47bbea503c",
+      "effectivePpi": 508.5934218378678
+    },
+    {
+      "id": "p6-3",
+      "candidate": 7,
+      "size": [
+        1536,
+        1600
+      ],
+      "sha256": "1855a4639dc39a45ddd24890ac0c2682d50c435502863863c3e0652cc90b41df",
+      "effectivePpi": 508.5934218378678
+    },
+    {
+      "id": "p6-2",
+      "candidate": 2,
+      "size": [
+        1152,
+        1024
+      ],
+      "sha256": "af440be5cdd7727c83ed414b9e662b1594d89e066134156d93d46af031db13ca"
+    },
+    {
+      "id": "p8-3",
+      "candidate": 2,
+      "size": [
+        1952,
+        2048
+      ],
+      "sha256": "014ddaf1b9b7072d1a222685da6a92bacab691e8428995131e1e8ee750b697c2"
+    },
+    {
+      "id": "p9-1",
+      "candidate": 2,
+      "size": [
+        2048,
+        928
+      ],
+      "sha256": "4d3e83d92efdb7f1524ba17fa64e9ec3e6c4c081f210ccd19bc35e899d2f0488"
+    },
+    {
+      "id": "p10-3",
+      "candidate": 2,
+      "size": [
+        2048,
+        1056
+      ],
+      "sha256": "22d257714f7a18e590f0b34e2dba9d44d1eaa9baa3fc465c5fdb12d2e0c1cb7c"
+    },
+    {
+      "id": "p16-3",
+      "candidate": 2,
+      "size": [
+        1024,
+        1536
+      ],
+      "sha256": "e6b4c9d2a0afde7814cd975d8b0e1aae61e59963db8aaa0b825fc356cdb75924"
+    },
+    {
+      "id": "p8-3",
+      "candidate": 3,
+      "size": [
+        1952,
+        2048
+      ],
+      "sha256": "4cef73136a43c1992649c143851b30396b9e792140abf40e8bc061181f323a35"
+    }
+  ],
+  "unsubmittedAuditTargets": [],
+  "localQueued": 0,
+  "localRunning": 0
+}

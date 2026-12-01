@@ -1,0 +1,12 @@
+{
+  "p2-1": {
+    "job": "hamidashi-editorial-v2-p2-1-1-1795430689872.json",
+    "result": "Sensitive content detected.",
+    "action": "No retry of rejected scene-generation request. P2 V4 uses an adult-free crop of the existing source with genuine RTX super-resolution, restoring the full-width frame. Workflow provenance: art/cand/p2-v4/."
+  },
+  "p17-2": {
+    "job": "hamidashi-editorial-v2-p17-2-1-1796087762720.json",
+    "result": "Sensitive content detected.",
+    "action": "No retry or moderation workaround. Original source retained; head/headband cleared through top alignment and gentler manuscript diagonal in followups-v3."
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "crop": {
+    "left": 448,
+    "top": 96,
+    "width": 1472,
+    "height": 640
+  },
+  "parentSha256": "2268e4eae99c7641f76b15a512d87b0f6d0acda736a3d8e4c4a61fe42cfd82e4",
+  "cropSha256": "60223db615846c4b539585677ec4791bd382d027e78a8ad808ab02985551381f"
+}

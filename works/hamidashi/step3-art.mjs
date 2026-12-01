@@ -1,0 +1,14 @@
+import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
+import {dirname,join} from 'node:path';
+import {fileURLToPath} from 'node:url';
+const root=dirname(fileURLToPath(import.meta.url));
+const dir=join(root,'art/cand/finishing');
+mkdirSync(dir,{recursive:true});
+const all=JSON.parse(readFileSync(join(root,'art/prompts.json')));
+const p=all.panels.find(p=>p.id==='p17-2');
+const prompt='Exactly two people in a single seamless moonlit Japanese residential street: a spiky black-haired boy in white headband and open black school jacket over white T-shirt KNEELS on asphalt, cradling ONE unconscious bob-haired girl with star hairclip and navy sailor uniform across his lap. Her eyes are closed. Both his arms support her back and knees, his expression is gentle and exhausted. ONE giant calligraphy brush lies horizontally on the ground in front of his knees. His back and shoulders are completely clear, no diagonal pole or second brush behind him. Fine black ink droplets fall around them. Two-story tiled houses, concrete walls, utility poles and overhead wires recede behind them. Dark sky continuous to all edges, pale full moon at upper left. No captions, no text, no white rectangles, no inset portraits.';
+p.prompt=prompt;p.chars=[];p.context=['../chars/souma-face.png'];
+writeFileSync(join(root,'art/prompts.json'),JSON.stringify(all,null,2)+'\n');
+const spec={style:all.style,model:all.model,editModel:all.editModel,steps:4,guidance:1,panels:[{id:p.id,w:p.w,h:p.h,context:['../../../chars/souma-face.png'],prompt}]};
+writeFileSync(join(dir,'prompts.json'),JSON.stringify(spec,null,2)+'\n');
+console.log('Prepared single finishing-art round: p17-2');

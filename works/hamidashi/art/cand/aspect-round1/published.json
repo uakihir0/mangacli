@@ -1,0 +1,87 @@
+{
+  "p10-4": {
+    "method": "Aspect-matched Sogni context-edit regeneration",
+    "candidate": "cand/aspect-round1/p10-4.1.png",
+    "selected": "cand/aspect-round1/p10-4-selected-vsr.png",
+    "dimensions": [
+      3840,
+      1664
+    ],
+    "mouth": [
+      920,
+      1020
+    ],
+    "face": [
+      290,
+      40,
+      1370,
+      1540
+    ],
+    "sha256": "c58ecc4d7e21709135feb51a61d2411ef3dbe2768e75e8b889867c42622eddb9",
+    "edgeCrop": [
+      0,
+      0,
+      1920,
+      832
+    ],
+    "superResolution": {
+      "workflowId": "wf_durable_workflow_ae307737-d4c3-4c3d-9cae-7753ba161521",
+      "model": "NVIDIA RTX Video Super Resolution",
+      "scale": 2,
+      "source": [
+        1920,
+        832
+      ],
+      "candidate": 1,
+      "edgeCrop": [
+        0,
+        0,
+        1920,
+        832
+      ]
+    },
+    "original": "aspect-before/p10-4.png"
+  },
+  "p13-3": {
+    "method": "Aspect-matched Sogni context-edit regeneration",
+    "candidate": "cand/aspect-round1/p13-3.2.png",
+    "selected": "cand/aspect-round1/p13-3.2.png",
+    "dimensions": [
+      1536,
+      1216
+    ],
+    "mouth": [
+      430,
+      730
+    ],
+    "face": [
+      50,
+      250,
+      720,
+      680
+    ],
+    "sha256": "c83fbd83134140a7990517a994dfc3bb7051977cfc6d182a12a7bb1a575f28ef",
+    "original": "aspect-before/p13-3.png"
+  },
+  "p11-2": {
+    "method": "Aspect-matched Sogni context-edit regeneration",
+    "candidate": "cand/aspect-round1/p11-2.2.png",
+    "selected": "cand/aspect-round1/p11-2.2.png",
+    "dimensions": [
+      1248,
+      1312
+    ],
+    "mouth": [
+      870,
+      445
+    ],
+    "face": [
+      650,
+      230,
+      500,
+      340
+    ],
+    "sha256": "9c663585d24127fd83d83c95091786a88928c639a333e1d8269ce136b0c3b35e",
+    "original": "aspect-before/p11-2.png"
+  }
+}

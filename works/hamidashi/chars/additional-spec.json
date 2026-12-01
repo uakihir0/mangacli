@@ -1,0 +1,8 @@
+{
+  "style": "Black and white Japanese weekly shonen manga character design sheet, professional manga artist, crisp G-pen ink lineart, screentone shading, plain white background, full body front view and a large face close-up side by side, no text, no letters.",
+  "model": "qwen_image_2512_lightning",
+  "panels": [
+    {"id":"hiyori", "w":1024,"h":1024,"prompt":"Character: Shiraishi Hiyori, a Japanese high school student girl, chin-length bob haircut with straight blunt bangs, a small star-shaped hairclip above her left ear, big gentle round eyes, kind slightly teasing smile, navy sailor-style school uniform with white collar stripes and a black neckerchief, long navy pleated skirt below the knees, school bag over her shoulder."},
+    {"id":"teacher", "w":1024,"h":1024,"prompt":"Character: a strict middle-aged Japanese calligraphy teacher woman, rectangular glasses, black hair in a tight bun, sharp eyebrows, dark cardigan over a white blouse, long skirt."}
+  ]
+}

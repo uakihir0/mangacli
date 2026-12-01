@@ -1,0 +1,43 @@
+{
+  "reason": "Sogni edit model maximum width is 2048; oversized requests rejected before generation",
+  "correctedWidth": 2048,
+  "validP10_3Candidates": [
+    1,
+    2,
+    4
+  ],
+  "failedJobs": [
+    {
+      "filename": "1795422139056-012-p10-3.1.json",
+      "out": "../works/hamidashi/art/cand/inktone-round1/p10-3.1.png",
+      "model": "qwen_image_edit_2511_lightning_8bit",
+      "w": 2112,
+      "h": 1088,
+      "steps": 4,
+      "guidance": 1,
+      "prompt": "Commercial Japanese weekly shonen manga PEN-AND-SCREENTONE original art, finished on white paper. Monochrome black ink contours with decisive variable G-pen line weight, crisp facial features and hands. All middle grays are clearly visible uniform round SCREENTONE DOTS (AM halftone), not continuous smooth gray pixels. Broad dark clothing and creature areas: 65-80 percent FLAT DOT TONE, no crosshatching. Small hair, pupils, narrow ink outlines and tiny ink splashes stay SOLID BLACK. White highlights remain paper white, no photographic specular glare. Clean restrained professional shonen drawing, not painterly rendering. One seamless full-bleed scene, NO panel borders, NO writing, NO balloons or captions, NO rectangular whitespace reservation. Behind future lettering continue actual scenery with simple lower-detail tones. Image 1 is the approved composition; reproduce its staging, camera, scale and character positions, but REDRAW its rendering. Other reference images show character identity ONLY, never copy their pose or sheet layout. Keep the exact wide first-image grandfather-memory composition: Gensai kneels CENTER, bald with round glasses and white beard, holding a huge brush upright in his left-side hand. Other hand rests on child Souma head immediately to his RIGHT. Exactly these TWO people, same relative sizes, same gentle smiles and poses. Child wears plain white T-shirt, spiky hair, NO headband. Preserve both faces, the hand on the child and the brush grip; no duplicated portrait, no inset, no reference-sheet layout. Existing speech balloon occupies the LEFT quarter x0-33%, y15-75%; continue quiet shelves, light workshop plaster wall and floor there, keep faces and meaningful hands to its right. Wide 1.95:1 full-frame scene, light affectionate flashback tone with clean white paper and pale discrete screentone; broad robe shadows use even flat dotted tone, small hair black.",
+      "negative": "airbrush, smooth gradient, digital painting, watercolor, glossy 3D, rendered skin, crosshatching, colored ink, sepia, letters, text, speech balloon, white rectangle, blank box, border, frame, collage, duplicate people, extra limbs",
+      "context": [
+        "../works/hamidashi/art/cand/inktone-round1/p10-3-composition.png",
+        "../works/hamidashi/chars/gensai-face.png",
+        "../works/hamidashi/chars/souma-face.png"
+      ]
+    },
+    {
+      "filename": "1795422139056-013-p10-3.2.json",
+      "out": "../works/hamidashi/art/cand/inktone-round1/p10-3.2.png",
+      "model": "qwen_image_edit_2511_lightning_8bit",
+      "w": 2112,
+      "h": 1088,
+      "steps": 4,
+      "guidance": 1,
+      "prompt": "Commercial Japanese weekly shonen manga PEN-AND-SCREENTONE original art, finished on white paper. Monochrome black ink contours with decisive variable G-pen line weight, crisp facial features and hands. All middle grays are clearly visible uniform round SCREENTONE DOTS (AM halftone), not continuous smooth gray pixels. Broad dark clothing and creature areas: 65-80 percent FLAT DOT TONE, no crosshatching. Small hair, pupils, narrow ink outlines and tiny ink splashes stay SOLID BLACK. White highlights remain paper white, no photographic specular glare. Clean restrained professional shonen drawing, not painterly rendering. One seamless full-bleed scene, NO panel borders, NO writing, NO balloons or captions, NO rectangular whitespace reservation. Behind future lettering continue actual scenery with simple lower-detail tones. Image 1 is the approved composition; reproduce its staging, camera, scale and character positions, but REDRAW its rendering. Other reference images show character identity ONLY, never copy their pose or sheet layout. Keep the exact wide first-image grandfather-memory composition: Gensai kneels CENTER, bald with round glasses and white beard, holding a huge brush upright in his left-side hand. Other hand rests on child Souma head immediately to his RIGHT. Exactly these TWO people, same relative sizes, same gentle smiles and poses. Child wears plain white T-shirt, spiky hair, NO headband. Preserve both faces, the hand on the child and the brush grip; no duplicated portrait, no inset, no reference-sheet layout. Existing speech balloon occupies the LEFT quarter x0-33%, y15-75%; continue quiet shelves, light workshop plaster wall and floor there, keep faces and meaningful hands to its right. Wide 1.95:1 full-frame scene, light affectionate flashback tone with clean white paper and pale discrete screentone; broad robe shadows use even flat dotted tone, small hair black.",
+      "negative": "airbrush, smooth gradient, digital painting, watercolor, glossy 3D, rendered skin, crosshatching, colored ink, sepia, letters, text, speech balloon, white rectangle, blank box, border, frame, collage, duplicate people, extra limbs",
+      "context": [
+        "../works/hamidashi/art/cand/inktone-round1/p10-3-composition.png",
+        "../works/hamidashi/chars/gensai-face.png",
+        "../works/hamidashi/chars/souma-face.png"
+      ]
+    }
+  ]
+}

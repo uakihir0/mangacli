@@ -1,0 +1,9 @@
+[
+  {"id":"p2-2","candidate":3,"crop":{"left":197,"top":241,"width":887,"height":1088},"reason":"Only clean unlettered redraw; editorial zoom restores teacher mouth, paper and ceiling to the approved staging. Candidates 1/2 invented balloons."},
+  {"id":"p6-1","candidate":1,"reason":"Best exact giant-creature scale and girl pose; correct plain sailor blouse/star hairclip. Candidate 2 adds shirt stars; candidate 3 shrinks reveal and adds a second moon. Broad black masses require recorded screen finishing."},
+  {"id":"p6-2","candidate":3,"crop":{"left":145,"top":102,"width":1152,"height":1035},"reason":"Clean unlettered pose, with editorial zoom restoring the falling girl scale and mouth position; 1/2 invent upper-right balloons."},
+  {"id":"p6-3","candidate":3,"crop":{"left":300,"top":327,"width":1016,"height":1041},"reason":"Only candidate removes the baked-in reservation rectangle; editorial zoom restores monster/girl scale and hanging feet. 1/2 preserve the white patch."},
+  {"id":"p10-1","candidate":1,"reason":"Keeps existing frontal close-up and face proportions with clean facial lines; 2 changes eye/eyebrow attitude, 3 widens the shot."},
+  {"id":"p10-2","candidate":2,"reason":"Faithful brush/floor-paper/child staging and restrained dot shading; 1 retains more smooth robe shading, 3 widens shot and loses action scale."},
+  {"id":"p10-3","candidate":2,"reason":"Preserves both faces, brush grip and reassuring hand at the current wide framing; 4 shrinks figures and adds a child headband."}
+]

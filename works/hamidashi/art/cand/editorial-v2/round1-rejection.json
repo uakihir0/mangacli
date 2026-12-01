@@ -1,0 +1,10 @@
+{
+  "decision": "reject all three: stars and flat screened sky retained despite prompt",
+  "candidates": [
+    1,
+    2,
+    3
+  ],
+  "board": "out/audit/inktone-p6-3-v2-candidates.png",
+  "next": "short local-edit instruction with composition image only; eight steps"
+}

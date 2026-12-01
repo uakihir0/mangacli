@@ -1,0 +1,58 @@
+mangacli: 1
+page:
+  size: B5
+  bleed: 3mm
+  color: mono
+  gutter:
+    col: 2.5mm
+    row: 5mm
+defaults:
+  panel:
+    background: "#bdbdbd"
+    border:
+      width: 0.5mm
+pages:
+  - id: p10-mixed
+    number: false
+    layout: &p10-layout
+      rows:
+        - cols: [1, 1]
+          height: 1
+        - cols: [1]
+          height: 1.1
+        - cols: [1]
+          height: 0.9
+    panels:
+      - id: p10-1
+        layers: []
+      - id: p10-2
+        mood: flashback
+        flashbackBorder: white
+        layers: []
+      - id: p10-3
+        mood: flashback
+        flashbackBorder: white
+        layers: []
+      - id: p10-4
+        mood: flashback
+        flashbackBorder: white
+        layers: []
+  - id: p10-all-panels
+    number: false
+    layout: *p10-layout
+    panels:
+      - id: control-1
+        mood: flashback
+        layers: []
+      - id: control-2
+        mood: flashback
+        flashbackBorder: white
+        layers: []
+      - id: control-3
+        mood: flashback
+        flashbackBorder: white
+        layers: []
+      - id: control-4
+        mood: flashback
+        flashbackBorder: white
+        layers: []

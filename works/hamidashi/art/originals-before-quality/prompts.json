@@ -1,0 +1,780 @@
+{
+  "style": "Black and white Weekly Shonen Jump one-shot quality, top pro artist, clean confident G-pen lineart, crisp black fills, screentone, dynamic camera, no text, no letters, no speech bubbles, no sound effects, no borders, no frames, no white boxes.",
+  "styleFullBleed": "Black and white Weekly Shonen Jump one-shot quality, top pro artist, clean confident G-pen lineart, crisp black fills, screentone, dynamic camera, no text, no letters, no speech bubbles, no sound effects, no borders, no frames, no white boxes. A single full-bleed illustration fills the canvas edge to edge, no margins, no inset pictures.",
+  "model": "qwen_image_2512_lightning",
+  "editModel": "qwen_image_edit_2511_lightning_8bit",
+  "steps": 4,
+  "guidance": 1,
+  "souma": "Character: Fudesaka Souma, a 15-year-old Japanese boy, wiry athletic build, messy spiky short black hair sticking up, a white hachimaki headband tied at the back of the head with two long fluttering tails, thick eyebrows, big sharp fiery determined eyes, a small black ink smudge on his cheek, toothy confident grin, black gakuran school uniform jacket worn open over a white T-shirt, sleeves rolled up to the elbows, carrying a giant calligraphy brush as tall as his body slung diagonally across his back on a cord: thick wooden handle, huge bushy black-ink-soaked bristle tip.",
+  "hiyori": "Character: Shiraishi Hiyori, a Japanese high school student girl, chin-length bob haircut with straight blunt bangs, a small star-shaped hairclip above her left ear, big gentle round eyes, kind slightly teasing smile, navy sailor-style school uniform with white collar stripes and a black neckerchief, long navy pleated skirt below the knees, school bag over her shoulder.",
+  "gensai": "Character: Fudesaka Gensai, a small elderly Japanese calligraphy master in his 80s, bald head, long white beard and bushy white eyebrows, round wire glasses, warm wrinkled smile, dark samue work clothes, holding a giant calligraphy brush taller than himself.",
+  "nagui": "Character design of a monster: Nagui, a giant shapeless yokai made of dripping glossy black ink, a towering hunched body that drips and splashes onto the ground, one huge round white glowing eye, an enormous gaping jagged mouth, long ink tendrils for arms, white floating scraps of paper swirling around it. ",
+  "teacher": "Character: a strict middle-aged Japanese calligraphy teacher woman, rectangular glasses, black hair in a tight bun, sharp eyebrows, dark cardigan over a white blouse, long skirt.",
+  "childSouma": "7-year-old Souma, same spiky black hair, no headband, small child in a plain white T-shirt and dark shorts, no uniform jacket, no rope. This child is separate from elderly Gensai.",
+  "refs": {
+    "souma": "../chars/souma.png",
+    "hiyori": "../chars/hiyori.png",
+    "gensai": "../chars/gensai.png",
+    "nagui": "../chars/nagui.png",
+    "teacher": "../chars/teacher.png"
+  },
+  "panels": [
+    {
+      "id": "p1-1",
+      "w": 1024,
+      "h": 1472,
+      "chars": [],
+      "context": [
+        "../chars/souma-face.png"
+      ],
+      "style": "styleFullBleed",
+      "prompt": "Full-body spiky black-haired boy in white headband and open black gakuran jacket over white T-shirt stands on top of a rooftop water tank, both hands held HIGH ABOVE his head gripping the middle of one long wooden shaft. This brush has ONE bushy black bristle tip on the RIGHT end and a smooth round bare wooden end on LEFT. His back has NO second brush or diagonal pole. Behind him looms a giant glossy black dripping ink creature with ONE huge round white eye and enormous jagged mouth. Low-angle view above moonlit Japanese town, upper third simple dark sky and moon.  Leave some uncluttered natural background at upper right for lettering. The specified expression and active pose override the character sheet pose. Single seamless illustration, edge-to-edge background, no image borders, no words, no balloons."
+    },
+    {
+      "id": "p2-1",
+      "w": 1920,
+      "h": 832,
+      "chars": [],
+      "context": [],
+      "prompt": "Establishing shot from the doorway: at least twelve small students in school uniform kneeling at LOW desks in three rows, each actively writing with a brush. Teacher very small standing at far left background. Camera far from the teacher, room and students are the subject. No teacher close-up. No text or readable letters.  Leave some uncluttered natural background at upper right for lettering. The specified expression and active pose override the character sheet pose. Single seamless illustration, edge-to-edge background, no image borders, no words, no balloons.",
+      "model": "qwen_image_2512_lightning"
+    },
+    {
+      "id": "p2-2",
+      "w": 1152,
+      "h": 1408,
+      "chars": [
+        "teacher"
+      ],
+      "context": [
+        "../chars/teacher.png"
+      ],
+      "prompt": "The same traditional Japanese high-school calligraphy classroom: low wooden desks on a tatami-like floor, white plaster walls, sliding windows along the right wall, a sliding wooden door at the back, brush stands and inkstones on the desks. The strict teacher (middle-aged woman, glasses, hair in a tight bun) holds up a long sheet of calligraphy paper toward the reader; the paper is covered by one huge wild abstract black ink splash that runs off all four edges of the paper (no readable letters); her face is furious, vein on forehead. She grips the top two corners of the vertical paper, arms raised at chest height; her angry face is beside the paper, not behind it. The ink shape is abstract, never a legible character. Upper right is simple plain wall, light sky or uncluttered dark sky appropriate to this location, kept clear for later balloons; never draw a white box. Use references only for character identity and clothes; change the camera and body pose to the specified scene, never copy the reference sheet layout. Keep faces, hands and action inside the central 85 percent so a cover crop preserves them."
+    },
+    {
+      "id": "p2-3",
+      "w": 1152,
+      "h": 1408,
+      "chars": [
+        "souma"
+      ],
+      "context": [
+        "../chars/souma.png"
+      ],
+      "prompt": "The same traditional Japanese high-school calligraphy classroom: low wooden desks on a tatami-like floor, white plaster walls, sliding windows along the right wall, a sliding wooden door at the back, brush stands and inkstones on the desks. Souma kneeling at his desk, scratching the back of his head with a sheepish toothy grin, ink smudges on his cheek and hands, his own brush in the other hand. His right elbow points sideways as his palm rubs the back of his spiky hair; his other hand holds a normal small classroom brush downward. Giant inherited brush wrapped in cloth rests against wall, not in his hands. Upper right is simple plain wall, light sky or uncluttered dark sky appropriate to this location, kept clear for later balloons; never draw a white box. Use references only for character identity and clothes; change the camera and body pose to the specified scene, never copy the reference sheet layout. Keep faces, hands and action inside the central 85 percent so a cover crop preserves them."
+    },
+    {
+      "id": "p2-4",
+      "w": 2048,
+      "h": 768,
+      "chars": [],
+      "prompt": "The same traditional Japanese high-school calligraphy classroom: low wooden desks on a tatami-like floor, white plaster walls, sliding windows along the right wall, a sliding wooden door at the back, brush stands and inkstones on the desks. Several classmates in uniforms at their desks laughing and whispering behind their hands, looking toward the right. Three distinct seated classmates bend toward one another, hands cupped beside smiling mouths; their eyes look toward image right, not at the viewer. Upper right is simple plain wall, light sky or uncluttered dark sky appropriate to this location, kept clear for later balloons; never draw a white box. Use references only for character identity and clothes; change the camera and body pose to the specified scene, never copy the reference sheet layout. Keep faces, hands and action inside the central 85 percent so a cover crop preserves them."
+    },
+    {
+      "id": "p3-1",
+      "w": 1216,
+      "h": 1280,
+      "chars": [
+        "hiyori"
+      ],
+      "context": [
+        "../chars/hiyori.png"
+      ],
+      "prompt": "The same traditional Japanese high-school calligraphy classroom: low wooden desks on a tatami-like floor, white plaster walls, sliding windows along the right wall, a sliding wooden door at the back, brush stands and inkstones on the desks. Hiyori kneeling at the next desk, leaning toward the reader's right with a teasing smile, brush in hand. She leans sideways from a kneeling position over a low desk, elbow near inkstone; one hand holds a thin writing brush above paper, her mouth smiling sideways. Upper right is simple plain wall, light sky or uncluttered dark sky appropriate to this location, kept clear for later balloons; never draw a white box. Use references only for character identity and clothes; change the camera and body pose to the specified scene, never copy the reference sheet layout. Keep faces, hands and action inside the central 85 percent so a cover crop preserves them."
+    },
+    {
+      "id": "p3-2",
+      "w": 1216,
+      "h": 1280,
+      "chars": [
+        "souma"
+      ],
+      "context": [
+        "../chars/souma.png"
+      ],
+      "prompt": "The same traditional Japanese high-school calligraphy classroom: low wooden desks on a tatami-like floor, white plaster walls, sliding windows along the right wall, a sliding wooden door at the back, brush stands and inkstones on the desks. Souma pouting, arms crossed, looking away. His forearms overlap across his chest, shoulders hunched, lips pouting; his head turns away from Hiyori, not smiling. Upper right is simple plain wall, light sky or uncluttered dark sky appropriate to this location, kept clear for later balloons; never draw a white box. Use references only for character identity and clothes; change the camera and body pose to the specified scene, never copy the reference sheet layout. Keep faces, hands and action inside the central 85 percent so a cover crop preserves them."
+    },
+    {
+      "id": "p3-3",
+      "w": 2048,
+      "h": 768,
+      "chars": [
+        "hiyori"
+      ],
+      "context": [
+        "../chars/hiyori.png"
+      ],
+      "prompt": "The same traditional Japanese high-school calligraphy classroom: low wooden desks on a tatami-like floor, white plaster walls, sliding windows along the right wall, a sliding wooden door at the back, brush stands and inkstones on the desks. Hiyori smiling gently, writing an abstract brush mark at the bottom left corner of her finished calligraphy sheet, carefully. Her brush-holding fingers and the paper corner are visible together with her smiling face. A few abstract ink marks on paper, no actual letters. Upper right is simple plain wall, light sky or uncluttered dark sky appropriate to this location, kept clear for later balloons; never draw a white box. Use references only for character identity and clothes; change the camera and body pose to the specified scene, never copy the reference sheet layout. Keep faces, hands and action inside the central 85 percent so a cover crop preserves them."
+    },
+    {
+      "id": "p3-4",
+      "w": 1216,
+      "h": 1280,
+      "chars": [
+        "souma"
+      ],
+      "context": [
+        "../chars/souma.png"
+      ],
+      "prompt": "The same traditional Japanese high-school calligraphy classroom: low wooden desks on a tatami-like floor, white plaster walls, sliding windows along the right wall, a sliding wooden door at the back, brush stands and inkstones on the desks. Souma glancing at a giant brush wrapped in cloth leaning on the wall next to him, serious profile. His face in three-quarter profile occupies the left middle, gaze fixed on the tall cloth-wrapped brush leaning against the wall at image right. Upper right is simple plain wall, light sky or uncluttered dark sky appropriate to this location, kept clear for later balloons; never draw a white box. Use references only for character identity and clothes; change the camera and body pose to the specified scene, never copy the reference sheet layout. Keep faces, hands and action inside the central 85 percent so a cover crop preserves them."
+    },
+    {
+      "id": "p3-5",
+      "w": 1216,
+      "h": 1280,
+      "chars": [],
+      "context": [],
+      "prompt": "Extreme macro shot of ONLY the lower left CORNER of a sheet of white practice paper on a wooden low desk. A small abstract wet ink mark is peeling away from the corner into three fine black wisps rising vertically, tiny ink flecks float above the paper. One girl's fingertips at the edge only, absolutely NO person, no face, no body, no classroom wide view, no writing. The paper fills almost the entire image.  Leave some uncluttered natural background at upper right for lettering. The specified expression and active pose override the character sheet pose. Single seamless illustration, edge-to-edge background, no image borders, no words, no balloons.",
+      "model": "qwen_image_2512_lightning"
+    },
+    {
+      "id": "p4-1",
+      "w": 1792,
+      "h": 832,
+      "chars": [
+        "souma",
+        "hiyori"
+      ],
+      "context": [
+        "../chars/souma.png"
+      ],
+      "prompt": "The same Japanese riverside street: a straight paved pedestrian road beside a low concrete river embankment, metal railing on the river side, utility poles and overhead wires on the town side, distant low houses and a bridge. Sunset. Souma and Hiyori walk home side by side along a riverside street with telephone poles, long shadows; the sky on the right. Both complete figures stride in the same direction along the river, Souma carries the wrapped brush on his back; Hiyori carries her bag. Their feet alternate naturally. Sunset sky is light screentone. Upper right is simple plain wall, light sky or uncluttered dark sky appropriate to this location, kept clear for later balloons; never draw a white box. Use references only for character identity and clothes; change the camera and body pose to the specified scene, never copy the reference sheet layout. Keep faces, hands and action inside the central 85 percent so a cover crop preserves them."
+    },
+    {
+      "id": "p4-2",
+      "w": 1152,
+      "h": 1344,
+      "chars": [
+        "hiyori"
+      ],
+      "context": [
+        "../chars/hiyori.png"
+      ],
+      "prompt": "The same Japanese riverside street: a straight paved pedestrian road beside a low concrete river embankment, metal railing on the river side, utility poles and overhead wires on the town side, distant low houses and a bridge. Hiyori points at a paper poster taped on a telephone pole; the poster has a photo of a student but the name area is completely blank white. Her extended index finger almost touches the bottom blank name field. The poster contains a simple grayscale portrait photograph and otherwise blank paper, absolutely no lettering. Upper right is simple plain wall, light sky or uncluttered dark sky appropriate to this location, kept clear for later balloons; never draw a white box. Use references only for character identity and clothes; change the camera and body pose to the specified scene, never copy the reference sheet layout. Keep faces, hands and action inside the central 85 percent so a cover crop preserves them."
+    },
+    {
+      "id": "p4-3",
+      "w": 1152,
+      "h": 1344,
+      "chars": [
+        "souma"
+      ],
+      "context": [
+        "../chars/souma-face.png"
+      ],
+      "prompt": "One single seamless scene, edge-to-edge ink drawing, no rectangle, no inset, no margin. Waist-up Souma in profile at left, both hands in trouser pockets, brows furrowed and mouth closed with a serious frown. His gaze points to a utility pole at the right edge, river embankment behind. No smile. Pale sunset sky above. Do not draw an image of a portrait or any separate paper. The same Japanese riverside street: a straight paved pedestrian road beside a low concrete river embankment, metal railing on the river side, utility poles and overhead wires on the town side, distant low houses and a bridge.  Leave some uncluttered natural background at upper right for lettering. The specified expression and active pose override the character sheet pose. Single seamless illustration, edge-to-edge background, no image borders, no words, no balloons."
+    },
+    {
+      "id": "p4-4",
+      "w": 2048,
+      "h": 768,
+      "chars": [
+        "hiyori"
+      ],
+      "context": [
+        "../chars/hiyori.png"
+      ],
+      "prompt": "The same Japanese riverside street: a straight paved pedestrian road beside a low concrete river embankment, metal railing on the river side, utility poles and overhead wires on the town side, distant low houses and a bridge. Hiyori hugging her school bag, uneasy expression, looking down. Both forearms clutch her bag firmly against her chest; shoulders curl inward and her gaze drops, not smiling. Upper right is simple plain wall, light sky or uncluttered dark sky appropriate to this location, kept clear for later balloons; never draw a white box. Use references only for character identity and clothes; change the camera and body pose to the specified scene, never copy the reference sheet layout. Keep faces, hands and action inside the central 85 percent so a cover crop preserves them."
+    },
+    {
+      "id": "p5-1",
+      "w": 1856,
+      "h": 832,
+      "chars": [
+        "souma",
+        "hiyori"
+      ],
+      "context": [
+        "../chars/souma.png"
+      ],
+      "prompt": "The old shop exterior on the same residential street at dusk. An old closed calligraphy shop with the metal shutter pulled down, wooden eaves, an old blank wooden signboard; Souma stands still in front of it, Hiyori a step behind. Exterior of the same shop: old wooden eaves, closed ribbed metal shutter, blank weathered wooden sign, narrow paved alley. Souma stops with feet planted and Hiyori takes a final step behind him. Upper right is simple plain wall, light sky or uncluttered dark sky appropriate to this location, kept clear for later balloons; never draw a white box. Use references only for character identity and clothes; change the camera and body pose to the specified scene, never copy the reference sheet layout. Keep faces, hands and action inside the central 85 percent so a cover crop preserves them."
+    },
+    {
+      "id": "p5-2",
+      "w": 1152,
+      "h": 1344,
+      "chars": [
+        "gensai",
+        "childSouma"
+      ],
+      "context": [
+        "../chars/gensai.png"
+      ],
+      "prompt": "The same old Japanese calligraphy shop interior: wooden plank floor, low wooden worktable, paper rolls and inkstones on simple shelves, wooden sliding door, white plaster walls. Flashback, soft: Gensai kneeling and smiling warmly at a 7-year-old Souma (same spiky hair, no headband), both holding brushes, inside the shop. Gensai kneels at left holding a large brush upright; the child kneels at right holding an ordinary small brush in two hands, looking up at him. Exactly two people, one elderly man and one child; no teenage headband boy. Soft nostalgic flashback mood, lighter screentone. Upper right is simple plain wall, light sky or uncluttered dark sky appropriate to this location, kept clear for later balloons; never draw a white box. Use references only for character identity and clothes; change the camera and body pose to the specified scene, never copy the reference sheet layout. Keep faces, hands and action inside the central 85 percent so a cover crop preserves them."
+    },
+    {
+      "id": "p5-3",
+      "w": 1152,
+      "h": 1344,
+      "chars": [
+        "souma"
+      ],
+      "context": [
+        "../chars/souma.png"
+      ],
+      "prompt": "The same narrow Japanese residential street at night: two-story plaster houses with tiled roofs, concrete boundary walls, utility poles, overhead wires, one streetlamp, the same huge full moon, asphalt road and a rectangular drain grate beside the wall. Souma clenching his fist, eyes shadowed, looking down. Tight waist-up view: his fist squeezes hard at his side, knuckles tense; head bowed, bangs cast a shadow over the eyes, mouth tight. Upper right is simple plain wall, light sky or uncluttered dark sky appropriate to this location, kept clear for later balloons; never draw a white box. Use references only for character identity and clothes; change the camera and body pose to the specified scene, never copy the reference sheet layout. Keep faces, hands and action inside the central 85 percent so a cover crop preserves them."
+    },
+    {
+      "id": "p5-4",
+      "w": 1984,
+      "h": 768,
+      "chars": [],
+      "context": [
+        "../chars/hiyori-face.png"
+      ],
+      "prompt": "Ground-level view of a metal drain grate at lower right and a schoolgirl's shoes at left. A thin liquid-black ink stream snakes out of the grate across asphalt toward her ankle. Her bob-haired head turns back over her shoulder, star hairclip, sailor uniform. Only the one girl exists in the street. Quiet suspense before anything appears. Camera emphasizes the tiny ink trail and grate, not an action scene.  Leave some uncluttered natural background at upper right for lettering. The specified expression and active pose override the character sheet pose. Single seamless illustration, edge-to-edge background, no image borders, no words, no balloons."
+    },
+    {
+      "id": "p6-1",
+      "w": 1280,
+      "h": 1216,
+      "chars": [],
+      "context": [
+        "../chars/nagui-face.png"
+      ],
+      "prompt": "Full-frame low-angle night street scene: gigantic glossy dripping black ink creature has ONE single huge round WHITE EYE centered above a jagged open mouth, a rounded asymmetrical head with no horns. It erupts from asphalt above tiled houses. Tiny bob-haired schoolgirl in sailor uniform at lower left looks UP in terror with hands raised. The entire upper background is continuous dark night sky all the way to every edge, small moon at upper left, no rectangular sky patch.  Leave some uncluttered natural background at upper right for lettering. The specified expression and active pose override the character sheet pose. Single seamless illustration, edge-to-edge background, no image borders, no words, no balloons."
+    },
+    {
+      "id": "p6-2",
+      "w": 1216,
+      "h": 1280,
+      "chars": [
+        "hiyori"
+      ],
+      "context": [
+        "../chars/hiyori-face.png"
+      ],
+      "prompt": "Hiyori falling backward in genuine terror: eyes wide, eyebrows pulled upward, mouth open screaming, NOT smiling. One palm hits asphalt and one arm flings upward, school bag flies separately. Entire upper background is continuous dark moonlit sky and distant low rooflines, no close foreground wall or blank rectangular region. Her dark pleated skirt covers her knees. The same narrow Japanese residential street at night: two-story plaster houses with tiled roofs, concrete boundary walls, utility poles, overhead wires, one streetlamp, the same huge full moon, asphalt road and a rectangular drain grate beside the wall.  Leave some uncluttered natural background at upper right for lettering. The specified expression and active pose override the character sheet pose. Single seamless illustration, edge-to-edge background, no image borders, no words, no balloons."
+    },
+    {
+      "id": "p6-3",
+      "w": 1216,
+      "h": 1280,
+      "chars": [],
+      "context": [
+        "../chars/nagui-face.png"
+      ],
+      "prompt": "A frightened bob-haired girl with star hairclip hangs above asphalt, ink tendrils loop around one upper arm and waist, her shoes well above the ground, legs dangling. A huge one-eyed ink monster behind her has its mouth open, small blank paper scraps stream from her toward the mouth. Her eyes show terror, not smiling. Continuous dark night sky across the WHOLE top of image, with a small moon at left, distant roofs below.  Leave some uncluttered natural background at upper right for lettering. The specified expression and active pose override the character sheet pose. Single seamless illustration, edge-to-edge background, no image borders, no words, no balloons."
+    },
+    {
+      "id": "p7-1",
+      "w": 1408,
+      "h": 1088,
+      "chars": [
+        "souma"
+      ],
+      "context": [
+        "../chars/souma.png"
+      ],
+      "prompt": "The same narrow Japanese residential street at night: two-story plaster houses with tiled roofs, concrete boundary walls, utility poles, overhead wires, one streetlamp, the same huge full moon, asphalt road and a rectangular drain grate beside the wall. Souma's shocked face, mouth wide open shouting. Face close-up only, brows raised and drawn together, pupils contracted and mouth open wide in alarm, no brush across his face. Upper right is simple plain wall, light sky or uncluttered dark sky appropriate to this location, kept clear for later balloons; never draw a white box. Use references only for character identity and clothes; change the camera and body pose to the specified scene, never copy the reference sheet layout. Keep faces, hands and action inside the central 85 percent so a cover crop preserves them."
+    },
+    {
+      "id": "p7-2",
+      "w": 1408,
+      "h": 1088,
+      "chars": [
+        "souma"
+      ],
+      "context": [
+        "../chars/souma.png"
+      ],
+      "prompt": "The same narrow Japanese residential street at night: two-story plaster houses with tiled roofs, concrete boundary walls, utility poles, overhead wires, one streetlamp, the same huge full moon, asphalt road and a rectangular drain grate beside the wall. Souma ripping the cloth wrapping off the giant brush on his back, cloth flying in the wind. His left hand braces the wooden handle while the other yanks a long strip of wrapping sideways; the cloth unwinds and streams to image left, exposing the bristles. Upper right is simple plain wall, light sky or uncluttered dark sky appropriate to this location, kept clear for later balloons; never draw a white box. Use references only for character identity and clothes; change the camera and body pose to the specified scene, never copy the reference sheet layout. Keep faces, hands and action inside the central 85 percent so a cover crop preserves them."
+    },
+    {
+      "id": "p7-3",
+      "w": 1856,
+      "h": 832,
+      "chars": [
+        "souma"
+      ],
+      "context": [
+        "../chars/souma.png"
+      ],
+      "prompt": "The same narrow Japanese residential street at night: two-story plaster houses with tiled roofs, concrete boundary walls, utility poles, overhead wires, one streetlamp, the same huge full moon, asphalt road and a rectangular drain grate beside the wall. Souma sprinting toward the monster, giant brush held low, dynamic angle, speed lines feel. His torso leans far forward, one knee drives upward and the opposite leg pushes off; both hands grip the brush shaft near his hip with bristles trailing near the ground behind him. Upper right is simple plain wall, light sky or uncluttered dark sky appropriate to this location, kept clear for later balloons; never draw a white box. Use references only for character identity and clothes; change the camera and body pose to the specified scene, never copy the reference sheet layout. Keep faces, hands and action inside the central 85 percent so a cover crop preserves them."
+    },
+    {
+      "id": "p7-4",
+      "w": 1664,
+      "h": 960,
+      "chars": [
+        "souma"
+      ],
+      "context": [
+        "../chars/souma.png"
+      ],
+      "prompt": "The same narrow Japanese residential street at night: two-story plaster houses with tiled roofs, concrete boundary walls, utility poles, overhead wires, one streetlamp, the same huge full moon, asphalt road and a rectangular drain grate beside the wall. Souma leaps and swings the giant brush through the air; a thick arc of black ink trails behind the brush tip against the night sky. Both feet leave the ground, hips twist and arms sweep the shaft laterally. Exactly one brush with one bristle end; a broad ink arc follows that tip, not the handle. Upper right is simple plain wall, light sky or uncluttered dark sky appropriate to this location, kept clear for later balloons; never draw a white box. Use references only for character identity and clothes; change the camera and body pose to the specified scene, never copy the reference sheet layout. Keep faces, hands and action inside the central 85 percent so a cover crop preserves them."
+    },
+    {
+      "id": "p8-1",
+      "w": 1280,
+      "h": 1152,
+      "chars": [
+        "souma"
+      ],
+      "context": [
+        "../chars/souma-face.png"
+      ],
+      "prompt": "Souma is NOT carrying the brush on his shoulder. His hands hold the shaft in front of his chest pointing diagonally DOWNWARD, the single ink-soaked bristle tip touches one tiny floating curved stroke in the air below his hands. He looks down at this tip, lips pressed tight, anxious focused eyes, no grin. Both knees tucked up in mid-air, dim street roofs behind. The black ink stroke is abstract and tiny, not a readable glyph. The same narrow Japanese residential street at night: two-story plaster houses with tiled roofs, concrete boundary walls, utility poles, overhead wires, one streetlamp, the same huge full moon, asphalt road and a rectangular drain grate beside the wall.  Leave some uncluttered natural background at upper right for lettering. The specified expression and active pose override the character sheet pose. Single seamless illustration, edge-to-edge background, no image borders, no words, no balloons."
+    },
+    {
+      "id": "p8-2",
+      "w": 1216,
+      "h": 1280,
+      "chars": [
+        "nagui"
+      ],
+      "context": [
+        "../chars/nagui.png"
+      ],
+      "prompt": "The same narrow Japanese residential street at night: two-story plaster houses with tiled roofs, concrete boundary walls, utility poles, overhead wires, one streetlamp, the same huge full moon, asphalt road and a rectangular drain grate beside the wall. The small black ink mark hits the monster's body and splashes harmlessly like water on rock. Close detail of the monster torso, one tiny wet black splash dispersing on its glossy surface, monster unharmed. No human face. Upper right is simple plain wall, light sky or uncluttered dark sky appropriate to this location, kept clear for later balloons; never draw a white box. Use references only for character identity and clothes; change the camera and body pose to the specified scene, never copy the reference sheet layout. Keep faces, hands and action inside the central 85 percent so a cover crop preserves them."
+    },
+    {
+      "id": "p8-3",
+      "w": 1216,
+      "h": 1280,
+      "chars": [],
+      "context": [
+        "../chars/souma-face.png"
+      ],
+      "prompt": "A huge black ink tentacle whips in from the RIGHT edge and STRIKES Souma's right side, visibly bending his torso at the impact. His body is flung sideways toward the LEFT, face grimacing in pain with closed eyes, feet trailing to the right. His hands have lost their grip and the giant brush is falling away below him. The tentacle, not the brush, crosses his waist. No attacking swing, no happy smile.  Leave some uncluttered natural background at upper right for lettering. The specified expression and active pose override the character sheet pose. Single seamless illustration, edge-to-edge background, no image borders, no words, no balloons."
+    },
+    {
+      "id": "p9-1",
+      "w": 1920,
+      "h": 832,
+      "chars": [],
+      "context": [
+        "../chars/souma-face.png"
+      ],
+      "prompt": "Souma is being thrown BACK FIRST into a concrete boundary wall. His shoulders strike the wall and both legs fly forward off the ground; cracks radiate outward from behind his back and chips of concrete fly. Eyes shut tight in pain, mouth grimacing, no smile. The brush tumbles beside him, not on his shoulder. Show the moment of collision, not kneeling or standing.  Leave some uncluttered natural background at upper right for lettering. The specified expression and active pose override the character sheet pose. Single seamless illustration, edge-to-edge background, no image borders, no words, no balloons."
+    },
+    {
+      "id": "p9-2",
+      "w": 1152,
+      "h": 1408,
+      "chars": [],
+      "context": [
+        "../chars/souma-face.png"
+      ],
+      "prompt": "Injured Souma struggles up from asphalt beside the cracked wall. His head hangs down, eyebrows knit and teeth clenched in pain, a tiny dried cut at the lip. One palm braces against the street and one knee draws underneath him. NO cheerful grin, NO brush carried casually on his shoulder. Brush lies on the ground beside him.  Leave some uncluttered natural background at upper right for lettering. The specified expression and active pose override the character sheet pose. Single seamless illustration, edge-to-edge background, no image borders, no words, no balloons."
+    },
+    {
+      "id": "p9-3",
+      "w": 1152,
+      "h": 1408,
+      "chars": [],
+      "context": [
+        "../chars/hiyori-face.png"
+      ],
+      "prompt": "One bob-haired schoolgirl with star hairclip is suspended high in looping ink tendrils before a huge one-eyed ink creature. Her lower legs and fingertips partially dissolve into fine drifting black particles. Her eyes are frightened and vacant, not smiling. The entire upper background is continuous DARK moonlit night sky, no white rectangle or blank area. Rooflines far below show the height.  Leave some uncluttered natural background at upper right for lettering. The specified expression and active pose override the character sheet pose. Single seamless illustration, edge-to-edge background, no image borders, no words, no balloons."
+    },
+    {
+      "id": "p9-4",
+      "w": 2048,
+      "h": 768,
+      "chars": [
+        "hiyori"
+      ],
+      "context": [
+        "../chars/hiyori-face.png"
+      ],
+      "prompt": "A single close-up of Hiyori's face, filling most of the image: tears stream from both eyes, unfocused pupils stare blankly, mouth parted in confusion. Her face sits at left with dark night sky and distant low rooftops at right. Continuous background to all four edges, no white rectangles or blank captions. The same narrow Japanese residential street at night: two-story plaster houses with tiled roofs, concrete boundary walls, utility poles, overhead wires, one streetlamp, the same huge full moon, asphalt road and a rectangular drain grate beside the wall.  Leave some uncluttered natural background at upper right for lettering. The specified expression and active pose override the character sheet pose. Single seamless illustration, edge-to-edge background, no image borders, no words, no balloons."
+    },
+    {
+      "id": "p10-1",
+      "w": 1280,
+      "h": 1216,
+      "chars": [],
+      "context": [],
+      "prompt": "EXTREME CLOSE-UP: only Souma's TWO EYES, thick eyebrows, and a narrow strip of forehead with headband. Crop out nose, mouth, chin, torso, brush and street entirely. Pupils widen in horror, eyebrows arch upward. The eyes fill the entire horizontal frame. Absolutely no smile or full-body figure.  Leave some uncluttered natural background at upper right for lettering. The specified expression and active pose override the character sheet pose. Single seamless illustration, edge-to-edge background, no image borders, no words, no balloons.",
+      "model": "qwen_image_2512_lightning"
+    },
+    {
+      "id": "p10-2",
+      "w": 1280,
+      "h": 1216,
+      "chars": [],
+      "context": [],
+      "prompt": "Exactly TWO people in one continuous scene: ONE old bald master with round glasses and white beard crouches on a floor-sized paper, dragging a giant brush through a wild abstract ink stroke. ONE small spiky-haired child without headband watches from far right background, and no other people exist. No repeated child, no inset portraits. Ink splashes beyond the paper onto the wooden floor.  soft nostalgic flashback mood, lighter screentone. Leave some uncluttered natural background at upper right for lettering. The specified expression and active pose override the character sheet pose. Single seamless illustration, edge-to-edge background, no image borders, no words, no balloons.",
+      "model": "qwen_image_2512_lightning"
+    },
+    {
+      "id": "p10-3",
+      "w": 1728,
+      "h": 896,
+      "chars": [],
+      "context": [],
+      "prompt": "Exactly TWO people: one elderly bald master kneels next to one small spiky-haired child in a T-shirt. The master's hand rests on the child's head. Both bodies are single, natural, separate figures. The same master must NOT appear again in the background or as a portrait. Simple shop wall and wooden floor behind, no overlapping reference-sheet views.  soft nostalgic flashback mood, lighter screentone. Leave some uncluttered natural background at upper right for lettering. The specified expression and active pose override the character sheet pose. Single seamless illustration, edge-to-edge background, no image borders, no words, no balloons.",
+      "model": "qwen_image_2512_lightning"
+    },
+    {
+      "id": "p10-4",
+      "w": 1920,
+      "h": 832,
+      "chars": [],
+      "context": [],
+      "prompt": "One single close-up face of Gensai, elderly bald man, long white beard, round wire glasses, eyebrows serious and caring, eyes visible behind faint reflected glints. Face fills the left two thirds of the image, plain light plaster wall at right. No other figure, no full-body master in the background, no repeated face, no scrolls with writing.  soft nostalgic flashback mood, lighter screentone. Leave some uncluttered natural background at upper right for lettering. The specified expression and active pose override the character sheet pose. Single seamless illustration, edge-to-edge background, no image borders, no words, no balloons.",
+      "model": "qwen_image_2512_lightning"
+    },
+    {
+      "id": "p11-1",
+      "w": 1728,
+      "h": 896,
+      "chars": [
+        "gensai"
+      ],
+      "context": [
+        "../chars/gensai.png"
+      ],
+      "prompt": "The same old Japanese calligraphy shop interior: wooden plank floor, low wooden worktable, paper rolls and inkstones on simple shelves, wooden sliding door, white plaster walls. Gensai holding out the giant brush toward the viewer with both hands, solemn. The old master kneels upright and presents the giant brush horizontally on both open palms toward the camera; his face solemn above the shaft. Soft nostalgic flashback mood, lighter screentone. Upper right is simple plain wall, light sky or uncluttered dark sky appropriate to this location, kept clear for later balloons; never draw a white box. Use references only for character identity and clothes; change the camera and body pose to the specified scene, never copy the reference sheet layout. Keep faces, hands and action inside the central 85 percent so a cover crop preserves them."
+    },
+    {
+      "id": "p11-2",
+      "w": 1216,
+      "h": 1280,
+      "chars": [],
+      "context": [],
+      "prompt": "One boy looks DOWN in shock at his own open left palm, eyebrows tense and lips parted without smiling. Black ink beads leave his palm and stream into a giant wooden brush handle held horizontally by his RIGHT hand. Exactly two hands attached to this one boy, no foreground stranger's hand, no brush on shoulder. Close shot of face, hands and handle with dim street wall behind.  Leave some uncluttered natural background at upper right for lettering. The specified expression and active pose override the character sheet pose. Single seamless illustration, edge-to-edge background, no image borders, no words, no balloons.",
+      "model": "qwen_image_2512_lightning"
+    },
+    {
+      "id": "p11-3",
+      "w": 1216,
+      "h": 1280,
+      "chars": [
+        "hiyori"
+      ],
+      "context": [
+        "../chars/hiyori-face.png"
+      ],
+      "prompt": "A single girl hangs HIGH ABOVE the rooftops, supported by several looping black ink tendrils around waist and arm. Her bob hair and star clip identify Hiyori. Her body is partly fading into fine ink specks, eyes helpless and turned left. She does NOT stand on the street. Entire top half is uninterrupted dark night sky with a moon, no white rectangular space, no repeated girl in foreground. The same narrow Japanese residential street at night: two-story plaster houses with tiled roofs, concrete boundary walls, utility poles, overhead wires, one streetlamp, the same huge full moon, asphalt road and a rectangular drain grate beside the wall.  Leave some uncluttered natural background at upper right for lettering. The specified expression and active pose override the character sheet pose. Single seamless illustration, edge-to-edge background, no image borders, no words, no balloons."
+    },
+    {
+      "id": "p11-4",
+      "w": 2048,
+      "h": 768,
+      "chars": [
+        "souma"
+      ],
+      "context": [
+        "../chars/souma.png"
+      ],
+      "prompt": "The same narrow Japanese residential street at night: two-story plaster houses with tiled roofs, concrete boundary walls, utility poles, overhead wires, one streetlamp, the same huge full moon, asphalt road and a rectangular drain grate beside the wall. Souma standing up, wiping blood from his lip with his thumb, fierce toothy grin, giant brush resting on his shoulder, headband tails flying. He rises from a crouch with straightening knees, one thumb wipes the corner of his mouth and the other hand supports the brush over his shoulder; broad defiant grin. Upper right is simple plain wall, light sky or uncluttered dark sky appropriate to this location, kept clear for later balloons; never draw a white box. Use references only for character identity and clothes; change the camera and body pose to the specified scene, never copy the reference sheet layout. Keep faces, hands and action inside the central 85 percent so a cover crop preserves them."
+    },
+    {
+      "id": "p12-1",
+      "w": 1280,
+      "h": 1216,
+      "chars": [
+        "souma"
+      ],
+      "context": [
+        "../chars/souma.png"
+      ],
+      "prompt": "The same narrow Japanese residential street at night: two-story plaster houses with tiled roofs, concrete boundary walls, utility poles, overhead wires, one streetlamp, the same huge full moon, asphalt road and a rectangular drain grate beside the wall. Low angle: Souma charging straight at the viewer, giant brush gripped in both hands, screaming, ink flying off the bristles. Foreshortened complete figure lunging straight toward the lens, front knee lifted, back foot kicking behind, both fists around the same shaft and bristles sweeping behind; open shouting mouth. Upper right is simple plain wall, light sky or uncluttered dark sky appropriate to this location, kept clear for later balloons; never draw a white box. Use references only for character identity and clothes; change the camera and body pose to the specified scene, never copy the reference sheet layout. Keep faces, hands and action inside the central 85 percent so a cover crop preserves them."
+    },
+    {
+      "id": "p12-2",
+      "w": 1216,
+      "h": 1280,
+      "chars": [],
+      "context": [],
+      "prompt": "A continuous dark night sky fills the entire background behind the one-eyed ink monster. Six long ink tendrils lash straight toward the camera, tips enlarged in foreground and crossing over the road. Monster small at the far center, huge tendrils dominate the frame. No white rectangular regions, no blank sky patch or inset illustration.  Leave some uncluttered natural background at upper right for lettering. The specified expression and active pose override the character sheet pose. Single seamless illustration, edge-to-edge background, no image borders, no words, no balloons.",
+      "model": "qwen_image_2512_lightning"
+    },
+    {
+      "id": "p12-3",
+      "w": 1216,
+      "h": 1280,
+      "chars": [
+        "souma"
+      ],
+      "context": [
+        "../chars/souma.png"
+      ],
+      "prompt": "The same narrow Japanese residential street at night: two-story plaster houses with tiled roofs, concrete boundary walls, utility poles, overhead wires, one streetlamp, the same huge full moon, asphalt road and a rectangular drain grate beside the wall. Souma leaps over the tendrils, a long ribbon of ink trailing from the brush. His knees tuck toward his chest, body completely above two horizontal incoming tendrils crossing below his shoes. The giant brush sweeps upward in both hands with an ink ribbon trailing its single bristle tip. Upper right is simple plain wall, light sky or uncluttered dark sky appropriate to this location, kept clear for later balloons; never draw a white box. Use references only for character identity and clothes; change the camera and body pose to the specified scene, never copy the reference sheet layout. Keep faces, hands and action inside the central 85 percent so a cover crop preserves them."
+    },
+    {
+      "id": "p13-1",
+      "w": 1280,
+      "h": 1216,
+      "chars": [
+        "souma",
+        "nagui"
+      ],
+      "context": [
+        "../chars/souma-face.png"
+      ],
+      "prompt": "One full-body Souma leaps very high against the huge full moon, both hands hold ONE giant brush above his head, wooden handle with ONLY ONE bristle tip at the right end, plain rounded wooden handle end at left. Far below him is ONLY ONE hunched ink monster with ONE white eye and ONE mouth. Wide dramatic low angle, moon behind boy, no second monster head or eye. The same narrow Japanese residential street at night: two-story plaster houses with tiled roofs, concrete boundary walls, utility poles, overhead wires, one streetlamp, the same huge full moon, asphalt road and a rectangular drain grate beside the wall.  Leave some uncluttered natural background at upper right for lettering. The specified expression and active pose override the character sheet pose. Single seamless illustration, edge-to-edge background, no image borders, no words, no balloons."
+    },
+    {
+      "id": "p13-2",
+      "w": 1216,
+      "h": 1280,
+      "chars": [],
+      "context": [],
+      "prompt": "Extreme macro object detail ONLY: the wet bristle tip of a giant calligraphy brush fills the whole image, individual black bristles fan outward explosively, ink droplets spray. A short wooden shaft enters from left. No people, no faces, no boy or body anywhere, no street establishing view. Dark continuous background and dramatic white ink highlights. The same narrow Japanese residential street at night: two-story plaster houses with tiled roofs, concrete boundary walls, utility poles, overhead wires, one streetlamp, the same huge full moon, asphalt road and a rectangular drain grate beside the wall.  Leave some uncluttered natural background at upper right for lettering. The specified expression and active pose override the character sheet pose. Single seamless illustration, edge-to-edge background, no image borders, no words, no balloons.",
+      "model": "qwen_image_2512_lightning"
+    },
+    {
+      "id": "p13-3",
+      "w": 1216,
+      "h": 1280,
+      "chars": [],
+      "context": [],
+      "prompt": "One face only, very tight close-up of Souma ROARING, teeth and tongue visible, eyebrows slant fiercely, headband and cheek smudge. His face occupies 85 percent of the image. No full body, no smaller Souma in the background, no repeated head or figure, no reference-sheet montage. Dark night sky at the edges.  Leave some uncluttered natural background at upper right for lettering. The specified expression and active pose override the character sheet pose. Single seamless illustration, edge-to-edge background, no image borders, no words, no balloons.",
+      "model": "qwen_image_2512_lightning"
+    },
+    {
+      "id": "p14-1",
+      "w": 1472,
+      "h": 1024,
+      "chars": [
+        "souma",
+        "nagui"
+      ],
+      "context": [
+        "../chars/souma.png"
+      ],
+      "style": "styleFullBleed",
+      "prompt": "The same narrow Japanese residential street at night: two-story plaster houses with tiled roofs, concrete boundary walls, utility poles, overhead wires, one streetlamp, the same huge full moon, asphalt road and a rectangular drain grate beside the wall. Souma swings the giant brush in a gigantic diagonal arc across the whole night sky; a colossal wave of black ink sweeps through the air and slams into the monster, which recoils; moonlit town below; the right half of the image has a large area of the ink wave and sky where a giant character can be overlaid. Wide panoramic single view. Souma at upper left swings downward with both hands, the brush tip draws a colossal diagonal ink wave from upper left toward lower right, and Nagui recoils at lower center. Keep the right half mostly simple dark sky and a broad smooth ink wave for a later overlaid calligraphy character. Keep the bottom left simple rooftops behind future inset panels. No inset panels in the art itself. Use references only for character identity and clothes; change the camera and body pose to the specified scene, never copy the reference sheet layout. Keep faces, hands and action inside the central 85 percent so a cover crop preserves them."
+    },
+    {
+      "id": "p14-2",
+      "w": 1408,
+      "h": 1088,
+      "chars": [],
+      "context": [],
+      "prompt": "Extreme macro of ONE round white eye in glossy black ink, the white eye takes up 60 percent of the frame, cracks spread across it like broken porcelain. Only a little surrounding black skin is visible. No mouth, no whole monster, no street or houses, no repeated eye.  Leave some uncluttered natural background at upper right for lettering. The specified expression and active pose override the character sheet pose. Single seamless illustration, edge-to-edge background, no image borders, no words, no balloons.",
+      "model": "qwen_image_2512_lightning"
+    },
+    {
+      "id": "p14-3",
+      "w": 1408,
+      "h": 1088,
+      "chars": [
+        "hiyori"
+      ],
+      "context": [
+        "../chars/hiyori-face.png"
+      ],
+      "prompt": "Extreme close-up on Hiyori's eyes and face, bob bangs and star hairclip. Her eyelids open just slightly with a returning catchlight; she is exhausted and dazed, not smiling broadly. Face fills the frame, dark continuous background, no white rectangle, no full body, no bag. The same narrow Japanese residential street at night: two-story plaster houses with tiled roofs, concrete boundary walls, utility poles, overhead wires, one streetlamp, the same huge full moon, asphalt road and a rectangular drain grate beside the wall.  Leave some uncluttered natural background at upper right for lettering. The specified expression and active pose override the character sheet pose. Single seamless illustration, edge-to-edge background, no image borders, no words, no balloons."
+    },
+    {
+      "id": "p16-1",
+      "w": 1472,
+      "h": 1024,
+      "chars": [],
+      "context": [],
+      "prompt": "The ink monster is torn apart: a huge white split separates its glossy black body into TWO halves flying left and right, torn jagged edges with many droplets. Its one eye and jagged mouth are distorted in a scream. The body has no intact silhouette. Entire upper background is one continuous dark night sky above low distant houses, no white rectangular patch. The same narrow Japanese residential street at night: two-story plaster houses with tiled roofs, concrete boundary walls, utility poles, overhead wires, one streetlamp, the same huge full moon, asphalt road and a rectangular drain grate beside the wall.  Leave some uncluttered natural background at upper right for lettering. The specified expression and active pose override the character sheet pose. Single seamless illustration, edge-to-edge background, no image borders, no words, no balloons.",
+      "model": "qwen_image_2512_lightning"
+    },
+    {
+      "id": "p16-2",
+      "w": 1024,
+      "h": 1536,
+      "chars": [
+        "souma",
+        "hiyori"
+      ],
+      "context": [
+        "../chars/souma-face.png"
+      ],
+      "prompt": "One boy Souma catches ONE unconscious bob-haired girl in midair. His LEFT arm supports her back under her arms, she lies diagonally with eyes closed and head tilted back. His RIGHT hand grips a single-ended giant brush pointing downward, one bristle tip only. Their feet hang above the road. One girl only, no standing separate portrait. Seamless dark night sky behind both figures, moon and rooftops far below. The same narrow Japanese residential street at night: two-story plaster houses with tiled roofs, concrete boundary walls, utility poles, overhead wires, one streetlamp, the same huge full moon, asphalt road and a rectangular drain grate beside the wall.  Leave some uncluttered natural background at upper right for lettering. The specified expression and active pose override the character sheet pose. Single seamless illustration, edge-to-edge background, no image borders, no words, no balloons."
+    },
+    {
+      "id": "p16-3",
+      "w": 1024,
+      "h": 1536,
+      "chars": [],
+      "context": [
+        "../chars/souma-face.png"
+      ],
+      "prompt": "Souma actively FLICKS a giant brush with BOTH hands; the wooden shaft extends from left hands to a single large bristle tip at lower right, throwing a curling black ink arc and many small white paper scraps toward the viewer. One boy, two attached hands, one bristle tip, no brush across shoulder and no extra foreground hand. Waist-up action with dark continuous night sky behind.  Leave some uncluttered natural background at upper right for lettering. The specified expression and active pose override the character sheet pose. Single seamless illustration, edge-to-edge background, no image borders, no words, no balloons."
+    },
+    {
+      "id": "p17-1",
+      "w": 1536,
+      "h": 960,
+      "chars": [],
+      "context": [],
+      "prompt": "A storm of hundreds of ink droplets, torn black ribbons and small white paper scraps scatters across the night street. The monster has completely EXPLODED: no solid body, no intact face, no legs, no large figure standing. A few fragments of black ink evaporate above a central puddle. Full moon and uninterrupted dark sky over distant low roofs. The same narrow Japanese residential street at night: two-story plaster houses with tiled roofs, concrete boundary walls, utility poles, overhead wires, one streetlamp, the same huge full moon, asphalt road and a rectangular drain grate beside the wall.  Leave some uncluttered natural background at upper right for lettering. The specified expression and active pose override the character sheet pose. Single seamless illustration, edge-to-edge background, no image borders, no words, no balloons.",
+      "model": "qwen_image_2512_lightning"
+    },
+    {
+      "id": "p17-2",
+      "w": 2048,
+      "h": 768,
+      "chars": [],
+      "context": [
+        "../chars/souma-face.png"
+      ],
+      "prompt": "Exactly two people in a single seamless moonlit Japanese residential street: a spiky black-haired boy in white headband and open black school jacket over white T-shirt KNEELS on asphalt, cradling ONE unconscious bob-haired girl with star hairclip and navy sailor uniform across his lap. Her eyes are closed. Both his arms support her back and knees, his expression is gentle and exhausted. ONE giant calligraphy brush lies horizontally on the ground in front of his knees. His back and shoulders are completely clear, no diagonal pole or second brush behind him. Fine black ink droplets fall around them. Two-story tiled houses, concrete walls, utility poles and overhead wires recede behind them. Dark sky continuous to all edges, pale full moon at upper left. No captions, no text, no white rectangles, no inset portraits."
+    },
+    {
+      "id": "p17-3",
+      "w": 1344,
+      "h": 1152,
+      "chars": [
+        "souma"
+      ],
+      "context": [
+        "../chars/souma.png"
+      ],
+      "prompt": "The same narrow Japanese residential street at night: two-story plaster houses with tiled roofs, concrete boundary walls, utility poles, overhead wires, one streetlamp, the same huge full moon, asphalt road and a rectangular drain grate beside the wall. Souma smiles softly, exhausted. A quiet face close-up, shoulders relax, eyes soften and a small tired smile replaces the fighting expression, tiny dried cut at lip. Upper right is simple plain wall, light sky or uncluttered dark sky appropriate to this location, kept clear for later balloons; never draw a white box. Use references only for character identity and clothes; change the camera and body pose to the specified scene, never copy the reference sheet layout. Keep faces, hands and action inside the central 85 percent so a cover crop preserves them."
+    },
+    {
+      "id": "p17-4",
+      "w": 1344,
+      "h": 1152,
+      "chars": [],
+      "context": [],
+      "prompt": "Object close-up ONLY: a hand holds a horizontal student ID card that almost fills the entire frame. A small grayscale headshot of a spiky-haired boy at upper left, a few purely abstract gray geometric bars on upper half. LOWER HALF of card is perfectly blank white, all printing there has dissolved into tiny pale drifting specks. There are ZERO letters anywhere on the card. Only fingertips and the card exist, blurry dark asphalt behind. No real person's face or body.  Leave some uncluttered natural background at upper right for lettering. The specified expression and active pose override the character sheet pose. Single seamless illustration, edge-to-edge background, no image borders, no words, no balloons.",
+      "model": "qwen_image_2512_lightning"
+    },
+    {
+      "id": "p18-1",
+      "w": 2048,
+      "h": 768,
+      "chars": [],
+      "prompt": "Wide full-frame seamless establishing shot of a bright morning Japanese calligraphy classroom. Six students in school uniforms chat around low wooden desks, three on each side. Sliding windows on right, blank blackboard at back. No caption box, no inset, no white floating rectangle, no writing on blackboard or papers. The pale plaster wall at upper right is naturally plain. The same traditional Japanese high-school calligraphy classroom: low wooden desks on a tatami-like floor, white plaster walls, sliding windows along the right wall, a sliding wooden door at the back, brush stands and inkstones on the desks.  Leave some uncluttered natural background at upper right for lettering. The specified expression and active pose override the character sheet pose. Single seamless illustration, edge-to-edge background, no image borders, no words, no balloons."
+    },
+    {
+      "id": "p18-2",
+      "w": 1152,
+      "h": 1344,
+      "chars": [
+        "souma"
+      ],
+      "context": [
+        "../chars/souma.png"
+      ],
+      "prompt": "The same traditional Japanese high-school calligraphy classroom: low wooden desks on a tatami-like floor, white plaster walls, sliding windows along the right wall, a sliding wooden door at the back, brush stands and inkstones on the desks. Souma entering through the sliding door, cheerful wave. He steps through the partially opened wooden sliding door, one foot inside and one hand lifted in an open friendly wave, brush slung diagonally on his back. Upper right is simple plain wall, light sky or uncluttered dark sky appropriate to this location, kept clear for later balloons; never draw a white box. Use references only for character identity and clothes; change the camera and body pose to the specified scene, never copy the reference sheet layout. Keep faces, hands and action inside the central 85 percent so a cover crop preserves them."
+    },
+    {
+      "id": "p18-3",
+      "w": 1152,
+      "h": 1344,
+      "chars": [],
+      "prompt": "The same traditional Japanese high-school calligraphy classroom: low wooden desks on a tatami-like floor, white plaster walls, sliding windows along the right wall, a sliding wooden door at the back, brush stands and inkstones on the desks. Two classmates staring blankly at the door. Two uniformed classmates pause and turn their heads toward image right, brows raised, blank puzzled expressions, hands motionless above their desks. Upper right is simple plain wall, light sky or uncluttered dark sky appropriate to this location, kept clear for later balloons; never draw a white box. Use references only for character identity and clothes; change the camera and body pose to the specified scene, never copy the reference sheet layout. Keep faces, hands and action inside the central 85 percent so a cover crop preserves them."
+    },
+    {
+      "id": "p18-4",
+      "w": 1792,
+      "h": 832,
+      "chars": [
+        "teacher"
+      ],
+      "context": [
+        "../chars/teacher-face.png"
+      ],
+      "prompt": "ONE strict middle-aged Japanese woman teacher with rectangular glasses and black hair in a tight bun, dark cardigan over white blouse, holds a class roster in left hand, right index finger adjusts glasses. Her brow furrows with puzzled disbelief, mouth slightly open. A single seamless classroom background, low desks and sliding windows behind her, no inset or overlapping additional scene. Roster has faint abstract lines but no readable letters. The same traditional Japanese high-school calligraphy classroom: low wooden desks on a tatami-like floor, white plaster walls, sliding windows along the right wall, a sliding wooden door at the back, brush stands and inkstones on the desks.  Leave some uncluttered natural background at upper right for lettering. The specified expression and active pose override the character sheet pose. Single seamless illustration, edge-to-edge background, no image borders, no words, no balloons."
+    },
+    {
+      "id": "p19-1",
+      "w": 1344,
+      "h": 1152,
+      "chars": [
+        "souma"
+      ],
+      "context": [
+        "../chars/souma-face.png"
+      ],
+      "prompt": "ONE Souma alone at the back of the empty calligraphy classroom, scratching the cheek smudge with one index finger, mouth a SMALL bitter lopsided smile, eyebrows sloping sadly, shoulders drooping. He does not grin happily. All desks behind him are EMPTY, no student or second Souma anywhere. Chest-up composition, brush strapped behind his back, bright window at right. The same traditional Japanese high-school calligraphy classroom: low wooden desks on a tatami-like floor, white plaster walls, sliding windows along the right wall, a sliding wooden door at the back, brush stands and inkstones on the desks.  Leave some uncluttered natural background at upper right for lettering. The specified expression and active pose override the character sheet pose. Single seamless illustration, edge-to-edge background, no image borders, no words, no balloons."
+    },
+    {
+      "id": "p19-2",
+      "w": 1344,
+      "h": 1152,
+      "chars": [
+        "souma"
+      ],
+      "context": [
+        "../chars/souma.png"
+      ],
+      "prompt": "The same traditional Japanese high-school calligraphy classroom: low wooden desks on a tatami-like floor, white plaster walls, sliding windows along the right wall, a sliding wooden door at the back, brush stands and inkstones on the desks. Souma looking out the window at the blue sky. Profile of the boy gazing out through the wooden window frame, outside sky luminous white with light cloud screentone, both hands resting still. Upper right is simple plain wall, light sky or uncluttered dark sky appropriate to this location, kept clear for later balloons; never draw a white box. Use references only for character identity and clothes; change the camera and body pose to the specified scene, never copy the reference sheet layout. Keep faces, hands and action inside the central 85 percent so a cover crop preserves them."
+    },
+    {
+      "id": "p19-3",
+      "w": 1792,
+      "h": 832,
+      "chars": [
+        "hiyori"
+      ],
+      "context": [
+        "../chars/hiyori-face.png"
+      ],
+      "prompt": "One Hiyori kneels at a low wooden desk, left fingertips touch her forehead, eyes lowered in puzzled recognition. Her right hand rests beside a long practice sheet showing a single WILD ABSTRACT INK SWIRL with uncontrolled splashes spilling off paper onto the desktop. The black ink is a curving nonlinguistic splash, NOT a Japanese or Chinese letter, not readable calligraphy. No neat organized strokes. Continuous bright classroom background, no white rectangular inset. The same traditional Japanese high-school calligraphy classroom: low wooden desks on a tatami-like floor, white plaster walls, sliding windows along the right wall, a sliding wooden door at the back, brush stands and inkstones on the desks.  Leave some uncluttered natural background at upper right for lettering. The specified expression and active pose override the character sheet pose. Single seamless illustration, edge-to-edge background, no image borders, no words, no balloons."
+    },
+    {
+      "id": "p19-4",
+      "w": 1216,
+      "h": 1280,
+      "chars": [],
+      "context": [],
+      "prompt": "Extreme macro still life viewed straight DOWN: a single lower corner of large white paper on a dark wooden tabletop fills the entire frame, a few abstract black ink splatters on its top left edge. The center and bottom right of paper are perfectly clean and blank white. Tiny fingertips at lower edge only, nothing else. No people, no face, no body, no brush in hand, no writing, no window or room visible.  Leave some uncluttered natural background at upper right for lettering. The specified expression and active pose override the character sheet pose. Single seamless illustration, edge-to-edge background, no image borders, no words, no balloons.",
+      "model": "qwen_image_2512_lightning"
+    },
+    {
+      "id": "p19-5",
+      "w": 1216,
+      "h": 1280,
+      "chars": [
+        "hiyori"
+      ],
+      "context": [
+        "../chars/hiyori-face.png"
+      ],
+      "prompt": "ONE Hiyori stands abruptly behind her desk, both palms pressed hard on the tabletop, shoulders leaning forward, eyebrows raised and eyes wide with two fresh tears, mouth open in sudden realization. Her chair tilts backward behind her as she rises. One continuous bright classroom, low desk front edge across bottom, windows on right. No inset scene, no balloon, no caption box, no empty white rectangle. The same traditional Japanese high-school calligraphy classroom: low wooden desks on a tatami-like floor, white plaster walls, sliding windows along the right wall, a sliding wooden door at the back, brush stands and inkstones on the desks.  Leave some uncluttered natural background at upper right for lettering. The specified expression and active pose override the character sheet pose. Single seamless illustration, edge-to-edge background, no image borders, no words, no balloons."
+    },
+    {
+      "id": "p20-1",
+      "w": 1344,
+      "h": 1152,
+      "chars": [
+        "hiyori"
+      ],
+      "context": [
+        "../chars/hiyori.png"
+      ],
+      "prompt": "The same traditional Japanese high-school calligraphy classroom: low wooden desks on a tatami-like floor, white plaster walls, sliding windows along the right wall, a sliding wooden door at the back, brush stands and inkstones on the desks. Hiyori turning toward the viewer with a teary smile. Her shoulders turn toward the camera and her face follows, tears glint but mouth curves into a small relieved teasing smile, star hairclip visible. Upper right is simple plain wall, light sky or uncluttered dark sky appropriate to this location, kept clear for later balloons; never draw a white box. Use references only for character identity and clothes; change the camera and body pose to the specified scene, never copy the reference sheet layout. Keep faces, hands and action inside the central 85 percent so a cover crop preserves them."
+    },
+    {
+      "id": "p20-2",
+      "w": 1344,
+      "h": 1152,
+      "chars": [
+        "hiyori"
+      ],
+      "context": [
+        "../chars/hiyori-face.png"
+      ],
+      "prompt": "A SINGLE face only in a very tight close-up, Hiyori's warm gentle eyes and softly parted smiling lips, star hairclip and bob bangs at the edges. Her face fills almost the whole frame, eyes and mouth both visible. Tiny tears at lower eyelids. Background only a faint plaster wall at the edges. No full body, no standing girl, no second face, no reference-sheet layout. The same traditional Japanese high-school calligraphy classroom: low wooden desks on a tatami-like floor, white plaster walls, sliding windows along the right wall, a sliding wooden door at the back, brush stands and inkstones on the desks.  Leave some uncluttered natural background at upper right for lettering. The specified expression and active pose override the character sheet pose. Single seamless illustration, edge-to-edge background, no image borders, no words, no balloons."
+    },
+    {
+      "id": "p20-3",
+      "w": 1792,
+      "h": 832,
+      "chars": [
+        "souma"
+      ],
+      "context": [
+        "../chars/souma-face.png"
+      ],
+      "prompt": "A SINGLE face only in extreme close-up: Souma's face fills 80 percent of the wide image, his eyes wide in startled joy, tears forming along lower eyelids, mouth breaking into a huge toothy grin, cheek ink smudge and white headband. Shoulders barely visible along bottom edge, no full body, no other figure or brush. Bright classroom window light, pale plaster wall background. The same traditional Japanese high-school calligraphy classroom: low wooden desks on a tatami-like floor, white plaster walls, sliding windows along the right wall, a sliding wooden door at the back, brush stands and inkstones on the desks.  Leave some uncluttered natural background at upper right for lettering. The specified expression and active pose override the character sheet pose. Single seamless illustration, edge-to-edge background, no image borders, no words, no balloons."
+    },
+    {
+      "id": "p20-4",
+      "w": 1728,
+      "h": 896,
+      "chars": [
+        "souma",
+        "hiyori"
+      ],
+      "context": [
+        "../chars/souma.png"
+      ],
+      "prompt": "The same Japanese riverside street: a straight paved pedestrian road beside a low concrete river embankment, metal railing on the river side, utility poles and overhead wires on the town side, distant low houses and a bridge. Final: Souma and Hiyori walking along the riverside in the morning sun, the giant brush on Souma's back, seen from behind, wide sky. Wide rear view: the two students walk away side by side in the lower middle, full bodies small within the scenery; giant brush diagonally on Souma's back, Hiyori's bob and long skirt recognizable. Bright morning river and broad pale sky dominate. Upper right is simple plain wall, light sky or uncluttered dark sky appropriate to this location, kept clear for later balloons; never draw a white box. Use references only for character identity and clothes; change the camera and body pose to the specified scene, never copy the reference sheet layout. Keep faces, hands and action inside the central 85 percent so a cover crop preserves them."
+    }
+  ]
+}

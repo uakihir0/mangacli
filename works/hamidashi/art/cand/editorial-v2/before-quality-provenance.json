@@ -1,0 +1,762 @@
+{
+  "p1-1": {
+    "workflowId": "wf_durable_workflow_64e492b9-cdf8-4409-ae46-f970df834f7c",
+    "id": "p1-1",
+    "model": "NVIDIA RTX Video Super Resolution",
+    "scale": 3,
+    "source": [
+      1024,
+      1472
+    ]
+  },
+  "p3-5": {
+    "workflowId": "wf_durable_workflow_276473bc-270a-4ea6-9eba-4131bfbeda63",
+    "id": "p3-5",
+    "model": "NVIDIA RTX Video Super Resolution",
+    "scale": 2,
+    "source": [
+      912,
+      794
+    ]
+  },
+  "p6-1": {
+    "id": "p6-1",
+    "model": "qwen_image_edit_2511_lightning_8bit",
+    "candidate": 1,
+    "promptSpec": "art/cand/inktone-round1/prompts.json",
+    "queueJobs": [
+      {
+        "f": "1795422139055-002-p6-1.1.json",
+        "d": "done"
+      }
+    ],
+    "selection": "Best exact giant-creature scale and girl pose; correct plain sailor blouse/star hairclip. Candidate 2 adds shirt stars; candidate 3 shrinks reveal and adds a second moon. Broad black masses require recorded screen finishing.",
+    "source": [
+      3560,
+      3320
+    ],
+    "sourceSha256": "f2cc2044022b1a160d673b7c9c845070b667d763ca488bb7e0d99770faeccf44",
+    "crop": {
+      "left": 5,
+      "top": 0,
+      "width": 1781,
+      "height": 1664
+    },
+    "measurementsSourcePx": {
+      "size": [
+        3560,
+        3320
+      ],
+      "people": [
+        {
+          "who": "nagui",
+          "mouth": [
+            1599,
+            1716
+          ],
+          "face": [
+            1039,
+            579,
+            1069,
+            1656
+          ]
+        },
+        {
+          "who": "hiyori",
+          "mouth": [
+            700,
+            2614
+          ],
+          "face": [
+            540,
+            2424,
+            270,
+            279
+          ]
+        }
+      ]
+    },
+    "selectedAt": "2026-11-23T09:55:59.198Z",
+    "superResolution": {
+      "workflowId": "wf_durable_workflow_e0e7e49f-690e-470a-888c-1cacfe8521d7",
+      "startedAt": "2026-11-23T09:54:40.823Z",
+      "model": "NVIDIA RTX Video Super Resolution",
+      "scale": 2,
+      "source": [
+        1781,
+        1664
+      ],
+      "candidate": 1
+    },
+    "finishingDecision": {
+      "decision": "rejected; do not apply to canonical artwork",
+      "boards": [
+        "out/audit/inktone-finish-p2.png",
+        "out/audit/inktone-finish-p6.png",
+        "out/audit/inktone-finish-p10.png"
+      ],
+      "tested": "Generated sources before/after the same 60-lpi component-aware finishing pass, in the actual day/night/flashback page layouts",
+      "positive": "Broad black masses become visible tone; pupils and most human hair remain solid",
+      "rejectionReasons": [
+        "Existing generated dot/hatch textures become doubled, noisy screens, especially the P6 sky/creature and P10 robe/floor/shelves",
+        "Rectangular human-head protection leaves an artificial hard black patch on Gensai's arm beside the child in P10-3",
+        "Fine pen detail becomes stippled and less clean at reading size"
+      ],
+      "canonicalAction": "Retain the unfiltered selected Sogni crops. Residual broad solid-black creature/robe/ink masses remain a rendering limitation of these selected generations, not a claimed successful tone conversion."
+    }
+  },
+  "p7-4": {
+    "workflowId": "wf_durable_workflow_091f94fb-42f6-4b08-99c6-258772240cd1",
+    "id": "p7-4",
+    "model": "NVIDIA RTX Video Super Resolution",
+    "scale": 2,
+    "source": [
+      1664,
+      960
+    ]
+  },
+  "p8-1": {
+    "workflowId": "wf_durable_workflow_f2c98126-7d2e-4dfd-8625-e5b68ef7e573",
+    "id": "p8-1",
+    "model": "NVIDIA RTX Video Super Resolution",
+    "scale": 2,
+    "source": [
+      1280,
+      1152
+    ]
+  },
+  "p10-3": {
+    "id": "p10-3",
+    "model": "qwen_image_edit_2511_lightning_8bit",
+    "candidate": 2,
+    "promptSpec": "art/cand/inktone-round1/prompts.json",
+    "queueJobs": [
+      {
+        "f": "1795424473726-001-p10-3.2.json",
+        "d": "done"
+      },
+      {
+        "f": "1795422139056-013-p10-3.2.json",
+        "d": "failed"
+      }
+    ],
+    "selection": "Preserves both faces, brush grip and reassuring hand at the current wide framing; 4 shrinks figures and adds a child headband.",
+    "source": [
+      2048,
+      1051
+    ],
+    "sourceSha256": "84345414acb4ac62c280790b5b1a4dfd84d4882fba4c4d3931da4ca8897fd8a6",
+    "crop": {
+      "left": 0,
+      "top": 18,
+      "width": 2048,
+      "height": 1051
+    },
+    "measurementsSourcePx": {
+      "size": [
+        2048,
+        1051
+      ],
+      "people": [
+        {
+          "who": "gensai",
+          "mouth": [
+            1175,
+            320
+          ],
+          "face": [
+            1040,
+            78,
+            270,
+            355
+          ]
+        },
+        {
+          "who": "childSouma",
+          "mouth": [
+            1493,
+            552
+          ],
+          "face": [
+            1375,
+            345,
+            280,
+            270
+          ]
+        }
+      ]
+    },
+    "selectedAt": "2026-11-23T09:55:59.245Z",
+    "finishingDecision": {
+      "decision": "rejected; do not apply to canonical artwork",
+      "boards": [
+        "out/audit/inktone-finish-p2.png",
+        "out/audit/inktone-finish-p6.png",
+        "out/audit/inktone-finish-p10.png"
+      ],
+      "tested": "Generated sources before/after the same 60-lpi component-aware finishing pass, in the actual day/night/flashback page layouts",
+      "positive": "Broad black masses become visible tone; pupils and most human hair remain solid",
+      "rejectionReasons": [
+        "Existing generated dot/hatch textures become doubled, noisy screens, especially the P6 sky/creature and P10 robe/floor/shelves",
+        "Rectangular human-head protection leaves an artificial hard black patch on Gensai's arm beside the child in P10-3",
+        "Fine pen detail becomes stippled and less clean at reading size"
+      ],
+      "canonicalAction": "Retain the unfiltered selected Sogni crops. Residual broad solid-black creature/robe/ink masses remain a rendering limitation of these selected generations, not a claimed successful tone conversion."
+    }
+  },
+  "p11-1": {
+    "workflowId": "wf_durable_workflow_997ee6cf-1f1d-4155-8a4e-3a3abf11dbb4",
+    "id": "p11-1",
+    "model": "NVIDIA RTX Video Super Resolution",
+    "scale": 2,
+    "source": [
+      1728,
+      896
+    ]
+  },
+  "p11-2": {
+    "method": "Aspect-matched Sogni context-edit regeneration",
+    "candidate": "cand/aspect-round1/p11-2.2.png",
+    "selected": "cand/aspect-round1/p11-2.2.png",
+    "dimensions": [
+      1248,
+      1312
+    ],
+    "mouth": [
+      870,
+      445
+    ],
+    "face": [
+      650,
+      230,
+      500,
+      340
+    ],
+    "sha256": "9c663585d24127fd83d83c95091786a88928c639a333e1d8269ce136b0c3b35e",
+    "original": "aspect-before/p11-2.png"
+  },
+  "p12-1": {
+    "workflowId": "wf_durable_workflow_91f92a19-a691-44a4-98cd-1a87e21bd7db",
+    "id": "p12-1",
+    "model": "NVIDIA RTX Video Super Resolution",
+    "scale": 2,
+    "source": [
+      1280,
+      1216
+    ]
+  },
+  "p12-2": {
+    "workflowId": "wf_durable_workflow_283e1c29-2493-4fc3-b197-3871c76048da",
+    "id": "p12-2",
+    "model": "NVIDIA RTX Video Super Resolution",
+    "scale": 2,
+    "source": [
+      1536,
+      1024
+    ]
+  },
+  "p13-1": {
+    "workflowId": "wf_durable_workflow_552afd49-7ace-4458-bcac-731f85e553c2",
+    "id": "p13-1",
+    "model": "NVIDIA RTX Video Super Resolution",
+    "scale": 2,
+    "source": [
+      1280,
+      1216
+    ]
+  },
+  "p13-3": {
+    "method": "Aspect-matched Sogni context-edit regeneration",
+    "candidate": "cand/aspect-round1/p13-3.2.png",
+    "selected": "cand/aspect-round1/p13-3.2.png",
+    "dimensions": [
+      1536,
+      1216
+    ],
+    "mouth": [
+      430,
+      730
+    ],
+    "face": [
+      50,
+      250,
+      720,
+      680
+    ],
+    "sha256": "c83fbd83134140a7990517a994dfc3bb7051977cfc6d182a12a7bb1a575f28ef",
+    "original": "aspect-before/p13-3.png"
+  },
+  "p14-1": {
+    "workflowId": "wf_durable_workflow_b4545d7b-7f18-4505-8860-6da9cbc5bcd0",
+    "id": "p14-1",
+    "model": "NVIDIA RTX Video Super Resolution",
+    "scale": 4,
+    "source": [
+      1472,
+      1024
+    ]
+  },
+  "p14-2": {
+    "method": "Full-size context-edited regeneration, not crop enlargement",
+    "candidate": "cand/quality-round1/p14-2.1.png",
+    "edgeCrop": [
+      36,
+      36,
+      1204,
+      1204
+    ]
+  },
+  "p16-1": {
+    "workflowId": "wf_durable_workflow_19256e93-93c7-402c-9f44-59f21fee716b",
+    "id": "p16-1",
+    "model": "NVIDIA RTX Video Super Resolution",
+    "scale": 2,
+    "source": [
+      1536,
+      1024
+    ]
+  },
+  "p17-1": {
+    "workflowId": "wf_durable_workflow_4348247f-b703-4e3c-99a2-86c658f4f6fe",
+    "id": "p17-1",
+    "model": "NVIDIA RTX Video Super Resolution",
+    "scale": 2,
+    "source": [
+      1536,
+      960
+    ]
+  },
+  "p20-4": {
+    "workflowId": "wf_durable_workflow_4a948a01-a29d-41e0-860f-97a656bd303b",
+    "id": "p20-4",
+    "model": "NVIDIA RTX Video Super Resolution",
+    "scale": 2,
+    "source": [
+      1728,
+      896
+    ]
+  },
+  "p9-1": {
+    "id": "p9-1",
+    "workflowId": "wf_durable_workflow_3b4d33c1-84c9-480d-aece-8fb334dc4f22",
+    "model": "NVIDIA RTX Video Super Resolution",
+    "scale": 2,
+    "source": [
+      1920,
+      832
+    ],
+    "original": "editor-super-resolved/p9-1-original.png"
+  },
+  "p9-4": {
+    "id": "p9-4",
+    "workflowId": "wf_durable_workflow_875c722f-e21c-42c7-819f-7fd25aa4afdf",
+    "model": "NVIDIA RTX Video Super Resolution",
+    "scale": 2,
+    "source": [
+      2048,
+      768
+    ],
+    "original": "editor-super-resolved/p9-4-original.png"
+  },
+  "p10-4": {
+    "method": "Aspect-matched Sogni context-edit regeneration",
+    "candidate": "cand/aspect-round1/p10-4.1.png",
+    "selected": "cand/aspect-round1/p10-4-selected-vsr.png",
+    "dimensions": [
+      3840,
+      1664
+    ],
+    "mouth": [
+      920,
+      1020
+    ],
+    "face": [
+      290,
+      40,
+      1370,
+      1540
+    ],
+    "sha256": "c58ecc4d7e21709135feb51a61d2411ef3dbe2768e75e8b889867c42622eddb9",
+    "edgeCrop": [
+      0,
+      0,
+      1920,
+      832
+    ],
+    "superResolution": {
+      "workflowId": "wf_durable_workflow_ae307737-d4c3-4c3d-9cae-7753ba161521",
+      "model": "NVIDIA RTX Video Super Resolution",
+      "scale": 2,
+      "source": [
+        1920,
+        832
+      ],
+      "candidate": 1,
+      "edgeCrop": [
+        0,
+        0,
+        1920,
+        832
+      ]
+    },
+    "original": "aspect-before/p10-4.png"
+  },
+  "p8-2": {
+    "id": "p8-2",
+    "workflowId": "wf_durable_workflow_831efc18-4481-453a-bb53-a55333050cec",
+    "model": "NVIDIA RTX Video Super Resolution",
+    "scale": 2,
+    "source": [
+      1216,
+      1280
+    ],
+    "original": "editor-super-resolved/p8-2-original.png"
+  },
+  "p8-3": {
+    "id": "p8-3",
+    "workflowId": "wf_durable_workflow_bc849e73-e4bc-4dec-bd79-2b71bb9d7b07",
+    "model": "NVIDIA RTX Video Super Resolution",
+    "scale": 2,
+    "source": [
+      1216,
+      1280
+    ],
+    "original": "editor-super-resolved/p8-3-original.png"
+  },
+  "p2-2": {
+    "id": "p2-2",
+    "model": "qwen_image_edit_2511_lightning_8bit",
+    "candidate": 3,
+    "promptSpec": "art/cand/inktone-round1/prompts-v2.json",
+    "queueJobs": [
+      {
+        "f": "1795422932707-000-p2-2.3.json",
+        "d": "done"
+      }
+    ],
+    "selection": "Only clean unlettered redraw; editorial zoom restores teacher mouth, paper and ceiling to the approved staging. Candidates 1/2 invented balloons.",
+    "source": [
+      886,
+      1088
+    ],
+    "sourceSha256": "65449e708160d0dd8b22608ffccddda624e1fcbe318ea91c265b4f97af9c3d81",
+    "crop": {
+      "left": 197,
+      "top": 241,
+      "width": 886,
+      "height": 1088
+    },
+    "measurementsSourcePx": {
+      "size": [
+        886,
+        1088
+      ],
+      "people": [
+        {
+          "who": "teacher",
+          "mouth": [
+            443,
+            247
+          ],
+          "face": [
+            380,
+            151,
+            126,
+            106
+          ]
+        }
+      ]
+    },
+    "selectedAt": "2026-11-23T09:55:59.157Z",
+    "finishingDecision": {
+      "decision": "rejected; do not apply to canonical artwork",
+      "boards": [
+        "out/audit/inktone-finish-p2.png",
+        "out/audit/inktone-finish-p6.png",
+        "out/audit/inktone-finish-p10.png"
+      ],
+      "tested": "Generated sources before/after the same 60-lpi component-aware finishing pass, in the actual day/night/flashback page layouts",
+      "positive": "Broad black masses become visible tone; pupils and most human hair remain solid",
+      "rejectionReasons": [
+        "Existing generated dot/hatch textures become doubled, noisy screens, especially the P6 sky/creature and P10 robe/floor/shelves",
+        "Rectangular human-head protection leaves an artificial hard black patch on Gensai's arm beside the child in P10-3",
+        "Fine pen detail becomes stippled and less clean at reading size"
+      ],
+      "canonicalAction": "Retain the unfiltered selected Sogni crops. Residual broad solid-black creature/robe/ink masses remain a rendering limitation of these selected generations, not a claimed successful tone conversion."
+    }
+  },
+  "p6-2": {
+    "id": "p6-2",
+    "model": "qwen_image_edit_2511_lightning_8bit",
+    "candidate": 3,
+    "promptSpec": "art/cand/inktone-round1/prompts-v2.json",
+    "queueJobs": [
+      {
+        "f": "1795422932707-002-p6-2.3.json",
+        "d": "done"
+      }
+    ],
+    "selection": "Clean unlettered pose, with editorial zoom restoring the falling girl scale and mouth position; 1/2 invent upper-right balloons.",
+    "source": [
+      1151,
+      1035
+    ],
+    "sourceSha256": "9f851c52246bcd8f483fcced0efdfe39234aa18c303d06df45ededee1fce3bf9",
+    "crop": {
+      "left": 145,
+      "top": 102,
+      "width": 1151,
+      "height": 1035
+    },
+    "measurementsSourcePx": {
+      "size": [
+        1151,
+        1035
+      ],
+      "people": [
+        {
+          "who": "hiyori",
+          "mouth": [
+            449,
+            552
+          ],
+          "face": [
+            299,
+            354,
+            259,
+            247
+          ]
+        }
+      ]
+    },
+    "selectedAt": "2026-11-23T09:55:59.209Z",
+    "finishingDecision": {
+      "decision": "rejected; do not apply to canonical artwork",
+      "boards": [
+        "out/audit/inktone-finish-p2.png",
+        "out/audit/inktone-finish-p6.png",
+        "out/audit/inktone-finish-p10.png"
+      ],
+      "tested": "Generated sources before/after the same 60-lpi component-aware finishing pass, in the actual day/night/flashback page layouts",
+      "positive": "Broad black masses become visible tone; pupils and most human hair remain solid",
+      "rejectionReasons": [
+        "Existing generated dot/hatch textures become doubled, noisy screens, especially the P6 sky/creature and P10 robe/floor/shelves",
+        "Rectangular human-head protection leaves an artificial hard black patch on Gensai's arm beside the child in P10-3",
+        "Fine pen detail becomes stippled and less clean at reading size"
+      ],
+      "canonicalAction": "Retain the unfiltered selected Sogni crops. Residual broad solid-black creature/robe/ink masses remain a rendering limitation of these selected generations, not a claimed successful tone conversion."
+    }
+  },
+  "p6-3": {
+    "id": "p6-3",
+    "model": "qwen_image_edit_2511_lightning_8bit",
+    "candidate": 3,
+    "promptSpec": "art/cand/inktone-round1/prompts-v2.json",
+    "queueJobs": [
+      {
+        "f": "1795422932707-003-p6-3.3.json",
+        "d": "done"
+      }
+    ],
+    "selection": "Only candidate removes the baked-in reservation rectangle; editorial zoom restores monster/girl scale and hanging feet. 1/2 preserve the white patch.",
+    "source": [
+      1016,
+      1041
+    ],
+    "sourceSha256": "daf3d339414309b8ad17843d466fa4d6dc7b98d67eefe3ec852467887ef5f48f",
+    "crop": {
+      "left": 300,
+      "top": 327,
+      "width": 1016,
+      "height": 1041
+    },
+    "measurementsSourcePx": {
+      "size": [
+        1016,
+        1041
+      ],
+      "people": [
+        {
+          "who": "nagui",
+          "mouth": [
+            528,
+            270
+          ],
+          "face": [
+            368,
+            30,
+            310,
+            335
+          ]
+        },
+        {
+          "who": "hiyori",
+          "mouth": [
+            452,
+            425
+          ],
+          "face": [
+            408,
+            365,
+            106,
+            100
+          ]
+        }
+      ]
+    },
+    "selectedAt": "2026-11-23T09:55:59.218Z",
+    "finishingDecision": {
+      "decision": "rejected; do not apply to canonical artwork",
+      "boards": [
+        "out/audit/inktone-finish-p2.png",
+        "out/audit/inktone-finish-p6.png",
+        "out/audit/inktone-finish-p10.png"
+      ],
+      "tested": "Generated sources before/after the same 60-lpi component-aware finishing pass, in the actual day/night/flashback page layouts",
+      "positive": "Broad black masses become visible tone; pupils and most human hair remain solid",
+      "rejectionReasons": [
+        "Existing generated dot/hatch textures become doubled, noisy screens, especially the P6 sky/creature and P10 robe/floor/shelves",
+        "Rectangular human-head protection leaves an artificial hard black patch on Gensai's arm beside the child in P10-3",
+        "Fine pen detail becomes stippled and less clean at reading size"
+      ],
+      "canonicalAction": "Retain the unfiltered selected Sogni crops. Residual broad solid-black creature/robe/ink masses remain a rendering limitation of these selected generations, not a claimed successful tone conversion."
+    }
+  },
+  "p10-1": {
+    "id": "p10-1",
+    "model": "qwen_image_edit_2511_lightning_8bit",
+    "candidate": 1,
+    "promptSpec": "art/cand/inktone-round1/prompts.json",
+    "queueJobs": [
+      {
+        "f": "1795422139056-008-p10-1.1.json",
+        "d": "done"
+      }
+    ],
+    "selection": "Keeps existing frontal close-up and face proportions with clean facial lines; 2 changes eye/eyebrow attitude, 3 widens the shot.",
+    "source": [
+      1408,
+      1336
+    ],
+    "sourceSha256": "c7a1ceaed7212054cac63706f658b764fcd232952bc7347bf91458d971a4ad62",
+    "crop": {
+      "left": 0,
+      "top": 4,
+      "width": 1408,
+      "height": 1336
+    },
+    "measurementsSourcePx": {
+      "size": [
+        1408,
+        1336
+      ],
+      "people": [
+        {
+          "who": "souma",
+          "mouth": [
+            737,
+            997
+          ],
+          "face": [
+            119,
+            294,
+            1200,
+            944
+          ]
+        }
+      ]
+    },
+    "selectedAt": "2026-11-23T09:55:59.226Z",
+    "finishingDecision": {
+      "decision": "rejected; do not apply to canonical artwork",
+      "boards": [
+        "out/audit/inktone-finish-p2.png",
+        "out/audit/inktone-finish-p6.png",
+        "out/audit/inktone-finish-p10.png"
+      ],
+      "tested": "Generated sources before/after the same 60-lpi component-aware finishing pass, in the actual day/night/flashback page layouts",
+      "positive": "Broad black masses become visible tone; pupils and most human hair remain solid",
+      "rejectionReasons": [
+        "Existing generated dot/hatch textures become doubled, noisy screens, especially the P6 sky/creature and P10 robe/floor/shelves",
+        "Rectangular human-head protection leaves an artificial hard black patch on Gensai's arm beside the child in P10-3",
+        "Fine pen detail becomes stippled and less clean at reading size"
+      ],
+      "canonicalAction": "Retain the unfiltered selected Sogni crops. Residual broad solid-black creature/robe/ink masses remain a rendering limitation of these selected generations, not a claimed successful tone conversion."
+    }
+  },
+  "p10-2": {
+    "id": "p10-2",
+    "model": "qwen_image_edit_2511_lightning_8bit",
+    "candidate": 2,
+    "promptSpec": "art/cand/inktone-round1/prompts.json",
+    "queueJobs": [
+      {
+        "f": "1795422139056-011-p10-2.2.json",
+        "d": "done"
+      }
+    ],
+    "selection": "Faithful brush/floor-paper/child staging and restrained dot shading; 1 retains more smooth robe shading, 3 widens shot and loses action scale.",
+    "source": [
+      1408,
+      1336
+    ],
+    "sourceSha256": "2cd097266cda68d921f8b96a6f88a27cec2818738baab663c918ff4858623993",
+    "crop": {
+      "left": 0,
+      "top": 4,
+      "width": 1408,
+      "height": 1336
+    },
+    "measurementsSourcePx": {
+      "size": [
+        1408,
+        1336
+      ],
+      "people": [
+        {
+          "who": "gensai",
+          "mouth": [
+            549,
+            427
+          ],
+          "face": [
+            440,
+            164,
+            249,
+            340
+          ]
+        },
+        {
+          "who": "childSouma",
+          "mouth": [
+            1170,
+            415
+          ],
+          "face": [
+            1080,
+            250,
+            220,
+            205
+          ]
+        }
+      ]
+    },
+    "selectedAt": "2026-11-23T09:55:59.234Z",
+    "finishingDecision": {
+      "decision": "rejected; do not apply to canonical artwork",
+      "boards": [
+        "out/audit/inktone-finish-p2.png",
+        "out/audit/inktone-finish-p6.png",
+        "out/audit/inktone-finish-p10.png"
+      ],
+      "tested": "Generated sources before/after the same 60-lpi component-aware finishing pass, in the actual day/night/flashback page layouts",
+      "positive": "Broad black masses become visible tone; pupils and most human hair remain solid",
+      "rejectionReasons": [
+        "Existing generated dot/hatch textures become doubled, noisy screens, especially the P6 sky/creature and P10 robe/floor/shelves",
+        "Rectangular human-head protection leaves an artificial hard black patch on Gensai's arm beside the child in P10-3",
+        "Fine pen detail becomes stippled and less clean at reading size"
+      ],
+      "canonicalAction": "Retain the unfiltered selected Sogni crops. Residual broad solid-black creature/robe/ink masses remain a rendering limitation of these selected generations, not a claimed successful tone conversion."
+    }
+  }
+}

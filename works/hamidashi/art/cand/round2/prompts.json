@@ -1,0 +1,222 @@
+{
+  "style": "Black and white Weekly Shonen Jump one-shot quality, top pro artist, clean confident G-pen lineart, crisp black fills, screentone, dynamic camera, no text, no letters, no speech bubbles, no sound effects, no borders, no frames, no white boxes.",
+  "styleFullBleed": "Black and white Weekly Shonen Jump one-shot quality, top pro artist, clean confident G-pen lineart, crisp black fills, screentone, dynamic camera, no text, no letters, no speech bubbles, no sound effects, no borders, no frames, no white boxes. A single full-bleed illustration fills the canvas edge to edge, no margins, no inset pictures.",
+  "model": "qwen_image_2512_lightning",
+  "editModel": "qwen_image_edit_2511_lightning_8bit",
+  "steps": 4,
+  "guidance": 1,
+  "souma": "Character: Fudesaka Souma, a 15-year-old Japanese boy, wiry athletic build, messy spiky short black hair sticking up, a white hachimaki headband tied at the back of the head with two long fluttering tails, thick eyebrows, big sharp fiery determined eyes, a small black ink smudge on his cheek, toothy confident grin, black gakuran school uniform jacket worn open over a white T-shirt, sleeves rolled up to the elbows, carrying a giant calligraphy brush as tall as his body slung diagonally across his back on a cord: thick wooden handle, huge bushy black-ink-soaked bristle tip.",
+  "hiyori": "Character: Shiraishi Hiyori, a Japanese high school student girl, chin-length bob haircut with straight blunt bangs, a small star-shaped hairclip above her left ear, big gentle round eyes, kind slightly teasing smile, navy sailor-style school uniform with white collar stripes and a black neckerchief, long navy pleated skirt below the knees, school bag over her shoulder.",
+  "gensai": "Character: Fudesaka Gensai, a small elderly Japanese calligraphy master in his 80s, bald head, long white beard and bushy white eyebrows, round wire glasses, warm wrinkled smile, dark samue work clothes, holding a giant calligraphy brush taller than himself.",
+  "nagui": "Character design of a monster: Nagui, a giant shapeless yokai made of dripping glossy black ink, a towering hunched body that drips and splashes onto the ground, one huge round white glowing eye, an enormous gaping jagged mouth, long ink tendrils for arms, white floating scraps of paper swirling around it. ",
+  "teacher": "Character: a strict middle-aged Japanese calligraphy teacher woman, rectangular glasses, black hair in a tight bun, sharp eyebrows, dark cardigan over a white blouse, long skirt.",
+  "childSouma": "7-year-old Souma, same spiky black hair, no headband, small child in a plain white T-shirt and dark shorts, no uniform jacket, no rope. This child is separate from elderly Gensai.",
+  "refs": {
+    "souma": "../../../chars/souma.png",
+    "hiyori": "../../../chars/hiyori.png",
+    "gensai": "../../../chars/gensai.png",
+    "nagui": "../../../chars/nagui.png",
+    "teacher": "../../../chars/teacher.png"
+  },
+  "panels": [
+    {
+      "id": "p1-1",
+      "w": 1024,
+      "h": 1472,
+      "chars": [],
+      "context": [
+        "../../../chars/souma-face.png"
+      ],
+      "style": "styleFullBleed",
+      "prompt": "Full-body spiky black-haired boy in white headband and open black gakuran jacket over white T-shirt stands on top of a rooftop water tank, both hands held HIGH ABOVE his head gripping the middle of one long wooden shaft. This brush has ONE bushy black bristle tip on the RIGHT end and a smooth round bare wooden end on LEFT. His back has NO second brush or diagonal pole. Behind him looms a giant glossy black dripping ink creature with ONE huge round white eye and enormous jagged mouth. Low-angle view above moonlit Japanese town, upper third simple dark sky and moon.  Leave some uncluttered natural background at upper right for lettering. The specified expression and active pose override the character sheet pose. Single seamless illustration, edge-to-edge background, no image borders, no words, no balloons."
+    },
+    {
+      "id": "p2-1",
+      "w": 1920,
+      "h": 832,
+      "chars": [],
+      "context": [],
+      "prompt": "Establishing shot from the doorway: at least twelve small students in school uniform kneeling at LOW desks in three rows, each actively writing with a brush. Teacher very small standing at far left background. Camera far from the teacher, room and students are the subject. No teacher close-up. No text or readable letters.  Leave some uncluttered natural background at upper right for lettering. The specified expression and active pose override the character sheet pose. Single seamless illustration, edge-to-edge background, no image borders, no words, no balloons.",
+      "model": "qwen_image_2512_lightning"
+    },
+    {
+      "id": "p3-5",
+      "w": 1216,
+      "h": 1280,
+      "chars": [],
+      "context": [],
+      "prompt": "Extreme macro shot of ONLY the lower left CORNER of a sheet of white practice paper on a wooden low desk. A small abstract wet ink mark is peeling away from the corner into three fine black wisps rising vertically, tiny ink flecks float above the paper. One girl's fingertips at the edge only, absolutely NO person, no face, no body, no classroom wide view, no writing. The paper fills almost the entire image.  Leave some uncluttered natural background at upper right for lettering. The specified expression and active pose override the character sheet pose. Single seamless illustration, edge-to-edge background, no image borders, no words, no balloons.",
+      "model": "qwen_image_2512_lightning"
+    },
+    {
+      "id": "p5-4",
+      "w": 1984,
+      "h": 768,
+      "chars": [],
+      "context": [
+        "../../../chars/hiyori-face.png"
+      ],
+      "prompt": "Ground-level view of a metal drain grate at lower right and a schoolgirl's shoes at left. A thin liquid-black ink stream snakes out of the grate across asphalt toward her ankle. Her bob-haired head turns back over her shoulder, star hairclip, sailor uniform. Only the one girl exists in the street. Quiet suspense before anything appears. Camera emphasizes the tiny ink trail and grate, not an action scene.  Leave some uncluttered natural background at upper right for lettering. The specified expression and active pose override the character sheet pose. Single seamless illustration, edge-to-edge background, no image borders, no words, no balloons."
+    },
+    {
+      "id": "p6-1",
+      "w": 1280,
+      "h": 1216,
+      "chars": [],
+      "context": [
+        "../../../chars/nagui-face.png"
+      ],
+      "prompt": "Full-frame low-angle night street scene: gigantic glossy dripping black ink creature has ONE single huge round WHITE EYE centered above a jagged open mouth, a rounded asymmetrical head with no horns. It erupts from asphalt above tiled houses. Tiny bob-haired schoolgirl in sailor uniform at lower left looks UP in terror with hands raised. The entire upper background is continuous dark night sky all the way to every edge, small moon at upper left, no rectangular sky patch.  Leave some uncluttered natural background at upper right for lettering. The specified expression and active pose override the character sheet pose. Single seamless illustration, edge-to-edge background, no image borders, no words, no balloons."
+    },
+    {
+      "id": "p6-3",
+      "w": 1216,
+      "h": 1280,
+      "chars": [],
+      "context": [
+        "../../../chars/nagui-face.png"
+      ],
+      "prompt": "A frightened bob-haired girl with star hairclip hangs above asphalt, ink tendrils loop around one upper arm and waist, her shoes well above the ground, legs dangling. A huge one-eyed ink monster behind her has its mouth open, small blank paper scraps stream from her toward the mouth. Her eyes show terror, not smiling. Continuous dark night sky across the WHOLE top of image, with a small moon at left, distant roofs below.  Leave some uncluttered natural background at upper right for lettering. The specified expression and active pose override the character sheet pose. Single seamless illustration, edge-to-edge background, no image borders, no words, no balloons."
+    },
+    {
+      "id": "p8-3",
+      "w": 1216,
+      "h": 1280,
+      "chars": [],
+      "context": [
+        "../../../chars/souma-face.png"
+      ],
+      "prompt": "A huge black ink tentacle whips in from the RIGHT edge and STRIKES Souma's right side, visibly bending his torso at the impact. His body is flung sideways toward the LEFT, face grimacing in pain with closed eyes, feet trailing to the right. His hands have lost their grip and the giant brush is falling away below him. The tentacle, not the brush, crosses his waist. No attacking swing, no happy smile.  Leave some uncluttered natural background at upper right for lettering. The specified expression and active pose override the character sheet pose. Single seamless illustration, edge-to-edge background, no image borders, no words, no balloons."
+    },
+    {
+      "id": "p9-1",
+      "w": 1920,
+      "h": 832,
+      "chars": [],
+      "context": [
+        "../../../chars/souma-face.png"
+      ],
+      "prompt": "Souma is being thrown BACK FIRST into a concrete boundary wall. His shoulders strike the wall and both legs fly forward off the ground; cracks radiate outward from behind his back and chips of concrete fly. Eyes shut tight in pain, mouth grimacing, no smile. The brush tumbles beside him, not on his shoulder. Show the moment of collision, not kneeling or standing.  Leave some uncluttered natural background at upper right for lettering. The specified expression and active pose override the character sheet pose. Single seamless illustration, edge-to-edge background, no image borders, no words, no balloons."
+    },
+    {
+      "id": "p9-2",
+      "w": 1152,
+      "h": 1408,
+      "chars": [],
+      "context": [
+        "../../../chars/souma-face.png"
+      ],
+      "prompt": "Injured Souma struggles up from asphalt beside the cracked wall. His head hangs down, eyebrows knit and teeth clenched in pain, a tiny dried cut at the lip. One palm braces against the street and one knee draws underneath him. NO cheerful grin, NO brush carried casually on his shoulder. Brush lies on the ground beside him.  Leave some uncluttered natural background at upper right for lettering. The specified expression and active pose override the character sheet pose. Single seamless illustration, edge-to-edge background, no image borders, no words, no balloons."
+    },
+    {
+      "id": "p9-3",
+      "w": 1152,
+      "h": 1408,
+      "chars": [],
+      "context": [
+        "../../../chars/hiyori-face.png"
+      ],
+      "prompt": "One bob-haired schoolgirl with star hairclip is suspended high in looping ink tendrils before a huge one-eyed ink creature. Her lower legs and fingertips partially dissolve into fine drifting black particles. Her eyes are frightened and vacant, not smiling. The entire upper background is continuous DARK moonlit night sky, no white rectangle or blank area. Rooflines far below show the height.  Leave some uncluttered natural background at upper right for lettering. The specified expression and active pose override the character sheet pose. Single seamless illustration, edge-to-edge background, no image borders, no words, no balloons."
+    },
+    {
+      "id": "p10-1",
+      "w": 1280,
+      "h": 1216,
+      "chars": [],
+      "context": [],
+      "prompt": "EXTREME CLOSE-UP: only Souma's TWO EYES, thick eyebrows, and a narrow strip of forehead with headband. Crop out nose, mouth, chin, torso, brush and street entirely. Pupils widen in horror, eyebrows arch upward. The eyes fill the entire horizontal frame. Absolutely no smile or full-body figure.  Leave some uncluttered natural background at upper right for lettering. The specified expression and active pose override the character sheet pose. Single seamless illustration, edge-to-edge background, no image borders, no words, no balloons.",
+      "model": "qwen_image_2512_lightning"
+    },
+    {
+      "id": "p10-2",
+      "w": 1280,
+      "h": 1216,
+      "chars": [],
+      "context": [],
+      "prompt": "Exactly TWO people in one continuous scene: ONE old bald master with round glasses and white beard crouches on a floor-sized paper, dragging a giant brush through a wild abstract ink stroke. ONE small spiky-haired child without headband watches from far right background, and no other people exist. No repeated child, no inset portraits. Ink splashes beyond the paper onto the wooden floor.  soft nostalgic flashback mood, lighter screentone. Leave some uncluttered natural background at upper right for lettering. The specified expression and active pose override the character sheet pose. Single seamless illustration, edge-to-edge background, no image borders, no words, no balloons.",
+      "model": "qwen_image_2512_lightning"
+    },
+    {
+      "id": "p10-3",
+      "w": 1728,
+      "h": 896,
+      "chars": [],
+      "context": [],
+      "prompt": "Exactly TWO people: one elderly bald master kneels next to one small spiky-haired child in a T-shirt. The master's hand rests on the child's head. Both bodies are single, natural, separate figures. The same master must NOT appear again in the background or as a portrait. Simple shop wall and wooden floor behind, no overlapping reference-sheet views.  soft nostalgic flashback mood, lighter screentone. Leave some uncluttered natural background at upper right for lettering. The specified expression and active pose override the character sheet pose. Single seamless illustration, edge-to-edge background, no image borders, no words, no balloons.",
+      "model": "qwen_image_2512_lightning"
+    },
+    {
+      "id": "p10-4",
+      "w": 1920,
+      "h": 832,
+      "chars": [],
+      "context": [],
+      "prompt": "One single close-up face of Gensai, elderly bald man, long white beard, round wire glasses, eyebrows serious and caring, eyes visible behind faint reflected glints. Face fills the left two thirds of the image, plain light plaster wall at right. No other figure, no full-body master in the background, no repeated face, no scrolls with writing.  soft nostalgic flashback mood, lighter screentone. Leave some uncluttered natural background at upper right for lettering. The specified expression and active pose override the character sheet pose. Single seamless illustration, edge-to-edge background, no image borders, no words, no balloons.",
+      "model": "qwen_image_2512_lightning"
+    },
+    {
+      "id": "p11-2",
+      "w": 1216,
+      "h": 1280,
+      "chars": [],
+      "context": [],
+      "prompt": "One boy looks DOWN in shock at his own open left palm, eyebrows tense and lips parted without smiling. Black ink beads leave his palm and stream into a giant wooden brush handle held horizontally by his RIGHT hand. Exactly two hands attached to this one boy, no foreground stranger's hand, no brush on shoulder. Close shot of face, hands and handle with dim street wall behind.  Leave some uncluttered natural background at upper right for lettering. The specified expression and active pose override the character sheet pose. Single seamless illustration, edge-to-edge background, no image borders, no words, no balloons.",
+      "model": "qwen_image_2512_lightning"
+    },
+    {
+      "id": "p12-2",
+      "w": 1216,
+      "h": 1280,
+      "chars": [],
+      "context": [],
+      "prompt": "A continuous dark night sky fills the entire background behind the one-eyed ink monster. Six long ink tendrils lash straight toward the camera, tips enlarged in foreground and crossing over the road. Monster small at the far center, huge tendrils dominate the frame. No white rectangular regions, no blank sky patch or inset illustration.  Leave some uncluttered natural background at upper right for lettering. The specified expression and active pose override the character sheet pose. Single seamless illustration, edge-to-edge background, no image borders, no words, no balloons.",
+      "model": "qwen_image_2512_lightning"
+    },
+    {
+      "id": "p13-3",
+      "w": 1216,
+      "h": 1280,
+      "chars": [],
+      "context": [],
+      "prompt": "One face only, very tight close-up of Souma ROARING, teeth and tongue visible, eyebrows slant fiercely, headband and cheek smudge. His face occupies 85 percent of the image. No full body, no smaller Souma in the background, no repeated head or figure, no reference-sheet montage. Dark night sky at the edges.  Leave some uncluttered natural background at upper right for lettering. The specified expression and active pose override the character sheet pose. Single seamless illustration, edge-to-edge background, no image borders, no words, no balloons.",
+      "model": "qwen_image_2512_lightning"
+    },
+    {
+      "id": "p14-2",
+      "w": 1408,
+      "h": 1088,
+      "chars": [],
+      "context": [],
+      "prompt": "Extreme macro of ONE round white eye in glossy black ink, the white eye takes up 60 percent of the frame, cracks spread across it like broken porcelain. Only a little surrounding black skin is visible. No mouth, no whole monster, no street or houses, no repeated eye.  Leave some uncluttered natural background at upper right for lettering. The specified expression and active pose override the character sheet pose. Single seamless illustration, edge-to-edge background, no image borders, no words, no balloons.",
+      "model": "qwen_image_2512_lightning"
+    },
+    {
+      "id": "p16-3",
+      "w": 1024,
+      "h": 1536,
+      "chars": [],
+      "context": [
+        "../../../chars/souma-face.png"
+      ],
+      "prompt": "Souma actively FLICKS a giant brush with BOTH hands; the wooden shaft extends from left hands to a single large bristle tip at lower right, throwing a curling black ink arc and many small white paper scraps toward the viewer. One boy, two attached hands, one bristle tip, no brush across shoulder and no extra foreground hand. Waist-up action with dark continuous night sky behind.  Leave some uncluttered natural background at upper right for lettering. The specified expression and active pose override the character sheet pose. Single seamless illustration, edge-to-edge background, no image borders, no words, no balloons."
+    },
+    {
+      "id": "p17-4",
+      "w": 1344,
+      "h": 1152,
+      "chars": [],
+      "context": [],
+      "prompt": "Object close-up ONLY: a hand holds a horizontal student ID card that almost fills the entire frame. A small grayscale headshot of a spiky-haired boy at upper left, a few purely abstract gray geometric bars on upper half. LOWER HALF of card is perfectly blank white, all printing there has dissolved into tiny pale drifting specks. There are ZERO letters anywhere on the card. Only fingertips and the card exist, blurry dark asphalt behind. No real person's face or body.  Leave some uncluttered natural background at upper right for lettering. The specified expression and active pose override the character sheet pose. Single seamless illustration, edge-to-edge background, no image borders, no words, no balloons.",
+      "model": "qwen_image_2512_lightning"
+    },
+    {
+      "id": "p19-4",
+      "w": 1216,
+      "h": 1280,
+      "chars": [],
+      "context": [],
+      "prompt": "Extreme macro still life viewed straight DOWN: a single lower corner of large white paper on a dark wooden tabletop fills the entire frame, a few abstract black ink splatters on its top left edge. The center and bottom right of paper are perfectly clean and blank white. Tiny fingertips at lower edge only, nothing else. No people, no face, no body, no brush in hand, no writing, no window or room visible.  Leave some uncluttered natural background at upper right for lettering. The specified expression and active pose override the character sheet pose. Single seamless illustration, edge-to-edge background, no image borders, no words, no balloons.",
+      "model": "qwen_image_2512_lightning"
+    }
+  ]
+}

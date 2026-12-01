@@ -1,0 +1,524 @@
+[
+  {
+    "id": "p6-3",
+    "candidate": 1,
+    "out": "../works/hamidashi/art/cand/editorial-v2/p6-3.1.png",
+    "model": "qwen_image_edit_2511_lightning_8bit",
+    "prompt": "REDRAW image 1 as professional black-and-white Japanese horror manga, preserving EXACT street perspective, camera, scale, floating schoolgirl pose and positions, one huge single-eyed dripping ink monster directly behind her, and moon at upper LEFT. Keep her bob hair, sailor blouse, skirt, raised arms, dangling feet, frightened face, and physical small hair accessory; other references show identity ONLY. REMOVE EVERY scattered five-point star silhouette in image 1 and reconstruct natural continuous scenery behind it. NO STARS, NO SPARKLES, NO SYMBOLS, NO detached graphic marks anywhere around the monster or in the sky. The tiny physical hair accessory is NOT a floating graphic. The NIGHT SKY must be DARK at the TOP, rendered with dense hand-inked black and hand-applied GRADIENT TONE fading subtly lighter near the rooftops. Keep the large moon. BAN UNIFORM DOT PATTERNS, BAN FLAT HALFTONE SKY, no even digital screen or checkerboard. Organic atmospheric density transition, not smooth glossy airbrush. Clean decisive black pen contours, small black hair/pupil, white teeth and eye, threatening horror rather than cute magic. No extra people or eyes, no fingers beyond anatomically correct hands. LOWER RIGHT x65-100%,y65-100% must remain uninterrupted quiet street wall/road for the existing BLACK balloon, no face, hand or foot there. Draw real scenery there, NEVER a white reservation rectangle, panel, caption, balloon, text or border. The floating girl is being seized by a terrifying ink creature, not celebrating. Use the upper sky as dense black, with a restrained irregular gradient transition above the distant roofs.",
+    "negative": "stars, sparkles, five-point stars, floating symbols, starfield, magic sparkle, clip art, uniform dot pattern, flat halftone sky, evenly dotted sky, checkerboard, digital screen, text, letters, balloons, white rectangle, frame, extra fingers, extra eyes, duplicate girl, cheerful grin, cute monster",
+    "w": 1536,
+    "h": 1600,
+    "steps": 4,
+    "guidance": 1,
+    "seed": 700631,
+    "context": [
+      "../works/hamidashi/art/cand/editorial-v2/p6-3-before.png",
+      "../works/hamidashi/chars/nagui-face.png",
+      "../works/hamidashi/chars/hiyori-face.png"
+    ]
+  },
+  {
+    "id": "p6-3",
+    "candidate": 2,
+    "out": "../works/hamidashi/art/cand/editorial-v2/p6-3.2.png",
+    "model": "qwen_image_edit_2511_lightning_8bit",
+    "prompt": "REDRAW image 1 as professional black-and-white Japanese horror manga, preserving EXACT street perspective, camera, scale, floating schoolgirl pose and positions, one huge single-eyed dripping ink monster directly behind her, and moon at upper LEFT. Keep her bob hair, sailor blouse, skirt, raised arms, dangling feet, frightened face, and physical small hair accessory; other references show identity ONLY. REMOVE EVERY scattered five-point star silhouette in image 1 and reconstruct natural continuous scenery behind it. NO STARS, NO SPARKLES, NO SYMBOLS, NO detached graphic marks anywhere around the monster or in the sky. The tiny physical hair accessory is NOT a floating graphic. The NIGHT SKY must be DARK at the TOP, rendered with dense hand-inked black and hand-applied GRADIENT TONE fading subtly lighter near the rooftops. Keep the large moon. BAN UNIFORM DOT PATTERNS, BAN FLAT HALFTONE SKY, no even digital screen or checkerboard. Organic atmospheric density transition, not smooth glossy airbrush. Clean decisive black pen contours, small black hair/pupil, white teeth and eye, threatening horror rather than cute magic. No extra people or eyes, no fingers beyond anatomically correct hands. LOWER RIGHT x65-100%,y65-100% must remain uninterrupted quiet street wall/road for the existing BLACK balloon, no face, hand or foot there. Draw real scenery there, NEVER a white reservation rectangle, panel, caption, balloon, text or border. The floating girl is being seized by a terrifying ink creature, not celebrating. Use hand-rubbed gradient tone with a dark top edge and lighter low horizon; keep the sky visually organic, not a uniform texture.",
+    "negative": "stars, sparkles, five-point stars, floating symbols, starfield, magic sparkle, clip art, uniform dot pattern, flat halftone sky, evenly dotted sky, checkerboard, digital screen, text, letters, balloons, white rectangle, frame, extra fingers, extra eyes, duplicate girl, cheerful grin, cute monster",
+    "w": 1536,
+    "h": 1600,
+    "steps": 4,
+    "guidance": 1,
+    "seed": 700632,
+    "context": [
+      "../works/hamidashi/art/cand/editorial-v2/p6-3-before.png",
+      "../works/hamidashi/chars/nagui-face.png",
+      "../works/hamidashi/chars/hiyori-face.png"
+    ]
+  },
+  {
+    "id": "p6-3",
+    "candidate": 3,
+    "out": "../works/hamidashi/art/cand/editorial-v2/p6-3.3.png",
+    "model": "qwen_image_edit_2511_lightning_8bit",
+    "prompt": "REDRAW image 1 as professional black-and-white Japanese horror manga, preserving EXACT street perspective, camera, scale, floating schoolgirl pose and positions, one huge single-eyed dripping ink monster directly behind her, and moon at upper LEFT. Keep her bob hair, sailor blouse, skirt, raised arms, dangling feet, frightened face, and physical small hair accessory; other references show identity ONLY. REMOVE EVERY scattered five-point star silhouette in image 1 and reconstruct natural continuous scenery behind it. NO STARS, NO SPARKLES, NO SYMBOLS, NO detached graphic marks anywhere around the monster or in the sky. The tiny physical hair accessory is NOT a floating graphic. The NIGHT SKY must be DARK at the TOP, rendered with dense hand-inked black and hand-applied GRADIENT TONE fading subtly lighter near the rooftops. Keep the large moon. BAN UNIFORM DOT PATTERNS, BAN FLAT HALFTONE SKY, no even digital screen or checkerboard. Organic atmospheric density transition, not smooth glossy airbrush. Clean decisive black pen contours, small black hair/pupil, white teeth and eye, threatening horror rather than cute magic. No extra people or eyes, no fingers beyond anatomically correct hands. LOWER RIGHT x65-100%,y65-100% must remain uninterrupted quiet street wall/road for the existing BLACK balloon, no face, hand or foot there. Draw real scenery there, NEVER a white reservation rectangle, panel, caption, balloon, text or border. The floating girl is being seized by a terrifying ink creature, not celebrating. Emphasize dense black night with only a narrow restrained gradient near the moon and rooftops, no decorative effects.",
+    "negative": "stars, sparkles, five-point stars, floating symbols, starfield, magic sparkle, clip art, uniform dot pattern, flat halftone sky, evenly dotted sky, checkerboard, digital screen, text, letters, balloons, white rectangle, frame, extra fingers, extra eyes, duplicate girl, cheerful grin, cute monster",
+    "w": 1536,
+    "h": 1600,
+    "steps": 4,
+    "guidance": 1,
+    "seed": 700633,
+    "context": [
+      "../works/hamidashi/art/cand/editorial-v2/p6-3-before.png",
+      "../works/hamidashi/chars/nagui-face.png",
+      "../works/hamidashi/chars/hiyori-face.png"
+    ]
+  },
+  {
+    "id": "p6-3",
+    "candidate": 4,
+    "out": "../works/hamidashi/art/cand/editorial-v2/p6-3.4.png",
+    "model": "qwen_image_edit_2511_lightning_8bit",
+    "prompt": "Remove ALL the floating five-point stars, sparkles and decorative symbols from this picture. Reconstruct continuous natural sky or monster ink where those stars were. Replace the entire dotted sky by dense BLACK night sky with restrained hand-rubbed gradient tone, darkest at the top and lighter near the roofs. Keep the moon. Keep the single-eyed ink monster, frightened floating schoolgirl, street perspective and all poses. Lower-right wall and road stay quiet for later black lettering. Professional black-and-white G-pen horror manga, no balloons, no text, no boxes, no uniform dot pattern, no flat halftone sky.",
+    "negative": "stars, sparkles, five-point stars, floating symbols, starfield, magic sparkle, clip art, uniform dot pattern, flat halftone sky, evenly dotted sky, checkerboard, digital screen, text, letters, balloons, white rectangle, frame, extra fingers, extra eyes, duplicate girl, cheerful grin, cute monster",
+    "w": 1536,
+    "h": 1600,
+    "steps": 8,
+    "guidance": 1,
+    "seed": 700634,
+    "context": [
+      "../works/hamidashi/art/cand/editorial-v2/p6-3-before.png"
+    ]
+  },
+  {
+    "id": "p6-3",
+    "candidate": 5,
+    "out": "../works/hamidashi/art/cand/editorial-v2/p6-3.5.png",
+    "model": "qwen_image_edit_2511_lightning_8bit",
+    "prompt": "Clean and complete this professional black-and-white horror manga illustration while preserving its exact composition and character poses. The night sky stays DENSE SOLID BLACK INK, darkest at the top, with only a restrained hand-rubbed gradient near the roofs. Keep the moon and the single-eyed ink creature. Keep the same frightened floating schoolgirl, sailor clothes, hands, feet, street perspective and small attached hair clip. Remove any remaining floating star shapes. NO STARS, SPARKLES OR SYMBOLS in the sky or around the monster. NO DOT PATTERNS, NO SCREENTONE OR CHECKERBOARD in the SKY, NO FLAT HALFTONE SKY. Lower-right wall and street remain quiet for later black balloons. No letters, words, watermark, text, balloons, white reservation box or frame anywhere.",
+    "negative": "stars, sparkles, five-point stars, floating symbols, starfield, magic sparkle, clip art, uniform dot pattern, flat halftone sky, evenly dotted sky, checkerboard, digital screen, text, letters, balloons, white rectangle, frame, extra fingers, extra eyes, duplicate girl, cheerful grin, cute monster",
+    "w": 1536,
+    "h": 1600,
+    "steps": 4,
+    "guidance": 1,
+    "seed": 700635,
+    "context": [
+      "../works/hamidashi/art/cand/editorial-v2/p6-3-sky-guide.png"
+    ]
+  },
+  {
+    "id": "p2-1",
+    "candidate": 1,
+    "out": "../works/hamidashi/art/cand/editorial-v2/p2-1.1.png",
+    "model": "qwen_image_edit_2511_lightning_8bit",
+    "prompt": "Remove the standing adult holding a camera from the LEFT doorway. The doorway must be EMPTY. Keep all seated students, faces, desks, classroom perspective and blackboard exactly as they are. No adult or camera anywhere. Professional black-and-white Japanese ink manga. One seamless illustration. NO text, balloons, white boxes, frames or collage.",
+    "negative": "text, lettering, balloons, white rectangle, collage, duplicate characters, extra fingers, extra eyes",
+    "w": 1920,
+    "h": 832,
+    "steps": 4,
+    "guidance": 1,
+    "seed": 700700,
+    "context": [
+      "../works/hamidashi/art/cand/editorial-v2/p2-1-before.png"
+    ]
+  },
+  {
+    "id": "p6-2",
+    "candidate": 1,
+    "out": "../works/hamidashi/art/cand/editorial-v2/p6-2.1.png",
+    "model": "qwen_image_edit_2511_lightning_8bit",
+    "prompt": "Replace ONLY the floating object at upper left with a plain rectangular Japanese school satchel: two simple handles, one flap, dark leather, no eyes, no white spots, no dangling tentacles or tabs. Preserve the girl, expression, every finger, pose, moon and night street. Professional black-and-white Japanese ink manga. One seamless illustration. NO text, balloons, white boxes, frames or collage.",
+    "negative": "text, lettering, balloons, white rectangle, collage, duplicate characters, extra fingers, extra eyes",
+    "w": 1152,
+    "h": 1024,
+    "steps": 4,
+    "guidance": 1,
+    "seed": 700701,
+    "context": [
+      "../works/hamidashi/art/cand/editorial-v2/p6-2-before.png"
+    ]
+  },
+  {
+    "id": "p8-3",
+    "candidate": 1,
+    "out": "../works/hamidashi/art/cand/editorial-v2/p8-3.1.png",
+    "model": "qwen_image_edit_2511_lightning_8bit",
+    "prompt": "Correct ONLY the boy costume: OPEN BLACK JACKET over a WHITE T-SHIRT, black trousers and simple BLACK SHOES covering both bare feet, matching reference 2. Preserve the hurt grimace, body flung left, same head and hands, ink tentacle wrapped across waist and dropped brush. No new people. Professional black-and-white Japanese ink manga. One seamless illustration. NO text, balloons, white boxes, frames or collage.",
+    "negative": "text, lettering, balloons, white rectangle, collage, duplicate characters, extra fingers, extra eyes",
+    "w": 1952,
+    "h": 2048,
+    "steps": 4,
+    "guidance": 1,
+    "seed": 700702,
+    "context": [
+      "../works/hamidashi/art/cand/editorial-v2/p8-3-before.png",
+      "../works/hamidashi/chars/souma.png"
+    ]
+  },
+  {
+    "id": "p9-1",
+    "candidate": 1,
+    "out": "../works/hamidashi/art/cand/editorial-v2/p9-1.1.png",
+    "model": "qwen_image_edit_2511_lightning_8bit",
+    "prompt": "Correct ONLY the boy costume: OPEN BLACK JACKET over a WHITE T-SHIRT with no shirt buttons, black trousers and simple BLACK SHOES with no trainer laces, matching reference 2. Preserve this exact painful back-first wall collision, face, headband, every hand and foot, concrete cracks and speed lines. Professional black-and-white Japanese ink manga. One seamless illustration. NO text, balloons, white boxes, frames or collage.",
+    "negative": "text, lettering, balloons, white rectangle, collage, duplicate characters, extra fingers, extra eyes",
+    "w": 2048,
+    "h": 928,
+    "steps": 4,
+    "guidance": 1,
+    "seed": 700703,
+    "context": [
+      "../works/hamidashi/art/cand/editorial-v2/p9-1-before.png",
+      "../works/hamidashi/chars/souma.png"
+    ]
+  },
+  {
+    "id": "p9-2",
+    "candidate": 1,
+    "out": "../works/hamidashi/art/cand/editorial-v2/p9-2.1.png",
+    "model": "qwen_image_edit_2511_lightning_8bit",
+    "prompt": "Correct ONLY the boy costume: OPEN BLACK JACKET over a WHITE T-SHIRT with no shirt buttons, matching reference 2. Preserve the bent kneeling recovery pose, pained face, headband, both hands braced against wall and road, fingers, dropped brush and cracked wall. Professional black-and-white Japanese ink manga. One seamless illustration. NO text, balloons, white boxes, frames or collage.",
+    "negative": "text, lettering, balloons, white rectangle, collage, duplicate characters, extra fingers, extra eyes",
+    "w": 1152,
+    "h": 1408,
+    "steps": 4,
+    "guidance": 1,
+    "seed": 700704,
+    "context": [
+      "../works/hamidashi/art/cand/editorial-v2/p9-2-before.png",
+      "../works/hamidashi/chars/souma.png"
+    ]
+  },
+  {
+    "id": "p10-3",
+    "candidate": 1,
+    "out": "../works/hamidashi/art/cand/editorial-v2/p10-3.1.png",
+    "model": "qwen_image_edit_2511_lightning_8bit",
+    "prompt": "The upright giant brush has wrongly been drawn with bristles at BOTH ends. Remove the upper bristles completely and replace them by a plain rounded wooden handle end. Keep the single LOWER bristle head near the old man knee. Preserve the old man, boy, both faces, hand on boy head, brush grip, poses, workshop and light memory atmosphere. Professional black-and-white Japanese ink manga. One seamless illustration. NO text, balloons, white boxes, frames or collage.",
+    "negative": "text, lettering, balloons, white rectangle, collage, duplicate characters, extra fingers, extra eyes",
+    "w": 2048,
+    "h": 1056,
+    "steps": 4,
+    "guidance": 1,
+    "seed": 700705,
+    "context": [
+      "../works/hamidashi/art/cand/editorial-v2/p10-3-before.png"
+    ]
+  },
+  {
+    "id": "p12-2",
+    "candidate": 1,
+    "out": "../works/hamidashi/art/cand/editorial-v2/p12-2.1.png",
+    "model": "qwen_image_edit_2511_lightning_8bit",
+    "prompt": "Replace the four white brush-like foreground tips by continuous tapering BLACK LIQUID INK TENDRILS emerging from the central monster and lashing TOWARD THE VIEWER, with no white bristle heads, ferrules or detached brushes. Preserve ONE round white eye, mouth, amorphous body, paper scraps, moon, street, perspective and camera. Professional black-and-white Japanese ink manga. One seamless illustration. NO text, balloons, white boxes, frames or collage.",
+    "negative": "text, lettering, balloons, white rectangle, collage, duplicate characters, extra fingers, extra eyes",
+    "w": 2048,
+    "h": 1376,
+    "steps": 4,
+    "guidance": 1,
+    "seed": 700706,
+    "context": [
+      "../works/hamidashi/art/cand/editorial-v2/p12-2-before.png"
+    ]
+  },
+  {
+    "id": "p16-3",
+    "candidate": 1,
+    "out": "../works/hamidashi/art/cand/editorial-v2/p16-3.1.png",
+    "model": "qwen_image_edit_2511_lightning_8bit",
+    "prompt": "Correct ONLY the boy costume: OPEN BLACK JACKET over the same WHITE T-SHIRT, matching reference 2, with sleeves rolled to forearms. Preserve this exact smiling face, headband, every finger on the brush, pose, camera and ink swing. Surrounding loose white shapes are irregular torn paper scraps, never stars or sparkles. Professional black-and-white Japanese ink manga. One seamless illustration. NO text, balloons, white boxes, frames or collage.",
+    "negative": "text, lettering, balloons, white rectangle, collage, duplicate characters, extra fingers, extra eyes",
+    "w": 1024,
+    "h": 1536,
+    "steps": 4,
+    "guidance": 1,
+    "seed": 700707,
+    "context": [
+      "../works/hamidashi/art/cand/editorial-v2/p16-3-before.png",
+      "../works/hamidashi/chars/souma.png"
+    ]
+  },
+  {
+    "id": "p17-1",
+    "candidate": 1,
+    "out": "../works/hamidashi/art/cand/editorial-v2/p17-1.1.png",
+    "model": "qwen_image_edit_2511_lightning_8bit",
+    "prompt": "Remove the ENTIRE standing humanoid monster: erase its head, eyes, chest, arms and legs completely. Replace it by a scattering cloud of irregular black ink droplets and torn ribbons over the same central ink puddle. The monster has fully dissolved: NO intact body, NO standing figure, NO face, NO legs. Keep the street, rooftops, moon, camera, loose paper and dynamic debris. Professional black-and-white Japanese ink manga. One seamless illustration. NO text, balloons, white boxes, frames or collage.",
+    "negative": "text, lettering, balloons, white rectangle, collage, duplicate characters, extra fingers, extra eyes",
+    "w": 2048,
+    "h": 1280,
+    "steps": 4,
+    "guidance": 1,
+    "seed": 700708,
+    "context": [
+      "../works/hamidashi/art/cand/editorial-v2/p17-1-before.png"
+    ]
+  },
+  {
+    "id": "p17-2",
+    "candidate": 1,
+    "out": "../works/hamidashi/art/cand/editorial-v2/p17-2.1.png",
+    "model": "qwen_image_edit_2511_lightning_8bit",
+    "prompt": "Recompose the SAME boy cradling the SAME unconscious schoolgirl, about 25 percent SMALLER and LOWER in the middle of the scene. BOTH entire heads must have generous empty sky above them, at least the top QUARTER of the canvas. Keep her full body, his kneeling pose and the entire fallen brush visible near the bottom. Same faces, clothes, street and camera. No cropped heads, no extra person. Professional black-and-white Japanese ink manga. One seamless illustration. NO text, balloons, white boxes, frames or collage.",
+    "negative": "text, lettering, balloons, white rectangle, collage, duplicate characters, extra fingers, extra eyes",
+    "w": 2048,
+    "h": 1024,
+    "steps": 4,
+    "guidance": 1,
+    "seed": 700709,
+    "context": [
+      "../works/hamidashi/art/cand/editorial-v2/p17-2-before.png"
+    ]
+  },
+  {
+    "id": "p18-3",
+    "candidate": 1,
+    "out": "../works/hamidashi/art/cand/editorial-v2/p18-3.1.png",
+    "model": "qwen_image_edit_2511_lightning_8bit",
+    "prompt": "Erase ONLY the white pseudo-writing on the blackboard at LEFT. Leave a clean plain dark blackboard with no letters or symbols. Preserve both students, faces, gestures, clothes, desks, windows, ceiling and camera exactly. Professional black-and-white Japanese ink manga. One seamless illustration. NO text, balloons, white boxes, frames or collage.",
+    "negative": "text, lettering, balloons, white rectangle, collage, duplicate characters, extra fingers, extra eyes",
+    "w": 1152,
+    "h": 1344,
+    "steps": 4,
+    "guidance": 1,
+    "seed": 700710,
+    "context": [
+      "../works/hamidashi/art/cand/editorial-v2/p18-3-before.png"
+    ]
+  },
+  {
+    "id": "p19-3",
+    "candidate": 1,
+    "out": "../works/hamidashi/art/cand/editorial-v2/p19-3.1.png",
+    "model": "qwen_image_edit_2511_lightning_8bit",
+    "prompt": "Change ONLY the girl blouse to a WHITE SHORT-SLEEVE SAILOR BLOUSE with the same BLACK SAILOR COLLAR and black necktie. Sleeves end above elbows, forearms bare. Preserve exact face, black bob, star-shaped physical hair clip, hands, leaning pose, bag, desk ink circle and classroom. No extra girl. Professional black-and-white Japanese ink manga. One seamless illustration. NO text, balloons, white boxes, frames or collage.",
+    "negative": "text, lettering, balloons, white rectangle, collage, duplicate characters, extra fingers, extra eyes",
+    "w": 1792,
+    "h": 832,
+    "steps": 4,
+    "guidance": 1,
+    "seed": 700711,
+    "context": [
+      "../works/hamidashi/art/cand/editorial-v2/p19-3-before.png"
+    ]
+  },
+  {
+    "id": "p19-5",
+    "candidate": 1,
+    "out": "../works/hamidashi/art/cand/editorial-v2/p19-5.1.png",
+    "model": "qwen_image_edit_2511_lightning_8bit",
+    "prompt": "Change ONLY the girl blouse to a WHITE SHORT-SLEEVE SAILOR BLOUSE with the same BLACK SAILOR COLLAR and black necktie. Sleeves end above elbows, forearms bare. Preserve tearful surprised face, bob hair and physical hair clip, both hands with five fingers on desk, standing lean, bag and classroom. No extra girl. Professional black-and-white Japanese ink manga. One seamless illustration. NO text, balloons, white boxes, frames or collage.",
+    "negative": "text, lettering, balloons, white rectangle, collage, duplicate characters, extra fingers, extra eyes",
+    "w": 1216,
+    "h": 1280,
+    "steps": 4,
+    "guidance": 1,
+    "seed": 700712,
+    "context": [
+      "../works/hamidashi/art/cand/editorial-v2/p19-5-before.png"
+    ]
+  },
+  {
+    "id": "p20-2",
+    "candidate": 1,
+    "out": "../works/hamidashi/art/cand/editorial-v2/p20-2.1.png",
+    "model": "qwen_image_edit_2511_lightning_8bit",
+    "prompt": "Change ONLY the girl blouse to a WHITE SHORT-SLEEVE SAILOR BLOUSE with the same BLACK SAILOR COLLAR and black necktie. Preserve this exact close-up crop, smiling face, eyes, bob hair, physical star hair clip, bag strap and classroom. No extra girl. Professional black-and-white Japanese ink manga. One seamless illustration. NO text, balloons, white boxes, frames or collage.",
+    "negative": "text, lettering, balloons, white rectangle, collage, duplicate characters, extra fingers, extra eyes",
+    "w": 1344,
+    "h": 1152,
+    "steps": 4,
+    "guidance": 1,
+    "seed": 700713,
+    "context": [
+      "../works/hamidashi/art/cand/editorial-v2/p20-2-before.png"
+    ]
+  },
+  {
+    "id": "p20-4",
+    "candidate": 1,
+    "out": "../works/hamidashi/art/cand/editorial-v2/p20-4.1.png",
+    "model": "qwen_image_edit_2511_lightning_8bit",
+    "prompt": "Correct ONLY the BOY head: turn it AWAY from the viewer in a natural REAR THREE-QUARTER view toward the girl at his RIGHT. Show the back of his spiky hair and headband knot, at most one eye in profile, NEVER a full frontal face on a back-view torso. Keep both bodies and clothes, girl, arms, giant brush on his back, riverside, bridge and wide closing composition unchanged. Professional black-and-white Japanese ink manga. One seamless illustration. NO text, balloons, white boxes, frames or collage.",
+    "negative": "text, lettering, balloons, white rectangle, collage, duplicate characters, extra fingers, extra eyes",
+    "w": 2048,
+    "h": 1056,
+    "steps": 4,
+    "guidance": 1,
+    "seed": 700714,
+    "context": [
+      "../works/hamidashi/art/cand/editorial-v2/p20-4-before.png"
+    ]
+  },
+  {
+    "id": "p6-3",
+    "candidate": 6,
+    "out": "../works/hamidashi/art/cand/editorial-v2/p6-3.6.png",
+    "model": "qwen_image_edit_2511_lightning_8bit",
+    "prompt": "Finish this exact horror manga illustration. Preserve EXACT composition and scale, camera, schoolgirl pose, giant single-eyed ink creature, houses and street. Keep the moon partly cropped by the TOP LEFT edge. Complete a continuous DENSE BLACK INK night sky, darkest at the top with restrained hand-applied gradient near the rooftops. Eliminate hard-edged grey cutout shadows around the creature. Remove every floating star and decorative mark. NO STARS, NO SPARKLES, NO SYMBOLS, NO UNIFORM DOT PATTERNS, NO FLAT HALFTONE SKY, NO CHECKERBOARD. Keep the lower-right wall and road completely bare and empty. No round party decorations, no floating objects, no text, no writing, no watermark, no white reservation rectangle. One seamless professional Japanese horror manga illustration.",
+    "negative": "stars, sparkles, five-point stars, floating symbols, starfield, magic sparkle, clip art, uniform dot pattern, flat halftone sky, evenly dotted sky, checkerboard, digital screen, text, letters, balloons, white rectangle, frame, extra fingers, extra eyes, duplicate girl, cheerful grin, cute monster",
+    "w": 1536,
+    "h": 1600,
+    "steps": 8,
+    "guidance": 1,
+    "seed": 700636,
+    "context": [
+      "../works/hamidashi/art/cand/editorial-v2/p6-3-sky-guide.png"
+    ]
+  },
+  {
+    "id": "p6-3",
+    "candidate": 7,
+    "out": "../works/hamidashi/art/cand/editorial-v2/p6-3.7.png",
+    "model": "qwen_image_edit_2511_lightning_8bit",
+    "prompt": "Clean professional Japanese HORROR manga ink illustration. Keep this EXACT framing, scene, characters, poses and scale. Preserve the dense pure BLACK night sky and upper-left moon partly cropped by the top edge. The sky has NO SCREENING, NO DOTS, NO DIAMOND PATTERN, NO CHECKERBOARD, NO STARS, NO SPARKLES, NO SYMBOLS. A restrained HAND-APPLIED GRADIENT TONE may appear only immediately above the rooftops. Keep crisp white highlights on the single-eyed ink creature, the same frightened floating girl, sailor uniform, hands and feet, buildings and street. Lower-right wall and street are EMPTY. No text, writing, boxes, frames or floating party objects.",
+    "negative": "stars, sparkles, five-point stars, floating symbols, starfield, magic sparkle, clip art, uniform dot pattern, flat halftone sky, evenly dotted sky, checkerboard, digital screen, text, letters, balloons, white rectangle, frame, extra fingers, extra eyes, duplicate girl, cheerful grin, cute monster",
+    "w": 1536,
+    "h": 1600,
+    "steps": 4,
+    "guidance": 1,
+    "seed": 700637,
+    "context": [
+      "../works/hamidashi/art/cand/editorial-v2/p6-3-dense-guide.png"
+    ]
+  },
+  {
+    "id": "p6-2",
+    "candidate": 2,
+    "out": "../works/hamidashi/art/cand/editorial-v2/p6-2.2.png",
+    "model": "qwen_image_edit_2511_lightning_8bit",
+    "prompt": "Change ONLY the girl sleeves: WHITE SHORT SLEEVES ending ABOVE THE ELBOWS, with bare forearms on both arms, matching her sailor blouse in adjacent panels. Keep the exact face, fingers, falling pose, satchel, skirt, moon and night street. One seamless professional black-and-white Japanese manga illustration. No text, writing, frames or extra people.",
+    "negative": "text, lettering, balloons, white rectangle, collage, duplicate characters, extra fingers, extra eyes",
+    "w": 1152,
+    "h": 1024,
+    "steps": 4,
+    "guidance": 1,
+    "seed": 700800,
+    "context": [
+      "../works/hamidashi/art/cand/editorial-v2/p6-2.1.png"
+    ]
+  },
+  {
+    "id": "p8-3",
+    "candidate": 2,
+    "out": "../works/hamidashi/art/cand/editorial-v2/p8-3.2.png",
+    "model": "qwen_image_edit_2511_lightning_8bit",
+    "prompt": "Add an OPEN BLACK SCHOOL JACKET around the existing WHITE T-SHIRT, with sleeves ending at the forearms. ONLY the jacket changes. Preserve this exact hurt face, body pose, original anatomy, ink tentacle, brush and framing. One boy, exactly two arms and two legs. One seamless professional black-and-white Japanese manga illustration. No text, writing, frames or extra people.",
+    "negative": "text, lettering, balloons, white rectangle, collage, duplicate characters, extra fingers, extra eyes",
+    "w": 1952,
+    "h": 2048,
+    "steps": 4,
+    "guidance": 1,
+    "seed": 700801,
+    "context": [
+      "../works/hamidashi/art/cand/editorial-v2/p8-3-before.png"
+    ]
+  },
+  {
+    "id": "p9-1",
+    "candidate": 2,
+    "out": "../works/hamidashi/art/cand/editorial-v2/p9-1.2.png",
+    "model": "qwen_image_edit_2511_lightning_8bit",
+    "prompt": "Erase ONLY the two little black buttons and the placket on the WHITE inner T-shirt. The inner shirt has a plain ROUND NECK and no buttons. Keep the exact black jacket, shoes, collision pose, face, all fingers, cracked wall and action lines. One seamless professional black-and-white Japanese manga illustration. No text, writing, frames or extra people.",
+    "negative": "text, lettering, balloons, white rectangle, collage, duplicate characters, extra fingers, extra eyes",
+    "w": 2048,
+    "h": 928,
+    "steps": 4,
+    "guidance": 1,
+    "seed": 700802,
+    "context": [
+      "../works/hamidashi/art/cand/editorial-v2/p9-1.1.png"
+    ]
+  },
+  {
+    "id": "p10-3",
+    "candidate": 2,
+    "out": "../works/hamidashi/art/cand/editorial-v2/p10-3.2.png",
+    "model": "qwen_image_edit_2511_lightning_8bit",
+    "prompt": "Complete this exact manga illustration. The upright brush has ONE bristle head ONLY at the LOWER END beside the old man knee. Its upper end is the THIN PLAIN WOODEN ROUNDED HANDLE shown here. No upper bristle head, no paddle, no double-ended brush. Preserve both faces, all hands, poses, lower brush head, room and gentle memory light. One seamless professional black-and-white Japanese manga illustration. No text, writing, frames or extra people.",
+    "negative": "text, lettering, balloons, white rectangle, collage, duplicate characters, extra fingers, extra eyes",
+    "w": 2048,
+    "h": 1056,
+    "steps": 4,
+    "guidance": 1,
+    "seed": 700803,
+    "context": [
+      "../works/hamidashi/art/cand/editorial-v2/p10-3-handle-guide.png"
+    ]
+  },
+  {
+    "id": "p16-3",
+    "candidate": 2,
+    "out": "../works/hamidashi/art/cand/editorial-v2/p16-3.2.png",
+    "model": "qwen_image_edit_2511_lightning_8bit",
+    "prompt": "Change ONLY the boy clothes: OPEN BLACK JACKET over his existing plain WHITE T-SHIRT. Rolled sleeves end at the forearms. Keep the existing EXACT two arms, two hands, single brush, confident face, headband and all poses. No additional brush, no extra arms, no added accessories. One seamless black-and-white professional manga illustration. No text, balloons, boxes or frames.",
+    "negative": "text, lettering, balloons, white rectangle, collage, duplicate characters, extra fingers, extra eyes",
+    "w": 1024,
+    "h": 1536,
+    "steps": 4,
+    "guidance": 1,
+    "seed": 700816,
+    "context": [
+      "../works/hamidashi/art/cand/editorial-v2/p16-3-before.png"
+    ]
+  },
+  {
+    "id": "p8-3",
+    "candidate": 3,
+    "out": "../works/hamidashi/art/cand/editorial-v2/p8-3.3.png",
+    "model": "qwen_image_edit_2511_lightning_8bit",
+    "prompt": "Erase ONLY the small lettered badge on the boy left chest. Replace that badge with uninterrupted PLAIN BLACK JACKET FABRIC, no logo, no emblem, no letters, no writing anywhere on his clothes. Preserve every other contour exactly: face, headband, two arms, two legs, hands, white shirt, ink tentacle, brush, pose and framing. One seamless black-and-white manga illustration. No added objects or characters.",
+    "negative": "text, lettering, balloons, white rectangle, collage, duplicate characters, extra fingers, extra eyes",
+    "w": 1952,
+    "h": 2048,
+    "steps": 4,
+    "guidance": 1,
+    "seed": 700883,
+    "context": [
+      "../works/hamidashi/art/cand/editorial-v2/p8-3.2.png"
+    ]
+  },
+  {
+    "id": "p6-3",
+    "candidate": 8,
+    "out": "../works/hamidashi/art/cand/editorial-v2/p6-3.8.png",
+    "model": "qwen_image_edit_2511_lightning_8bit",
+    "prompt": "Edit ONLY the silhouette visibility of this professional horror manga scene. Draw a fine restrained white contour rim along the entire outer silhouette of the black creature. Keep the EXACT composition, giant one-eyed ink monster, teeth, scale, frightened floating girl, her design, arms, hands, sailor clothes and physical hairpin, street perspective, moon and camera. Darken the sky toward the top but the creature MUST NOT merge into it. The entire head, shoulders and flowing side contours must read instantly. No stars, sparkles, symbols, floating icons, uniform dots, flat halftone sky or checkerboard. Lower-right wall and street remain quiet for black balloons. No text, boxes, balloons or white reservation rectangle. Crisp black pen and restrained hand-applied gradient tone.",
+    "negative": "stars, sparkles, five-point stars, floating symbols, starfield, magic sparkle, clip art, uniform dot pattern, flat halftone sky, evenly dotted sky, checkerboard, digital screen, text, letters, balloons, white rectangle, frame, extra fingers, extra eyes, duplicate girl, cheerful grin, cute monster",
+    "w": 1536,
+    "h": 1600,
+    "steps": 8,
+    "guidance": 1,
+    "seed": 700638,
+    "context": [
+      "../works/hamidashi/art/cand/editorial-v2/p6-3.7.png"
+    ]
+  },
+  {
+    "id": "p6-3",
+    "candidate": 9,
+    "out": "../works/hamidashi/art/cand/editorial-v2/p6-3.9.png",
+    "model": "qwen_image_edit_2511_lightning_8bit",
+    "prompt": "Edit ONLY the silhouette visibility of this professional horror manga scene. Make the sky behind the whole creature a LIGHTER charcoal gradient band so every edge of its dark body is clear. Keep the EXACT composition, giant one-eyed ink monster, teeth, scale, frightened floating girl, her design, arms, hands, sailor clothes and physical hairpin, street perspective, moon and camera. Darken the sky toward the top but the creature MUST NOT merge into it. The entire head, shoulders and flowing side contours must read instantly. No stars, sparkles, symbols, floating icons, uniform dots, flat halftone sky or checkerboard. Lower-right wall and street remain quiet for black balloons. No text, boxes, balloons or white reservation rectangle. Crisp black pen and restrained hand-applied gradient tone.",
+    "negative": "stars, sparkles, five-point stars, floating symbols, starfield, magic sparkle, clip art, uniform dot pattern, flat halftone sky, evenly dotted sky, checkerboard, digital screen, text, letters, balloons, white rectangle, frame, extra fingers, extra eyes, duplicate girl, cheerful grin, cute monster",
+    "w": 1536,
+    "h": 1600,
+    "steps": 8,
+    "guidance": 1,
+    "seed": 700639,
+    "context": [
+      "../works/hamidashi/art/cand/editorial-v2/p6-3.7.png"
+    ]
+  },
+  {
+    "id": "p6-3",
+    "candidate": 10,
+    "out": "../works/hamidashi/art/cand/editorial-v2/p6-3.10.png",
+    "model": "qwen_image_edit_2511_lightning_8bit",
+    "prompt": "Edit ONLY the silhouette visibility of this professional horror manga scene. Separate the black creature from a medium-dark hand-rubbed night sky using both a restrained thin white outer contour and lighter background tone. Keep the EXACT composition, giant one-eyed ink monster, teeth, scale, frightened floating girl, her design, arms, hands, sailor clothes and physical hairpin, street perspective, moon and camera. Darken the sky toward the top but the creature MUST NOT merge into it. The entire head, shoulders and flowing side contours must read instantly. No stars, sparkles, symbols, floating icons, uniform dots, flat halftone sky or checkerboard. Lower-right wall and street remain quiet for black balloons. No text, boxes, balloons or white reservation rectangle. Crisp black pen and restrained hand-applied gradient tone.",
+    "negative": "stars, sparkles, five-point stars, floating symbols, starfield, magic sparkle, clip art, uniform dot pattern, flat halftone sky, evenly dotted sky, checkerboard, digital screen, text, letters, balloons, white rectangle, frame, extra fingers, extra eyes, duplicate girl, cheerful grin, cute monster",
+    "w": 1536,
+    "h": 1600,
+    "steps": 8,
+    "guidance": 1,
+    "seed": 700640,
+    "context": [
+      "../works/hamidashi/art/cand/editorial-v2/p6-3.7.png"
+    ]
+  },
+  {
+    "id": "p8-3",
+    "candidate": 4,
+    "out": "../works/hamidashi/art/cand/editorial-v2/p8-3.4.png",
+    "model": "qwen_image_edit_2511_lightning_8bit",
+    "prompt": "Change only the boy clothing: plain OPEN BLACK JACKET, with two open front edges exposing his WHITE CREW-NECK T-SHIRT. Black jacket sleeves rolled to forearms. No badges, no letters, no emblems. Keep exactly the same face, headband, two arms, two hands, two legs, ink tentacle, brush and airborne impact pose. Do not add limbs or objects. Preserve this exact composition. Black-and-white Japanese manga.",
+    "negative": "text, lettering, balloons, white rectangle, collage, duplicate characters, extra fingers, extra eyes",
+    "w": 1952,
+    "h": 2048,
+    "steps": 8,
+    "guidance": 1,
+    "seed": 700884,
+    "context": [
+      "../works/hamidashi/art/cand/editorial-v2/p8-3-before.png"
+    ]
+  }
+]

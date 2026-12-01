@@ -1,0 +1,36 @@
+{
+  "style": "Black and white Weekly Shonen Jump one-shot quality, top pro artist, clean confident G-pen lineart, crisp black fills, screentone, dynamic camera, no text, no letters, no speech bubbles, no sound effects, no borders, no frames, no white boxes.",
+  "model": "qwen_image_2512_lightning",
+  "editModel": "qwen_image_edit_2511_lightning_8bit",
+  "steps": 4,
+  "guidance": 1,
+  "panels": [
+    {
+      "id": "p10-4",
+      "w": 2016,
+      "h": 832,
+      "context": [
+        "../../../chars/gensai-face.png"
+      ],
+      "prompt": "One wide cinematic 2.4:1 flashback panel inside an old Japanese calligraphy workshop. The SAME kind elderly Gensai from the tight reference: bald crown, wispy white side hair, round black-rim glasses, bushy white eyebrows, broad white moustache and pointed white beard, black kimono collar. Head and upper shoulders at the LEFT THIRD, facing slightly toward the viewer and right, eyes gently smiling behind the round glasses and a clear warm open smile. Preserve the entire head, both spectacles, smiling mouth and beard tip, all well inside the image. The portrait takes only the left 48 percent of this very wide composition. On the RIGHT, continue the real workshop scenery edge to edge: softly drawn wooden shoji lattice, a paper-scroll shelf and a lightly toned plaster wall. Keep the lower-detail wall and shelves in the right third behind later lettering, not a blank white rectangle. Quiet affectionate memory, monochrome ink and restrained gray screentone, no sepia. Change the camera from the reference crop into this WIDE scene, never repeat a character sheet. No extra people. One full-frame scene, no text, no speech bubbles, no sound effects, no borders, no frames."
+    },
+    {
+      "id": "p13-3",
+      "w": 1536,
+      "h": 1216,
+      "context": [
+        "../../../chars/souma-face.png"
+      ],
+      "prompt": "One 1.26:1 head-and-shoulders action close-up of the SAME teenage Souma from the reference: spiky black hair, long-tailed WHITE headband, black ink smudge on his cheek, open BLACK gakuran jacket over white T-shirt. He is shouting his fierce determined declaration with both eyes wide and his mouth fully open, teeth visible. Complete expressive face on the LEFT THIRD, both eyes, mouth, jaw, cheek smudge and headband fully visible. His hair begins below the top quarter, face and shoulders stay in the left half, never cut through an eye or mouth at any edge. Right half continues the actual moonlit Japanese residential street: dark open night sky, low tiled roof and fine overhead wires. Keep those right-side roof and sky details quieter for later lettering. No hands in this head-and-shoulders close-up, no brush across his face. Strong shonen G-pen linework, monochrome black fills and gray screentone, match the character reference identity but change smiling expression to a fierce open-mouth shout. One full-frame scene, no words, no lettering, no balloons, no frames, no character sheet."
+    },
+    {
+      "id": "p11-2",
+      "w": 1248,
+      "h": 1312,
+      "context": [
+        "../../../chars/souma-face.png"
+      ],
+      "prompt": "One near-square portrait manga panel on the moonlit Japanese residential street. The SAME Souma as the reference: spiky black hair, long-tailed WHITE headband, ink smudge on cheek, open BLACK gakuran and white T-shirt. Worried shocked face in the upper RIGHT, looking down. EXACTLY TWO anatomically connected arms and TWO complete hands entirely inside the central 80 percent, with generous clearance from all four image edges. His LEFT hand opens palm upward at lower center-left, five complete fingers and every fingertip visible. His RIGHT hand grips ONE wooden calligraphy brush shaft at lower center-right. Tiny black ink beads leave his open palm and stream toward the shaft. Keep both hands and forearms away from the edges, do NOT crop fingers or wrists. Upper LEFT quarter continues low tiled roof, wires and dark night sky for later monologue lettering. No brush behind his back, no extra hands, no extra people. One full-frame scene, crisp black ink and gray screentone. No words, no balloons, no frames, no character sheet."
+    }
+  ]
+}

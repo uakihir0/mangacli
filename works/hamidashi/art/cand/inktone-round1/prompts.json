@@ -1,0 +1,119 @@
+{
+  "style": "Commercial Japanese weekly shonen manga PEN-AND-SCREENTONE original art, finished on white paper. Monochrome black ink contours with decisive variable G-pen line weight, crisp facial features and hands. All middle grays are clearly visible uniform round SCREENTONE DOTS (AM halftone), not continuous smooth gray pixels. Broad dark clothing and creature areas: 65-80 percent FLAT DOT TONE, no crosshatching. Small hair, pupils, narrow ink outlines and tiny ink splashes stay SOLID BLACK. White highlights remain paper white, no photographic specular glare. Clean restrained professional shonen drawing, not painterly rendering. One seamless full-bleed scene, NO panel borders, NO writing, NO balloons or captions, NO rectangular whitespace reservation. Behind future lettering continue actual scenery with simple lower-detail tones.",
+  "negative": "airbrush, smooth gradient, digital painting, watercolor, glossy 3D, rendered skin, crosshatching, colored ink, sepia, letters, text, speech balloon, white rectangle, blank box, border, frame, collage, duplicate people, extra limbs",
+  "editModel": "qwen_image_edit_2511_lightning_8bit",
+  "model": "qwen_image_2512_lightning",
+  "steps": 4,
+  "guidance": 1,
+  "panels": [
+    {
+      "id": "p2-2",
+      "w": 1280,
+      "h": 1600,
+      "context": [
+        "p2-2-composition.png",
+        "../../../chars/teacher.png"
+      ],
+      "prompt": "Image 1 is the approved composition; reproduce its staging, camera, scale and character positions, but REDRAW its rendering. Other reference images show character identity ONLY, never copy their pose or sheet layout. Keep the exact existing classroom composition: stern middle-aged FEMALE teacher with black hair in a bun and rectangular glasses, angry open mouth centered at x50%, y22%. She holds the two upper corners of a long vertical sheet in front of her torso. The giant abstract ink splash on the paper is an important physical ink stain, retain its solid black broken brush marks; it is NOT readable writing. Retain both hands, sheet, standing feet, low desks, right shoji and back door. The existing balloons occupy the RIGHTMOST 35 percent, upper and lower right; keep faces, hands and the meaningful ink stroke away from that strip, continue the real classroom wall and shoji there with quiet fine detail.",
+      "frameMm": {
+        "w": 73.75,
+        "h": 90.51724137931033
+      },
+      "compositionSha256": "35364537f3fa7ca3bb93442d3266de44a40b27fd3dff15c4fbb6b21c0eafa488"
+    },
+    {
+      "id": "p6-1",
+      "w": 1792,
+      "h": 1664,
+      "context": [
+        "p6-1-composition.png",
+        "../../../chars/nagui-face.png",
+        "../../../chars/hiyori-face.png"
+      ],
+      "prompt": "Image 1 is the approved composition; reproduce its staging, camera, scale and character positions, but REDRAW its rendering. Other reference images show character identity ONLY, never copy their pose or sheet layout. Keep the exact low-angle giant-creature reveal and all positions of the first composition reference. A HUGE round-headed dripping ink creature looms over the same tiny bob-haired sailor-uniform schoolgirl at lower LEFT, hands raised, looking up. Exactly ONE huge white round EYE and a jagged white-toothed open mouth, no horns, no extra eyes. Monster silhouette and dripping shape stay black sharp ink, but the broad interior mass must be FLAT 75 percent visible halftone dots, NOT a solid black digital slab, NOT shiny smooth gray. Tiny pupil and narrow tendril edges may be black. Keep tiled roofs, street perspective and small moon. Upper-right narrow strip is quieter continuous tone sky for later vertical SFX, without any box or text.",
+      "frameMm": {
+        "w": 188,
+        "h": 175.61336281
+      },
+      "compositionSha256": "7be782121f9573e1b73dbe0d74225a1494dc7d42553abc8a890c368e90b62e26"
+    },
+    {
+      "id": "p6-2",
+      "w": 1408,
+      "h": 1280,
+      "context": [
+        "p6-2-composition.png",
+        "../../../chars/hiyori-face.png"
+      ],
+      "prompt": "Image 1 is the approved composition; reproduce its staging, camera, scale and character positions, but REDRAW its rendering. Other reference images show character identity ONLY, never copy their pose or sheet layout. Keep the first image exact frightened Hiyori pose, camera and placement: bobbed black hair with star clip, sailor blouse, dark pleated skirt, both arms and palms in the same positions, wide terrified eyes and open screaming mouth. Preserve the full action and anatomy. Face remains LEFT of center with generous clear space to its right. The scream balloon sits against the RIGHT edge, centered x81%,y48%; behind that area draw continuous quiet night street scenery and simple tone, never another face, hand or object. Keep the same moonlit houses, road and drain grate. Solid small black hair, white face and clean pen contours, NOT a smiling reference-sheet pose.",
+      "frameMm": {
+        "w": 78.19190162,
+        "h": 70.29780346000001
+      },
+      "compositionSha256": "c0a61d5d8df513bd0250c249bc664a7b671dadb2faa1aa658bc24a08658afa38"
+    },
+    {
+      "id": "p6-3",
+      "w": 1536,
+      "h": 1600,
+      "context": [
+        "p6-3-composition.png",
+        "../../../chars/nagui-face.png",
+        "../../../chars/hiyori-face.png"
+      ],
+      "prompt": "Image 1 is the approved composition; reproduce its staging, camera, scale and character positions, but REDRAW its rendering. Other reference images show character identity ONLY, never copy their pose or sheet layout. Keep the first image same street perspective and centered floating Hiyori with both arms raised, sailor blouse, star hairclip, hanging legs, and the giant single-eyed ink creature behind her. Her face stays x49%, y43%, the monster face above her. Match anatomy and pose, do not duplicate the girl. Replace the WHITE RECTANGLE at upper RIGHT with actual continuous night sky, fine wires and rooftop scenery matching the surrounding image, with an even flat dark halftone. ABSOLUTELY NO rectangular reservation panel or blank white patch ANYWHERE. Existing BLACK merged balloons occupy LOWER RIGHT, x60-100%, y65-100%; leave quieter continuous lightly toned street/wall scenery there, and no face, hand or dangling foot in that lettering zone. The large creature body is flat 75 percent dotted tone inside strong black contours, tiny pupil/hair solid black. Preserve the threatening monster and suspended girl, not a decorative gray blob.",
+      "frameMm": {
+        "w": 76.71039051,
+        "h": 78.62171154999999
+      },
+      "compositionSha256": "0e5013de75d33f710efa3ea7534449687384e9e40ab6b73965f953a241d24312"
+    },
+    {
+      "id": "p10-1",
+      "w": 1408,
+      "h": 1344,
+      "context": [
+        "p10-1-composition.png",
+        "../../../chars/souma-face.png"
+      ],
+      "prompt": "Image 1 is the approved composition; reproduce its staging, camera, scale and character positions, but REDRAW its rendering. Other reference images show character identity ONLY, never copy their pose or sheet layout. Keep the exact first-image EXTREME frontal Souma reaction close-up: spiky black hair, white headband, both widened eyes, raised eyebrows, full nose and closed small mouth and chin as currently visible. No torso or brush. Head fills the same picture, face entirely visible; do NOT crop to eyes only. Preserve the ink smudge on cheek and identity. This whole page is the grandfather memory: crisp white skin and fine clean lines, very light flat screentone for shadow, no glossy skin or airbrush cheek gradients. Existing reaction mark is ABOVE the panel in the page margin; do not draw any mark or balloon in this artwork.",
+      "frameMm": {
+        "w": 73.75,
+        "h": 70
+      },
+      "compositionSha256": "782d4087cebde6c2322ba16ad9cab220b7eee14908b32999a153185b855f8878"
+    },
+    {
+      "id": "p10-2",
+      "w": 1408,
+      "h": 1344,
+      "context": [
+        "p10-2-composition.png",
+        "../../../chars/gensai-face.png",
+        "../../../chars/souma-face.png"
+      ],
+      "prompt": "Image 1 is the approved composition; reproduce its staging, camera, scale and character positions, but REDRAW its rendering. Other reference images show character identity ONLY, never copy their pose or sheet layout. Keep exact first-image grandfather-memory composition and camera. Exactly ONE elderly bald Gensai with round glasses, white moustache and beard kneels LEFT/CENTER on wood floor, making a wild abstract ink stroke with a giant brush on floor paper. Exactly ONE small spiky-haired child Souma in simple white T-shirt watches in upper RIGHT background, no headband on child. Keep their scale, hand and brush, floor paper, workshop shelf and lively uncontained ink splash. Current narration occupies LOWER RIGHT quarter, so keep child face and working hands ABOVE or LEFT of that zone; continue real workshop floor there. Gentle nostalgic memory, WHITE paper, crisp light pen lines and discrete pale screentone DOTS, no watercolor haze. Do not generate the adult Souma from identity reference; that reference is ONLY for his face family resemblance.",
+      "frameMm": {
+        "w": 73.75,
+        "h": 70
+      },
+      "compositionSha256": "51de92beccb7241c0febaf04f40ec115592774ab0b1566a53f9c36f8afeafba9"
+    },
+    {
+      "id": "p10-3",
+      "w": 2048,
+      "h": 1088,
+      "context": [
+        "p10-3-composition.png",
+        "../../../chars/gensai-face.png",
+        "../../../chars/souma-face.png"
+      ],
+      "prompt": "Image 1 is the approved composition; reproduce its staging, camera, scale and character positions, but REDRAW its rendering. Other reference images show character identity ONLY, never copy their pose or sheet layout. Keep the exact wide first-image grandfather-memory composition: Gensai kneels CENTER, bald with round glasses and white beard, holding a huge brush upright in his left-side hand. Other hand rests on child Souma head immediately to his RIGHT. Exactly these TWO people, same relative sizes, same gentle smiles and poses. Child wears plain white T-shirt, spiky hair, NO headband. Preserve both faces, the hand on the child and the brush grip; no duplicated portrait, no inset, no reference-sheet layout. Existing speech balloon occupies the LEFT quarter x0-33%, y15-75%; continue quiet shelves, light workshop plaster wall and floor there, keep faces and meaningful hands to its right. Wide 1.95:1 full-frame scene, light affectionate flashback tone with clean white paper and pale discrete screentone; broad robe shadows use even flat dotted tone, small hair black.",
+      "frameMm": {
+        "w": 150,
+        "h": 77
+      },
+      "compositionSha256": "e5d662ec79ada5953e7b72cb25533380e2265c9351cbe237f95f9b78cb5eb565"
+    }
+  ]
+}

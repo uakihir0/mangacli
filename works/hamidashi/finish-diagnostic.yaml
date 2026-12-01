@@ -1,0 +1,1581 @@
+mangacli: 1
+engine: 1
+meta:
+  title: ハミダシ
+  lang: ja
+page:
+  size: B5
+  bleed: 3mm
+  color: mono
+  gutter:
+    col: 2.5mm
+    row: 5mm
+book:
+  binding: right
+  readingDirection: rtl
+  firstPageSide: left
+  pageNumbers:
+    position: bottom-outer
+characters:
+  souma:
+    name: 筆坂ソウマ
+  hiyori:
+    name: 白石陽和
+  gensai:
+    name: 筆坂ゲンサイ
+  nagui:
+    name: 名喰い
+  teacher:
+    name: 先生
+  mob1:
+    name: 級友Ａ
+  mob2:
+    name: 級友Ｂ
+  childSouma:
+    name: 幼いソウマ
+  posterBoy:
+    name: ポスターの少年
+  classroomAdult:
+    name: 教室奥の大人
+  classmate1:
+    name: 背景の級友1
+  classmate2:
+    name: 背景の級友2
+  classmate3:
+    name: 背景の級友3
+  classmate4:
+    name: 背景の級友4
+  classmate5:
+    name: 背景の級友5
+  classmate6:
+    name: 背景の級友6
+  classmate7:
+    name: 背景の級友7
+  classmate8:
+    name: 背景の級友8
+  classmate9:
+    name: 背景の級友9
+  classmate10:
+    name: 背景の級友10
+defaults:
+  panel:
+    border:
+      width: 0.5mm
+  balloon:
+    fontSize: 18Q
+    writing: vertical
+    lineHeight: 1.25
+    padding:
+      - 0.45em
+      - 0.55em
+    maxChars: 7
+    autoPlace:
+      weights:
+        figure: 0
+assets:
+  p1-1:
+    src: ./art/p1-1.png
+    finish: none
+  p2-1:
+    src: ./art/p2-1.png
+    anchors: {}
+    regions:
+      face-classmate1:
+        - 42
+        - 658
+        - 150
+        - 148
+      face-classmate2:
+        - 348
+        - 556
+        - 120
+        - 92
+      face-classmate3:
+        - 506
+        - 552
+        - 96
+        - 96
+      face-classmate4:
+        - 706
+        - 554
+        - 132
+        - 124
+      face-classmate5:
+        - 968
+        - 522
+        - 94
+        - 94
+      face-classmate6:
+        - 1140
+        - 658
+        - 182
+        - 146
+      face-classmate7:
+        - 1370
+        - 532
+        - 106
+        - 110
+      face-classmate8:
+        - 1744
+        - 584
+        - 136
+        - 120
+      face-classmate9:
+        - 2104
+        - 758
+        - 300
+        - 202
+      face-classmate10:
+        - 2646
+        - 604
+        - 172
+        - 138
+    characters:
+      classmate1:
+        anchors:
+          mouth:
+            - 104
+            - 764
+        regions:
+          face:
+            - 42
+            - 658
+            - 150
+            - 148
+      classmate2:
+        anchors:
+          mouth:
+            - 404
+            - 618
+        regions:
+          face:
+            - 348
+            - 556
+            - 120
+            - 92
+      classmate3:
+        anchors:
+          mouth:
+            - 544
+            - 618
+        regions:
+          face:
+            - 506
+            - 552
+            - 96
+            - 96
+      classmate4:
+        anchors:
+          mouth:
+            - 754
+            - 640
+        regions:
+          face:
+            - 706
+            - 554
+            - 132
+            - 124
+      classmate5:
+        anchors:
+          mouth:
+            - 1010
+            - 578
+        regions:
+          face:
+            - 968
+            - 522
+            - 94
+            - 94
+      classmate6:
+        anchors:
+          mouth:
+            - 1230
+            - 772
+        regions:
+          face:
+            - 1140
+            - 658
+            - 182
+            - 146
+      classmate7:
+        anchors:
+          mouth:
+            - 1410
+            - 614
+        regions:
+          face:
+            - 1370
+            - 532
+            - 106
+            - 110
+      classmate8:
+        anchors:
+          mouth:
+            - 1804
+            - 672
+        regions:
+          face:
+            - 1744
+            - 584
+            - 136
+            - 120
+      classmate9:
+        anchors:
+          mouth:
+            - 2234
+            - 924
+        regions:
+          face:
+            - 2104
+            - 758
+            - 300
+            - 202
+      classmate10:
+        anchors:
+          mouth:
+            - 2718
+            - 700
+        regions:
+          face:
+            - 2646
+            - 604
+            - 172
+            - 138
+    finish: none
+  p2-2:
+    src: ./art/p2-2.png
+    anchors:
+      teacher-mouth: &a1
+        - 443
+        - 247
+      mouth: *a1
+    regions:
+      face-teacher: &a2
+        - 380
+        - 151
+        - 126
+        - 106
+      face: *a2
+    character: teacher
+    finish: none
+  p2-3:
+    src: ./art/p2-3.png
+    anchors:
+      souma-mouth: &a3
+        - 588
+        - 718
+      mouth: *a3
+    regions:
+      face-souma: &a4
+        - 461
+        - 535
+        - 230
+        - 239
+      face: *a4
+    character: souma
+    finish: none
+  p2-4:
+    src: ./art/p2-4.png
+    anchors: {}
+    regions:
+      face-mob1:
+        - 1147
+        - 307
+        - 184
+        - 215
+      face-mob2:
+        - 1311
+        - 300
+        - 184
+        - 215
+      face-classmate1:
+        - 0
+        - 376
+        - 41
+        - 78
+      face-classmate2:
+        - 576
+        - 366
+        - 75
+        - 78
+      face-classmate3:
+        - 716
+        - 366
+        - 74
+        - 83
+      face-classmate4:
+        - 815
+        - 365
+        - 70
+        - 91
+    characters:
+      mob1:
+        anchors:
+          mouth:
+            - 1249
+            - 476
+        regions:
+          face:
+            - 1147
+            - 307
+            - 184
+            - 215
+      mob2:
+        anchors:
+          mouth:
+            - 1372
+            - 468
+        regions:
+          face:
+            - 1311
+            - 300
+            - 184
+            - 215
+      classmate1:
+        anchors:
+          mouth:
+            - 15
+            - 422
+        regions:
+          face:
+            - 0
+            - 376
+            - 41
+            - 78
+      classmate2:
+        anchors:
+          mouth:
+            - 610
+            - 412
+        regions:
+          face:
+            - 576
+            - 366
+            - 75
+            - 78
+      classmate3:
+        anchors:
+          mouth:
+            - 753
+            - 421
+        regions:
+          face:
+            - 716
+            - 366
+            - 74
+            - 83
+      classmate4:
+        anchors:
+          mouth:
+            - 838
+            - 417
+        regions:
+          face:
+            - 815
+            - 365
+            - 70
+            - 91
+    finish: none
+  p3-1:
+    src: ./art/p3-1.png
+    anchors:
+      hiyori-mouth: &a5
+        - 790
+        - 614
+      mouth: *a5
+    regions:
+      face-hiyori: &a6
+        - 657
+        - 410
+        - 292
+        - 294
+      face: *a6
+    character: hiyori
+    finish: none
+  p3-2:
+    src: ./art/p3-2.png
+    anchors:
+      souma-mouth: &a7
+        - 535
+        - 480
+      mouth: *a7
+    regions:
+      face-souma: &a8
+        - 450
+        - 307
+        - 304
+        - 256
+      face: *a8
+    character: souma
+    finish: none
+  p3-3:
+    src: ./art/p3-3.png
+    anchors:
+      hiyori-mouth: &a9
+        - 942
+        - 253
+      mouth: *a9
+    regions:
+      face-hiyori: &a10
+        - 799
+        - 31
+        - 369
+        - 276
+      face: *a10
+    character: hiyori
+    finish: none
+  p3-4:
+    src: ./art/p3-4.png
+    anchors:
+      souma-mouth: &a11
+        - 304
+        - 576
+      mouth: *a11
+    regions:
+      face-souma: &a12
+        - 231
+        - 371
+        - 280
+        - 269
+      face: *a12
+    character: souma
+    finish: none
+  p3-5:
+    src: ./art/p3-5.png
+    finish: none
+  p4-1:
+    src: ./art/p4-1.png
+    finish: none
+  p4-2:
+    src: ./art/p4-2.png
+    anchors: {}
+    regions:
+      face-hiyori:
+        - 599
+        - 323
+        - 265
+        - 269
+      face-posterBoy:
+        - 224
+        - 294
+        - 85
+        - 86
+    characters:
+      hiyori:
+        anchors:
+          mouth:
+            - 737
+            - 538
+        regions:
+          face:
+            - 599
+            - 323
+            - 265
+            - 269
+      posterBoy:
+        anchors:
+          mouth:
+            - 264
+            - 348
+        regions:
+          face:
+            - 224
+            - 294
+            - 85
+            - 86
+    finish: none
+  p4-3:
+    src: ./art/p4-3.png
+    anchors:
+      souma-mouth: &a13
+        - 541
+        - 470
+      mouth: *a13
+    regions:
+      face-souma: &a14
+        - 380
+        - 309
+        - 265
+        - 228
+      face: *a14
+    character: souma
+    finish: none
+  p4-4:
+    src: ./art/p4-4.png
+    anchors:
+      hiyori-mouth: &a15
+        - 1106
+        - 300
+      mouth: *a15
+    regions:
+      face-hiyori: &a16
+        - 901
+        - 31
+        - 471
+        - 315
+      face: *a16
+    character: hiyori
+    finish: none
+  p5-1:
+    src: ./art/p5-1.png
+    anchors: {}
+    regions:
+      face-hiyori:
+        - 1244
+        - 241
+        - 148
+        - 141
+      face-souma:
+        - 817
+        - 125
+        - 241
+        - 208
+    characters:
+      hiyori:
+        anchors:
+          mouth:
+            - 1318
+            - 358
+        regions:
+          face:
+            - 1244
+            - 241
+            - 148
+            - 141
+      souma:
+        anchors:
+          mouth:
+            - 947
+            - 300
+        regions:
+          face:
+            - 817
+            - 125
+            - 241
+            - 208
+    finish: none
+  p5-2:
+    src: ./art/p5-2.png
+    anchors: {}
+    regions:
+      face-gensai:
+        - 346
+        - 403
+        - 253
+        - 336
+      face-childSouma:
+        - 783
+        - 699
+        - 207
+        - 202
+    characters:
+      gensai:
+        anchors:
+          mouth:
+            - 484
+            - 605
+        regions:
+          face:
+            - 346
+            - 403
+            - 253
+            - 336
+      childSouma:
+        anchors:
+          mouth:
+            - 841
+            - 833
+        regions:
+          face:
+            - 783
+            - 699
+            - 207
+            - 202
+    finish: none
+  p5-3:
+    src: ./art/p5-3.png
+    anchors:
+      souma-mouth: &a17
+        - 576
+        - 524
+      mouth: *a17
+    regions:
+      face-souma: &a18
+        - 461
+        - 390
+        - 230
+        - 228
+      face: *a18
+    character: souma
+    finish: none
+  p5-4:
+    src: ./art/p5-4.png
+    finish: none
+  p6-1:
+    src: ./art/p6-1.png
+    anchors: {}
+    regions:
+      face-nagui:
+        - 1039
+        - 579
+        - 1069
+        - 1656
+      face-hiyori:
+        - 540
+        - 2424
+        - 270
+        - 279
+    characters:
+      nagui:
+        anchors:
+          mouth:
+            - 1599
+            - 1716
+        regions:
+          face:
+            - 1039
+            - 579
+            - 1069
+            - 1656
+      hiyori:
+        anchors:
+          mouth:
+            - 700
+            - 2614
+        regions:
+          face:
+            - 540
+            - 2424
+            - 270
+            - 279
+    finish: none
+  p6-2:
+    src: ./art/p6-2.png
+    anchors:
+      hiyori-mouth: &a19
+        - 450
+        - 542
+      mouth: *a19
+    regions:
+      face-hiyori: &a20
+        - 350
+        - 420
+        - 190
+        - 167
+      face: *a20
+    character: hiyori
+    finish: none
+  p6-3:
+    src: ./art/p6-3.png
+    anchors: {}
+    regions:
+      face-hiyori:
+        - 666
+        - 692
+        - 122
+        - 118
+      face-nagui:
+        - 590
+        - 170
+        - 420
+        - 520
+    characters:
+      hiyori:
+        anchors:
+          mouth:
+            - 724
+            - 770
+        regions:
+          face:
+            - 666
+            - 692
+            - 122
+            - 118
+      nagui:
+        anchors:
+          mouth:
+            - 796
+            - 512
+        regions:
+          face:
+            - 590
+            - 170
+            - 420
+            - 520
+    finish: none
+  p7-1:
+    src: ./art/p7-1.png
+    anchors:
+      souma-mouth: &a21
+        - 986
+        - 664
+      mouth: *a21
+    regions:
+      face-souma: &a22
+        - 760
+        - 381
+        - 422
+        - 435
+      face: *a22
+    character: souma
+    finish: none
+  p7-2:
+    src: ./art/p7-2.png
+    finish: none
+  p7-3:
+    src: ./art/p7-3.png
+    anchors:
+      souma-mouth: &a23
+        - 1039
+        - 250
+      mouth: *a23
+    regions:
+      face-souma: &a24
+        - 909
+        - 125
+        - 241
+        - 183
+      face: *a24
+    character: souma
+    finish: none
+  p7-4:
+    src: ./art/p7-4.png
+    finish: none
+  p8-1:
+    src: ./art/p8-1.png
+    anchors:
+      souma-mouth: &a25
+        - 1280
+        - 829
+      mouth: *a25
+    regions:
+      face-souma: &a26
+        - 1050
+        - 461
+        - 486
+        - 484
+      face: *a26
+    character: souma
+    finish: none
+  p8-2:
+    src: ./art/p8-2.png
+    finish: none
+  p8-3:
+    src: ./art/p8-3.png
+    anchors:
+      souma-mouth: &a27
+        - 535
+        - 880
+      mouth: *a27
+    regions:
+      face-souma: &a28
+        - 285
+        - 680
+        - 380
+        - 285
+      face: *a28
+    character: souma
+    finish: none
+  p9-1:
+    src: ./art/p9-1.png
+    anchors:
+      souma-mouth: &a29
+        - 684
+        - 360
+      mouth: *a29
+    regions:
+      face-souma: &a30
+        - 591
+        - 257
+        - 190
+        - 150
+      face: *a30
+    character: souma
+    finish: none
+  p9-2:
+    src: ./art/p9-2.png
+    anchors:
+      souma-mouth: &a31
+        - 468
+        - 689
+      mouth: *a31
+    regions:
+      face-souma: &a32
+        - 276
+        - 547
+        - 292
+        - 215
+      face: *a32
+    character: souma
+    finish: none
+  p9-3:
+    src: ./art/p9-3.png
+    finish: none
+  p9-4:
+    src: ./art/p9-4.png
+    anchors:
+      hiyori-mouth: &a33
+        - 819
+        - 1044
+      mouth: *a33
+    regions:
+      face-hiyori: &a34
+        - 164
+        - 123
+        - 1393
+        - 1382
+      face: *a34
+    character: hiyori
+    finish: none
+  p10-1:
+    src: ./art/p10-1.png
+    anchors:
+      souma-mouth: &a35
+        - 737
+        - 997
+      mouth: *a35
+    regions:
+      face-souma: &a36
+        - 119
+        - 294
+        - 1200
+        - 944
+      face: *a36
+    character: souma
+    finish: none
+  p10-2:
+    src: ./art/p10-2.png
+    anchors: {}
+    regions:
+      face-gensai:
+        - 440
+        - 164
+        - 249
+        - 340
+      face-childSouma:
+        - 1080
+        - 250
+        - 220
+        - 205
+    characters:
+      gensai:
+        anchors:
+          mouth:
+            - 549
+            - 427
+        regions:
+          face:
+            - 440
+            - 164
+            - 249
+            - 340
+      childSouma:
+        anchors:
+          mouth:
+            - 1170
+            - 415
+        regions:
+          face:
+            - 1080
+            - 250
+            - 220
+            - 205
+    finish: none
+  p10-3:
+    src: ./art/p10-3.png
+    anchors: {}
+    regions:
+      face-gensai:
+        - 1031
+        - 76
+        - 247
+        - 339
+      face-childSouma:
+        - 1422
+        - 420
+        - 171
+        - 143
+    characters:
+      gensai:
+        anchors:
+          mouth:
+            - 1151
+            - 300
+        regions:
+          face:
+            - 1031
+            - 76
+            - 247
+            - 339
+      childSouma:
+        anchors:
+          mouth:
+            - 1480
+            - 520
+        regions:
+          face:
+            - 1422
+            - 420
+            - 171
+            - 143
+    finish: none
+  p10-4:
+    src: ./art/p10-4.png
+    anchors:
+      gensai-mouth: &a37
+        - 920
+        - 1020
+      mouth: *a37
+    regions:
+      face-gensai: &a38
+        - 290
+        - 40
+        - 1370
+        - 1540
+      face: *a38
+    character: gensai
+    finish: none
+  p11-1:
+    src: ./art/p11-1.png
+    anchors:
+      gensai-mouth: &a39
+        - 1728
+        - 645
+      mouth: *a39
+    regions:
+      face-gensai: &a40
+        - 1452
+        - 233
+        - 553
+        - 538
+      face: *a40
+    character: gensai
+    finish: none
+  p11-2:
+    src: ./art/p11-2.png
+    anchors:
+      souma-mouth: &a41
+        - 870
+        - 445
+      mouth: *a41
+    regions:
+      face-souma: &a42
+        - 650
+        - 230
+        - 500
+        - 340
+      face: *a42
+    character: souma
+    finish: none
+  p11-3:
+    src: ./art/p11-3.png
+    finish: none
+  p11-4:
+    src: ./art/p11-4.png
+    anchors:
+      souma-mouth: &a43
+        - 1126
+        - 292
+      mouth: *a43
+    regions:
+      face-souma: &a44
+        - 1024
+        - 154
+        - 205
+        - 184
+      face: *a44
+    character: souma
+    finish: none
+  p12-1:
+    src: ./art/p12-1.png
+    anchors:
+      souma-mouth: &a45
+        - 1229
+        - 851
+      mouth: *a45
+    regions:
+      face-souma: &a46
+        - 998
+        - 559
+        - 538
+        - 438
+      face: *a46
+    character: souma
+    finish: none
+  p12-2:
+    src: ./art/p12-2.png
+    anchors:
+      nagui-mouth: &a47
+        - 876
+        - 480
+      mouth: *a47
+    regions:
+      face-nagui: &a48
+        - 746
+        - 240
+        - 293
+        - 335
+      face: *a48
+    character: nagui
+    finish: none
+  p12-3:
+    src: ./art/p12-3.png
+    finish: none
+  p13-1:
+    src: ./art/p13-1.png
+    anchors:
+      souma-mouth: &a49
+        - 1306
+        - 584
+      mouth: *a49
+    regions:
+      face-souma: &a50
+        - 1203
+        - 413
+        - 205
+        - 219
+      face: *a50
+    character: souma
+    finish: none
+  p13-2:
+    src: ./art/p13-2.png
+    finish: none
+  p13-3:
+    src: ./art/p13-3.png
+    anchors:
+      souma-mouth: &a51
+        - 430
+        - 730
+      mouth: *a51
+    regions:
+      face-souma: &a52
+        - 50
+        - 250
+        - 720
+        - 680
+      face: *a52
+    character: souma
+    finish: none
+  p14-1:
+    src: ./art/p14-1.png
+    finish: none
+  p14-2:
+    src: ./art/p14-2.png
+    finish: none
+  p14-3:
+    src: ./art/p14-3.png
+    finish: none
+  p16-1:
+    src: ./art/p16-1.png
+    anchors:
+      nagui-mouth: &a53
+        - 1367
+        - 1137
+      mouth: *a53
+    regions:
+      face-nagui: &a54
+        - 430
+        - 154
+        - 1475
+        - 1352
+      face: *a54
+    character: nagui
+    finish: none
+  p16-2:
+    src: ./art/p16-2.png
+    anchors: {}
+    regions:
+      face-souma:
+        - 399
+        - 292
+        - 164
+        - 169
+      face-hiyori:
+        - 655
+        - 553
+        - 195
+        - 169
+    characters:
+      souma:
+        anchors:
+          mouth:
+            - 502
+            - 430
+        regions:
+          face:
+            - 399
+            - 292
+            - 164
+            - 169
+      hiyori:
+        anchors:
+          mouth:
+            - 748
+            - 660
+        regions:
+          face:
+            - 655
+            - 553
+            - 195
+            - 169
+    finish: none
+  p16-3:
+    src: ./art/p16-3.png
+    anchors:
+      souma-mouth: &a55
+        - 488
+        - 693
+      mouth: *a55
+    regions:
+      face-souma: &a56
+        - 348
+        - 541
+        - 281
+        - 220
+      face: *a56
+    character: souma
+    finish: none
+  p17-1:
+    src: ./art/p17-1.png
+    anchors: {}
+    regions: {}
+    finish: none
+  p17-2:
+    src: ./art/p17-2.png
+    anchors: {}
+    regions:
+      face-hiyori:
+        - 737
+        - 323
+        - 154
+        - 146
+      face-souma:
+        - 983
+        - 161
+        - 154
+        - 100
+    characters:
+      hiyori:
+        anchors:
+          mouth:
+            - 858
+            - 401
+        regions:
+          face:
+            - 737
+            - 323
+            - 154
+            - 146
+      souma:
+        anchors:
+          mouth:
+            - 1055
+            - 225
+        regions:
+          face:
+            - 983
+            - 161
+            - 154
+            - 100
+    finish: none
+  p17-3:
+    src: ./art/p17-3.png
+    anchors:
+      souma-mouth: &a57
+        - 766
+        - 541
+      mouth: *a57
+    regions:
+      face-souma: &a58
+        - 564
+        - 369
+        - 376
+        - 253
+      face: *a58
+    character: souma
+    finish: none
+  p17-4:
+    src: ./art/p17-4.png
+    finish: none
+  p18-1:
+    src: ./art/p18-1.png
+    finish: none
+  p18-2:
+    src: ./art/p18-2.png
+    anchors:
+      souma-mouth: &a59
+        - 588
+        - 457
+      mouth: *a59
+    regions:
+      face-souma: &a60
+        - 495
+        - 349
+        - 173
+        - 148
+      face: *a60
+    character: souma
+    finish: none
+  p18-3:
+    src: ./art/p18-3.png
+    anchors: {}
+    regions:
+      face-mob1:
+        - 826
+        - 490
+        - 92
+        - 91
+      face-mob2:
+        - 699
+        - 514
+        - 96
+        - 88
+    characters:
+      mob1:
+        anchors:
+          mouth:
+            - 838
+            - 550
+        regions:
+          face:
+            - 826
+            - 490
+            - 92
+            - 91
+      mob2:
+        anchors:
+          mouth:
+            - 714
+            - 567
+        regions:
+          face:
+            - 699
+            - 514
+            - 96
+            - 88
+    finish: none
+  p18-4:
+    src: ./art/p18-4.png
+    anchors:
+      teacher-mouth: &a61
+        - 896
+        - 333
+      mouth: *a61
+    regions:
+      face-teacher: &a62
+        - 788
+        - 50
+        - 305
+        - 324
+      face: *a62
+    character: teacher
+    finish: none
+  p19-1:
+    src: ./art/p19-1.png
+    anchors:
+      souma-mouth: &a63
+        - 672
+        - 495
+      mouth: *a63
+    regions:
+      face-souma: &a64
+        - 511
+        - 323
+        - 309
+        - 242
+      face: *a64
+    character: souma
+    finish: none
+  p19-2:
+    src: ./art/p19-2.png
+    anchors:
+      souma-mouth: &a65
+        - 444
+        - 426
+      mouth: *a65
+    regions:
+      face-souma: &a66
+        - 376
+        - 276
+        - 282
+        - 207
+      face: *a66
+    character: souma
+    finish: none
+  p19-3:
+    src: ./art/p19-3.png
+    anchors:
+      hiyori-mouth: &a67
+        - 884
+        - 315
+      mouth: *a67
+    regions:
+      face-hiyori: &a68
+        - 771
+        - 170
+        - 230
+        - 200
+      face: *a68
+    character: hiyori
+    finish: none
+  p19-4:
+    src: ./art/p19-4.png
+    finish: none
+  p19-5:
+    src: ./art/p19-5.png
+    anchors:
+      hiyori-mouth: &a69
+        - 613
+        - 425
+      mouth: *a69
+    regions:
+      face-hiyori: &a70
+        - 465
+        - 252
+        - 306
+        - 268
+      face: *a70
+    character: hiyori
+    finish: none
+  p20-1:
+    src: ./art/p20-1.png
+    anchors:
+      hiyori-mouth: &a71
+        - 645
+        - 369
+      mouth: *a71
+    regions:
+      face-hiyori: &a72
+        - 538
+        - 253
+        - 215
+        - 173
+      face: *a72
+    character: hiyori
+    finish: none
+  p20-2:
+    src: ./art/p20-2.png
+    anchors:
+      hiyori-mouth: &a73
+        - 642
+        - 553
+      mouth: *a73
+    regions:
+      face-hiyori: &a74
+        - 436
+        - 273
+        - 515
+        - 398
+      face: *a74
+    character: hiyori
+    finish: none
+  p20-3:
+    src: ./art/p20-3.png
+    anchors:
+      souma-mouth: &a75
+        - 824
+        - 532
+      mouth: *a75
+    regions:
+      face-souma: &a76
+        - 591
+        - 208
+        - 538
+        - 541
+      face: *a76
+    character: souma
+    finish: none
+  p20-4:
+    src: ./art/p20-4.png
+    anchors: {}
+    regions:
+      face-souma:
+        - 966
+        - 359
+        - 103
+        - 132
+      face-hiyori:
+        - 1168
+        - 463
+        - 81
+        - 114
+    characters:
+      souma:
+        anchors:
+          mouth:
+            - 1040
+            - 446
+        regions:
+          face:
+            - 966
+            - 359
+            - 103
+            - 132
+      hiyori:
+        anchors:
+          mouth:
+            - 1183
+            - 532
+        regions:
+          face:
+            - 1168
+            - 463
+            - 81
+            - 114
+    finish: none
+pages:
+  - id: p17
+    layout:
+      template: impact-diagonal
+      area:
+        - 16mm
+        - 18.5mm
+        - 150mm
+        - 146mm
+      params:
+        angle: -1
+        ratio: 0.67
+        bleed: false
+    panels:
+      - id: p17-1
+        layers:
+          - image: p17-1
+            focus:
+              - 0.5
+              - 0.5
+            id: art-p17-1
+            size:
+              - 100%
+              - 100%
+            at:
+              - 50%
+              - 50%
+            fit: cover
+          - id: p17-1-sound-1
+            sfx: パアアンッ
+            at:
+              - 83%
+              - 48%
+            writing: vertical
+            rotate: -12deg
+            clip: panel
+        order: 1
+        border:
+          width: 0.7mm
+      - id: p17-2
+        layers:
+          - image: p17-2
+            focus:
+              - 0.5
+              - 0
+            id: art-p17-2
+            size:
+              - 100%
+              - 100%
+            at:
+              - 50%
+              - 50%
+            fit: cover
+          - id: p17-2-dialogue-1
+            balloon: ……ソウマ……
+            at:
+              - 83%
+              - 39%
+            as: whisper
+            who: hiyori
+            stroke:
+              width: 0.2mm
+            fontSize: 17Q
+        order: 2
+        border:
+          width: 0.4mm
+      - id: p17-3
+        layers:
+          - image: p17-3
+            focus:
+              - 0.5
+              - 0.5
+            id: art-p17-3
+            size:
+              - 100%
+              - 100%
+            at:
+              - 50%
+              - 50%
+            fit: cover
+          - id: p17-3-dialogue-1
+            balloon: おう
+            as: say
+            who: souma
+            stroke:
+              width: 0.22mm
+        order: 3
+        border:
+          width: 0.4mm
+        overlay: true
+        coords: page
+        box:
+          - 92.25mm
+          - 177.53mm
+          - 73.75mm
+          - 60.97mm
+      - id: p17-4
+        layers:
+          - image: p17-4
+            focus:
+              - 0.5
+              - 0.5
+            id: art-p17-4
+            size:
+              - 100%
+              - 100%
+            at:
+              - 50%
+              - 50%
+            fit: cover
+          - id: p17-4-dialogue-1
+            balloon: |-
+              その夜——
+              筆坂ソウマの
+              名前は　世界から消えた
+            as: narration
+            attach: top-right
+          - text: 筆坂颯真
+            at:
+              - 44%
+              - 60%
+            fontSize: 3.5mm
+            writing: horizontal
+            font: calligraphy
+            color: "#aaa"
+            outline: none
+        order: 4
+        border:
+          width: 0.4mm
+        overlay: true
+        coords: page
+        box:
+          - 16mm
+          - 177.53mm
+          - 73.75mm
+          - 60.97mm
+    finish: none
+fonts:
+  brush: catalog:yuji-boku
+  calligraphy: catalog:yuji-syuku
+  antique: catalog:zen-antique
+  gothic: catalog:noto-sans-jp@600
+  dialogue:
+    compose:
+      - font: antique
+        ranges:
+          - kana
+          - punct
+        scale: 1.04
+      - font: gothic
+    fallback:
+      - gothic
+  thought: dialogue
+  whisper: dialogue
+  shout: catalog:zen-kaku-gothic-new@900
+  narration: catalog:shippori-mincho@500

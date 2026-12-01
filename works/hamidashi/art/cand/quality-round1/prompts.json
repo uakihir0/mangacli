@@ -1,0 +1,45 @@
+{
+  "style": "Black and white Weekly Shonen Jump one-shot quality, top pro artist, clean confident G-pen lineart, crisp black fills, screentone, dynamic camera, no text, no letters, no speech bubbles, no sound effects, no borders, no frames, no white boxes.",
+  "model": "qwen_image_2512_lightning",
+  "editModel": "qwen_image_edit_2511_lightning_8bit",
+  "steps": 4,
+  "guidance": 1,
+  "panels": [
+    {
+      "id": "p11-2",
+      "w": 1536,
+      "h": 1024,
+      "context": [
+        "../../../chars/souma.png"
+      ],
+      "prompt": "The SAME boy from the reference, with spiky black hair, long-tailed white headband, ink smudge on cheek, open black gakuran over white T-shirt. Close waist-up view on the moonlit residential street. His shocked face is at upper LEFT, both forearms and hands fully visible below his face. His LEFT palm opens upward at bottom left. Tiny black ink beads stream OUT of that palm into the wooden shaft of ONE giant calligraphy brush gripped by his RIGHT hand at lower center. Exactly two anatomically connected arms, one brush, no strangers hands. He looks down at the ink transfer, brows tense, not smiling. Rightmost quarter is uncluttered continuous dark sky for later lettering. No brush across his back. Single scene, no character-sheet layout, no words or balloons."
+    },
+    {
+      "id": "p12-2",
+      "w": 1536,
+      "h": 1024,
+      "context": [
+        "../../../chars/nagui.png"
+      ],
+      "prompt": "The SAME Nagui ink yokai from the reference: shapeless hunched glossy dripping black ink body, exactly ONE huge ROUND WHITE EYE, wide gaping jagged mouth, no horns, no legs or clothing. Six long ink tendrils lash toward the camera, enormous pointed tips in foreground. Main body at distant center-left behind its tendrils. Moonlit Japanese residential street, low tiled houses, overhead wires, dark sky edge to edge. White paper scraps swirl around its silhouette. Preserve its single round eye and amorphous body identity; dynamic low camera, not a character sheet. Single scene, no text, no balloons, no frames."
+    },
+    {
+      "id": "p16-1",
+      "w": 1536,
+      "h": 1024,
+      "context": [
+        "../../../chars/nagui.png"
+      ],
+      "prompt": "The SAME Nagui ink yokai from the reference, ONE huge ROUND WHITE EYE, enormous gaping jagged mouth, amorphous hunched glossy black ink body with dripping tendrils and swirling white paper scraps. A broad diagonal WHITE GAP tears through its torso: two torn halves recoil left and right, jagged dripping edges, black droplets flying. Its sole round white eye and mouth remain visible on the LEFT half, distorted in pain. No horns, no muscular humanoid arms or legs. Moonlit narrow Japanese residential street and low tiled houses along bottom; continuous dark sky. Upper RIGHT quarter remains dark uncluttered sky for a later scream balloon. Dynamic action, not a character sheet. No text, no frames, no balloons."
+    },
+    {
+      "id": "p14-2",
+      "w": 1280,
+      "h": 1280,
+      "context": [
+        "../../../chars/nagui.png"
+      ],
+      "prompt": "Extreme macro shot: ONE enormous ROUND WHITE EYE of the SAME glossy black ink yokai, filling 75 percent of a square panel. A single jagged branching crack cuts across the white eye like broken porcelain. Thick glossy black ink surrounds the eye and drips downward. No human iris, no pupil, no second eye, no mouth, no full monster, no street. Eye centered, bold crisp G-pen lineart and solid black fills, intricate clean crack detail. One seamless square illustration, no borders, no captions, no letters."
+    }
+  ]
+}

@@ -1,0 +1,702 @@
+[
+  {
+    "id": "p1-1",
+    "page": 1,
+    "number": 1,
+    "chars": [
+      "souma",
+      "nagui"
+    ],
+    "direction": "Night. Souma stands on top of a rooftop water tank, seen from a low angle, giant calligraphy brush raised high over his head with both hands, headband tails flying; behind him the gigantic ink monster Nagui looms over a sleeping Japanese town under a huge full moon; the upper third is night sky with the moon (title goes there).",
+    "flashback": false
+  },
+  {
+    "id": "p2-1",
+    "page": 2,
+    "number": 1,
+    "chars": [
+      "teacher"
+    ],
+    "direction": "Wide establishing shot of a traditional high-school calligraphy classroom: tatami-like floor, rows of students kneeling at low desks writing on long white paper with brushes, sliding windows with morning light on the right side, upper right is a plain wall.",
+    "flashback": false
+  },
+  {
+    "id": "p2-2",
+    "page": 2,
+    "number": 2,
+    "chars": [
+      "teacher"
+    ],
+    "direction": "The strict teacher (middle-aged woman, glasses, hair in a tight bun) holds up a long sheet of calligraphy paper toward the reader; the paper is covered by one huge wild abstract black ink splash that runs off all four edges of the paper (no readable letters); her face is furious, vein on forehead.",
+    "flashback": false
+  },
+  {
+    "id": "p2-3",
+    "page": 2,
+    "number": 3,
+    "chars": [
+      "souma"
+    ],
+    "direction": "Souma kneeling at his desk, scratching the back of his head with a sheepish toothy grin, ink smudges on his cheek and hands, his own brush in the other hand.",
+    "flashback": false
+  },
+  {
+    "id": "p2-4",
+    "page": 2,
+    "number": 4,
+    "chars": [],
+    "direction": "Several classmates in uniforms at their desks laughing and whispering behind their hands, looking toward the right.",
+    "flashback": false
+  },
+  {
+    "id": "p3-1",
+    "page": 3,
+    "number": 1,
+    "chars": [
+      "hiyori"
+    ],
+    "direction": "Hiyori kneeling at the next desk, leaning toward the reader's right with a teasing smile, brush in hand.",
+    "flashback": false
+  },
+  {
+    "id": "p3-2",
+    "page": 3,
+    "number": 2,
+    "chars": [
+      "souma"
+    ],
+    "direction": "Souma pouting, arms crossed, looking away.",
+    "flashback": false
+  },
+  {
+    "id": "p3-3",
+    "page": 3,
+    "number": 3,
+    "chars": [
+      "hiyori"
+    ],
+    "direction": "Hiyori smiling gently, writing the small signature at the bottom left corner of her finished calligraphy sheet, carefully.",
+    "flashback": false
+  },
+  {
+    "id": "p3-4",
+    "page": 3,
+    "number": 4,
+    "chars": [
+      "souma"
+    ],
+    "direction": "Souma glancing at a giant brush wrapped in cloth leaning on the wall next to him, serious profile.",
+    "flashback": false
+  },
+  {
+    "id": "p3-5",
+    "page": 3,
+    "number": 5,
+    "chars": [
+      "hiyori"
+    ],
+    "direction": "Extreme close-up on the bottom corner of Hiyori's calligraphy sheet: the small fresh ink signature is peeling off the paper and drifting upward like thin black smoke threads. Nobody notices.",
+    "flashback": false
+  },
+  {
+    "id": "p4-1",
+    "page": 4,
+    "number": 1,
+    "chars": [
+      "souma",
+      "hiyori"
+    ],
+    "direction": "Sunset. Souma and Hiyori walk home side by side along a riverside street with telephone poles, long shadows; the sky on the right.",
+    "flashback": false
+  },
+  {
+    "id": "p4-2",
+    "page": 4,
+    "number": 2,
+    "chars": [
+      "hiyori"
+    ],
+    "direction": "Hiyori points at a paper poster taped on a telephone pole; the poster has a photo of a student but the name area is completely blank white.",
+    "flashback": false
+  },
+  {
+    "id": "p4-3",
+    "page": 4,
+    "number": 3,
+    "chars": [
+      "souma"
+    ],
+    "direction": "Souma frowning at the poster, hands in pockets.",
+    "flashback": false
+  },
+  {
+    "id": "p4-4",
+    "page": 4,
+    "number": 4,
+    "chars": [
+      "hiyori"
+    ],
+    "direction": "Hiyori hugging her school bag, uneasy expression, looking down.",
+    "flashback": false
+  },
+  {
+    "id": "p5-1",
+    "page": 5,
+    "number": 1,
+    "chars": [
+      "souma",
+      "hiyori"
+    ],
+    "direction": "An old closed calligraphy shop with the metal shutter pulled down, wooden eaves, an old blank wooden signboard; Souma stands still in front of it, Hiyori a step behind.",
+    "flashback": false
+  },
+  {
+    "id": "p5-2",
+    "page": 5,
+    "number": 2,
+    "chars": [
+      "gensai",
+      "childSouma"
+    ],
+    "direction": "Flashback, soft: Gensai kneeling and smiling warmly at a 7-year-old Souma (same spiky hair, no headband), both holding brushes, inside the shop.",
+    "flashback": true
+  },
+  {
+    "id": "p5-3",
+    "page": 5,
+    "number": 3,
+    "chars": [
+      "souma"
+    ],
+    "direction": "Souma clenching his fist, eyes shadowed, looking down.",
+    "flashback": false
+  },
+  {
+    "id": "p5-4",
+    "page": 5,
+    "number": 4,
+    "chars": [
+      "hiyori",
+      "nagui"
+    ],
+    "direction": "Dusk alley. Hiyori in the foreground turning to call Souma; behind her feet, from a drain grate, a glossy black ink tendril creeps silently toward her ankle.",
+    "flashback": false
+  },
+  {
+    "id": "p6-1",
+    "page": 6,
+    "number": 1,
+    "chars": [
+      "nagui",
+      "hiyori"
+    ],
+    "direction": "Night street. The gigantic ink monster Nagui erupts from the asphalt, towering over the houses, one huge white eye, enormous jagged mouth, ink splashing everywhere; tiny Hiyori at the bottom.",
+    "flashback": false
+  },
+  {
+    "id": "p6-2",
+    "page": 6,
+    "number": 2,
+    "chars": [
+      "hiyori"
+    ],
+    "direction": "Hiyori falling backward onto the ground in terror, bag flying.",
+    "flashback": false
+  },
+  {
+    "id": "p6-3",
+    "page": 6,
+    "number": 3,
+    "chars": [
+      "hiyori",
+      "nagui"
+    ],
+    "direction": "Ink tendrils wrap around Hiyori's arm and waist and lift her; small white paper scraps stream out of her chest toward the monster's mouth.",
+    "flashback": false
+  },
+  {
+    "id": "p7-1",
+    "page": 7,
+    "number": 1,
+    "chars": [
+      "souma"
+    ],
+    "direction": "Souma's shocked face, mouth wide open shouting.",
+    "flashback": false
+  },
+  {
+    "id": "p7-2",
+    "page": 7,
+    "number": 2,
+    "chars": [
+      "souma"
+    ],
+    "direction": "Souma ripping the cloth wrapping off the giant brush on his back, cloth flying in the wind.",
+    "flashback": false
+  },
+  {
+    "id": "p7-3",
+    "page": 7,
+    "number": 3,
+    "chars": [
+      "souma"
+    ],
+    "direction": "Souma sprinting toward the monster, giant brush held low, dynamic angle, speed lines feel.",
+    "flashback": false
+  },
+  {
+    "id": "p7-4",
+    "page": 7,
+    "number": 4,
+    "chars": [
+      "souma"
+    ],
+    "direction": "Souma leaps and swings the giant brush through the air; a thick arc of black ink trails behind the brush tip against the night sky.",
+    "flashback": false
+  },
+  {
+    "id": "p8-1",
+    "page": 8,
+    "number": 1,
+    "chars": [
+      "souma"
+    ],
+    "direction": "Souma in mid-air carefully painting a small neat stroke with the brush, tense careful expression, eyes focused (a small black ink mark floats in front of him).",
+    "flashback": false
+  },
+  {
+    "id": "p8-2",
+    "page": 8,
+    "number": 2,
+    "chars": [
+      "nagui"
+    ],
+    "direction": "The small black ink mark hits the monster's body and splashes harmlessly like water on rock.",
+    "flashback": false
+  },
+  {
+    "id": "p8-3",
+    "page": 8,
+    "number": 3,
+    "chars": [
+      "souma",
+      "nagui"
+    ],
+    "direction": "A huge ink tendril swats Souma sideways, he is blasted out of frame to the left.",
+    "flashback": false
+  },
+  {
+    "id": "p9-1",
+    "page": 9,
+    "number": 1,
+    "chars": [
+      "souma"
+    ],
+    "direction": "Souma crashes into a concrete wall, cracks and debris bursting around him.",
+    "flashback": false
+  },
+  {
+    "id": "p9-2",
+    "page": 9,
+    "number": 2,
+    "chars": [
+      "souma"
+    ],
+    "direction": "Souma slumped on the ground, bleeding lip, gritting teeth, trying to rise.",
+    "flashback": false
+  },
+  {
+    "id": "p9-3",
+    "page": 9,
+    "number": 3,
+    "chars": [
+      "hiyori",
+      "nagui"
+    ],
+    "direction": "Hiyori held high in the tendrils; the outlines of her legs and hands are dissolving into drifting ink particles.",
+    "flashback": false
+  },
+  {
+    "id": "p9-4",
+    "page": 9,
+    "number": 4,
+    "chars": [
+      "hiyori"
+    ],
+    "direction": "Close-up of Hiyori, tears in her eyes, confused lost expression.",
+    "flashback": false
+  },
+  {
+    "id": "p10-1",
+    "page": 10,
+    "number": 1,
+    "chars": [
+      "souma"
+    ],
+    "direction": "Extreme close-up of Souma's eyes widening in horror.",
+    "flashback": false
+  },
+  {
+    "id": "p10-2",
+    "page": 10,
+    "number": 2,
+    "chars": [
+      "gensai",
+      "childSouma"
+    ],
+    "direction": "Flashback wide: inside the shop, Gensai paints one gigantic wild character on an enormous sheet of paper spread over the whole floor, ink splashing beyond the paper's edges onto the floor; child Souma watches with sparkling eyes.",
+    "flashback": true
+  },
+  {
+    "id": "p10-3",
+    "page": 10,
+    "number": 3,
+    "chars": [
+      "gensai",
+      "childSouma"
+    ],
+    "direction": "Gensai rests his big hand on child Souma's head, kind serious eyes.",
+    "flashback": true
+  },
+  {
+    "id": "p10-4",
+    "page": 10,
+    "number": 4,
+    "chars": [
+      "gensai"
+    ],
+    "direction": "Close-up of Gensai, serious, glasses glinting.",
+    "flashback": true
+  },
+  {
+    "id": "p11-1",
+    "page": 11,
+    "number": 1,
+    "chars": [
+      "gensai"
+    ],
+    "direction": "Gensai holding out the giant brush toward the viewer with both hands, solemn.",
+    "flashback": true
+  },
+  {
+    "id": "p11-2",
+    "page": 11,
+    "number": 2,
+    "chars": [
+      "souma"
+    ],
+    "direction": "Souma staring at his own open palm; black ink seeps out of his palm and flows into the brush handle.",
+    "flashback": false
+  },
+  {
+    "id": "p11-3",
+    "page": 11,
+    "number": 3,
+    "chars": [
+      "hiyori"
+    ],
+    "direction": "Hiyori, far away in the tendrils, half-faded, looking toward Souma. Silent panel.",
+    "flashback": false
+  },
+  {
+    "id": "p11-4",
+    "page": 11,
+    "number": 4,
+    "chars": [
+      "souma"
+    ],
+    "direction": "Souma standing up, wiping blood from his lip with his thumb, fierce toothy grin, giant brush resting on his shoulder, headband tails flying.",
+    "flashback": false
+  },
+  {
+    "id": "p12-1",
+    "page": 12,
+    "number": 1,
+    "chars": [
+      "souma"
+    ],
+    "direction": "Low angle: Souma charging straight at the viewer, giant brush gripped in both hands, screaming, ink flying off the bristles.",
+    "flashback": false
+  },
+  {
+    "id": "p12-2",
+    "page": 12,
+    "number": 2,
+    "chars": [
+      "nagui"
+    ],
+    "direction": "Dozens of ink tendrils lash out from the monster toward the viewer.",
+    "flashback": false
+  },
+  {
+    "id": "p12-3",
+    "page": 12,
+    "number": 3,
+    "chars": [
+      "souma"
+    ],
+    "direction": "Souma leaps over the tendrils, a long ribbon of ink trailing from the brush.",
+    "flashback": false
+  },
+  {
+    "id": "p13-1",
+    "page": 13,
+    "number": 1,
+    "chars": [
+      "souma",
+      "nagui"
+    ],
+    "direction": "Souma high in the air above the monster, silhouetted against the huge full moon, giant brush raised overhead.",
+    "flashback": false
+  },
+  {
+    "id": "p13-2",
+    "page": 13,
+    "number": 2,
+    "chars": [
+      "souma"
+    ],
+    "direction": "Close-up of the brush tip exploding open, bristles spreading wide, ink bursting out.",
+    "flashback": false
+  },
+  {
+    "id": "p13-3",
+    "page": 13,
+    "number": 3,
+    "chars": [
+      "souma"
+    ],
+    "direction": "Close-up of Souma's face roaring, eyes blazing, ink smudge on cheek.",
+    "flashback": false
+  },
+  {
+    "id": "p14-1",
+    "page": 14,
+    "number": 1,
+    "chars": [
+      "souma",
+      "nagui"
+    ],
+    "direction": "Souma swings the giant brush in a gigantic diagonal arc across the whole night sky; a colossal wave of black ink sweeps through the air and slams into the monster, which recoils; moonlit town below; the right half of the image has a large area of the ink wave and sky where a giant character can be overlaid.",
+    "flashback": false
+  },
+  {
+    "id": "p14-2",
+    "page": 14,
+    "number": 2,
+    "chars": [
+      "nagui"
+    ],
+    "direction": "The monster's single eye cracking.",
+    "flashback": false
+  },
+  {
+    "id": "p14-3",
+    "page": 14,
+    "number": 3,
+    "chars": [
+      "hiyori"
+    ],
+    "direction": "Hiyori's eyes opening slightly, light returning.",
+    "flashback": false
+  },
+  {
+    "id": "p16-1",
+    "page": 16,
+    "number": 1,
+    "chars": [
+      "nagui"
+    ],
+    "direction": "The monster screams, its ink body splitting apart.",
+    "flashback": false
+  },
+  {
+    "id": "p16-2",
+    "page": 16,
+    "number": 2,
+    "chars": [
+      "souma",
+      "hiyori"
+    ],
+    "direction": "Souma catches falling Hiyori in mid-air with one arm, brush in the other hand.",
+    "flashback": false
+  },
+  {
+    "id": "p16-3",
+    "page": 16,
+    "number": 3,
+    "chars": [
+      "souma"
+    ],
+    "direction": "Souma flicks the brush and paints a final stroke; white paper scraps swirl back toward the viewer.",
+    "flashback": false
+  },
+  {
+    "id": "p17-1",
+    "page": 17,
+    "number": 1,
+    "chars": [
+      "nagui"
+    ],
+    "direction": "The monster bursts apart into a storm of black ink droplets and fluttering paper scraps.",
+    "flashback": false
+  },
+  {
+    "id": "p17-2",
+    "page": 17,
+    "number": 2,
+    "chars": [
+      "souma",
+      "hiyori"
+    ],
+    "direction": "Ink rain falling over the quiet street; Souma kneels holding unconscious Hiyori under the moonlight.",
+    "flashback": false
+  },
+  {
+    "id": "p17-3",
+    "page": 17,
+    "number": 3,
+    "chars": [
+      "souma"
+    ],
+    "direction": "Souma smiles softly, exhausted.",
+    "flashback": false
+  },
+  {
+    "id": "p17-4",
+    "page": 17,
+    "number": 4,
+    "chars": [
+      "souma"
+    ],
+    "direction": "Close-up of Souma's student ID card in his hand; the printed name field is fading away into blank white.",
+    "flashback": false
+  },
+  {
+    "id": "p18-1",
+    "page": 18,
+    "number": 1,
+    "chars": [],
+    "direction": "Next morning, bright classroom, students chatting normally.",
+    "flashback": false
+  },
+  {
+    "id": "p18-2",
+    "page": 18,
+    "number": 2,
+    "chars": [
+      "souma"
+    ],
+    "direction": "Souma entering through the sliding door, cheerful wave.",
+    "flashback": false
+  },
+  {
+    "id": "p18-3",
+    "page": 18,
+    "number": 3,
+    "chars": [],
+    "direction": "Two classmates staring blankly at the door.",
+    "flashback": false
+  },
+  {
+    "id": "p18-4",
+    "page": 18,
+    "number": 4,
+    "chars": [
+      "teacher"
+    ],
+    "direction": "The teacher looks at the class roster, puzzled.",
+    "flashback": false
+  },
+  {
+    "id": "p19-1",
+    "page": 19,
+    "number": 1,
+    "chars": [
+      "souma"
+    ],
+    "direction": "Souma smiling bitterly, scratching his cheek, alone at the back of the room.",
+    "flashback": false
+  },
+  {
+    "id": "p19-2",
+    "page": 19,
+    "number": 2,
+    "chars": [
+      "souma"
+    ],
+    "direction": "Souma looking out the window at the blue sky.",
+    "flashback": false
+  },
+  {
+    "id": "p19-3",
+    "page": 19,
+    "number": 3,
+    "chars": [
+      "hiyori"
+    ],
+    "direction": "Hiyori at her desk staring at an old practice sheet: a giant messy wild ink character overflowing off the paper's edges (no readable letters). She touches her forehead, puzzled.",
+    "flashback": false
+  },
+  {
+    "id": "p19-4",
+    "page": 19,
+    "number": 4,
+    "chars": [
+      "hiyori"
+    ],
+    "direction": "Close-up of the bottom corner of that practice sheet with a scrawled messy signature area.",
+    "flashback": false
+  },
+  {
+    "id": "p19-5",
+    "page": 19,
+    "number": 5,
+    "chars": [
+      "hiyori"
+    ],
+    "direction": "Hiyori stands up abruptly, chair tipping back, eyes wide with tears.",
+    "flashback": false
+  },
+  {
+    "id": "p20-1",
+    "page": 20,
+    "number": 1,
+    "chars": [
+      "hiyori"
+    ],
+    "direction": "Hiyori turning toward the viewer with a teary smile.",
+    "flashback": false
+  },
+  {
+    "id": "p20-2",
+    "page": 20,
+    "number": 2,
+    "chars": [
+      "hiyori"
+    ],
+    "direction": "Close-up of Hiyori's lips and eyes, warm.",
+    "flashback": false
+  },
+  {
+    "id": "p20-3",
+    "page": 20,
+    "number": 3,
+    "chars": [
+      "souma"
+    ],
+    "direction": "Souma's face, shocked and then breaking into a huge toothy grin with tears.",
+    "flashback": false
+  },
+  {
+    "id": "p20-4",
+    "page": 20,
+    "number": 4,
+    "chars": [
+      "souma",
+      "hiyori"
+    ],
+    "direction": "Final: Souma and Hiyori walking along the riverside in the morning sun, the giant brush on Souma's back, seen from behind, wide sky.",
+    "flashback": false
+  }
+]

@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {dirname,join} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import YAML from 'yaml';
+const root=dirname(fileURLToPath(import.meta.url)),doc=YAML.parse(readFileSync(join(root,'manga.yaml'),'utf8'));
+const balloons=doc.pages.flatMap(p=>p.panels.flatMap(panel=>panel.layers.filter(l=>l.balloon)));
+const speech=balloons.filter(l=>!['narration','monologue','think','shock'].includes(l.as??'say'));
+for(const b of speech)assert(b.who||b.to||b.tail?.to,'Missing speaker: '+b.id);
+for(const b of balloons)if(b.tail&&typeof b.tail==='object'&&!b.tail.offscreen)assert.deepEqual(Object.keys(b.tail),[],'Manual on-screen tail routing: '+b.id);
+const automatic=balloons.filter(b=>b.who&&b.tail!=='none'&&!['narration','monologue','shock','offscreen'].includes(b.as??'say'));
+console.log(`PASS: all ${speech.length} speech balloons have who/to; ${automatic.length} on-screen tails use automatic mouth/face routing without length, angle, width or target overrides.`);
+console.log('Deliberate exceptions: '+balloons.filter(b=>b.tail==='none'||b.tail?.offscreen).map(b=>b.id+' '+JSON.stringify(b.tail)).join('; '));

@@ -1,0 +1,119 @@
+{
+  "style": "REDRAW as a TWO-COLOR BLACK-INK-ON-WHITE-PAPER manga print. Use SHARP BLACK PEN CONTOURS. ALL middle values are UNIFORM VISIBLE ROUND BLACK DOTS ON WHITE, about eight-pixel spacing, flat tones of 20%, 50% or 75% density. The dots must be individually visible at normal viewing size. Broad clothing shadows and monster body use 75% DOT SCREEN, NOT solid black. ONLY small hair, pupils, thin contours and small ink flecks are solid black. Match the dotted print language of image 1 while rebuilding crisp solid-black contour lines and black hair from the identity references. No crosshatching. Image 1 is the composition guide, subsequent images are identity only. Preserve camera, poses, proportions and object positions. One continuous natural scene.",
+  "negative": "airbrush, smooth gradient, digital painting, watercolor, glossy 3D, rendered skin, crosshatching, colored ink, sepia, letters, text, speech balloon, white rectangle, blank box, border, frame, collage, duplicate people, extra limbs",
+  "editModel": "qwen_image_edit_2511_lightning_8bit",
+  "model": "qwen_image_2512_lightning",
+  "steps": 4,
+  "guidance": 1,
+  "panels": [
+    {
+      "id": "p2-2",
+      "w": 1280,
+      "h": 1600,
+      "context": [
+        "p2-2-tone-guide.png",
+        "../../../chars/teacher.png"
+      ],
+      "prompt": "Angry FEMALE teacher, black bun and glasses, centered face at x50% y20%, holds two upper corners of long vertical paper with abstract wild ink stain. Same desks, classroom and shoji. Ceiling is flat LIGHT 20% round DOT TONE, not graded shading. Robe is 65% dotted tone, hair and pupils solid black. The broad ink stain has 75% dotted interior with crisp broken black brush edges. Rightmost third contains only quiet pale wall and window scenery, no people or paper there.",
+      "frameMm": {
+        "w": 73.75,
+        "h": 90.51724137931033
+      },
+      "compositionSha256": "fae70ddc8ec6afe7afcfa300f81c1e3e1710b9aab991edc723c6f51be68847a2"
+    },
+    {
+      "id": "p6-1",
+      "w": 1792,
+      "h": 1664,
+      "context": [
+        "p6-1-tone-guide.png",
+        "../../../chars/nagui-face.png",
+        "../../../chars/hiyori-face.png"
+      ],
+      "prompt": "Exactly the same gigantic round one-eyed dripping creature looming over tiny terrified sailor-uniform Hiyori lower LEFT on the night street. WHITE single eye, white teeth, black pupil. ENTIRE large creature mass is flat 75% dotted screen, with crisp black outer silhouette and smaller black drips, NOT glossy black body. Night sky is uniform 65% dotted screen with the same moon and rooftops. Retain full scale, girl hands, and viewpoint. Upper right has only quiet uninterrupted night scenery.",
+      "frameMm": {
+        "w": 188,
+        "h": 175.61336281
+      },
+      "compositionSha256": "146db22a8922925137ee53f3903e994f0d8614804bbe51348e35f751f8e8bf54"
+    },
+    {
+      "id": "p6-2",
+      "w": 1408,
+      "h": 1280,
+      "context": [
+        "p6-2-tone-guide.png",
+        "../../../chars/hiyori-face.png"
+      ],
+      "prompt": "Same terrified falling-back Hiyori, same complete raised arms and hands, star clip, solid black bob, sailor collar and skirt. Face left of center, eyes wide and mouth open in genuine terror. Skin white, broad skirt and night sky flat dotted tones. Rightmost third has only quiet continuous night-street scenery, no people or limbs. Keep camera and moon and street perspective.",
+      "frameMm": {
+        "w": 78.19190162,
+        "h": 70.29780346000001
+      },
+      "compositionSha256": "475cb3b8f9d5ae67fe9f841f451228ab2c7db4a980a297d80614458b58baaf0c"
+    },
+    {
+      "id": "p6-3",
+      "w": 1536,
+      "h": 1600,
+      "context": [
+        "p6-3-tone-guide.png",
+        "../../../chars/nagui-face.png",
+        "../../../chars/hiyori-face.png"
+      ],
+      "prompt": "Same floating Hiyori centered x49% y45%, raised arms and dangling legs, giant one-eyed creature directly behind. Same positions and perspective. The UPPER RIGHT corner is UNINTERRUPTED DARK DOTTED NIGHT SKY with subtle wires, matching the adjacent sky. Continue scenery seamlessly through that entire corner. ENTIRE monster body flat 75% round dot screen, eye and teeth paper white, pupil black. Girl solid black bob and star clip, white sailor blouse, frightened expression. Lower right x65-100%, y65-100% contains only quiet street wall and road, no hand, face or foot.",
+      "frameMm": {
+        "w": 76.71039051,
+        "h": 78.62171154999999
+      },
+      "compositionSha256": "a70a932e3a274998338f5816cb8477a4263744492256411e23e51e524097ae53"
+    },
+    {
+      "id": "p10-1",
+      "w": 1408,
+      "h": 1344,
+      "context": [
+        "p10-1-tone-guide.png",
+        "../../../chars/souma-face.png"
+      ],
+      "prompt": "Exactly the same frontal close-up of Souma with spiky black hair, white headband, wide shocked eyes, nose, small mouth, chin and ink smudge. Same crop, no torso. White face, crisp black eyebrows and pupils, shadow only as PALE FLAT DOT TONE, not smooth gradient. Light grandfather-memory mood.",
+      "frameMm": {
+        "w": 73.75,
+        "h": 70
+      },
+      "compositionSha256": "fb32d4368fc96b722f8c77224f3dee6fc5c8d620320facbf435d39c0b5461135"
+    },
+    {
+      "id": "p10-2",
+      "w": 1408,
+      "h": 1344,
+      "context": [
+        "p10-2-tone-guide.png",
+        "../../../chars/gensai-face.png",
+        "../../../chars/souma-face.png"
+      ],
+      "prompt": "Exactly TWO people in same memory scene: bald bearded Gensai with round glasses kneels left/center making abstract ink stroke on floor paper with giant brush; small spiky-haired child Souma in white T-shirt watches upper RIGHT. Same camera, scale, brush grip and action. Light flat DOT shadows and white paper, no haze. Lower right contains only quiet light wooden floor, child face and all hands above it. Master dark robe is 65% visible dotted tone. Child hair solid black. No headband on child.",
+      "frameMm": {
+        "w": 73.75,
+        "h": 70
+      },
+      "compositionSha256": "9cd2cde0afd7a76006d97c22074d90a1eaaee9a5e0f82812b76dc9b9781ff402"
+    },
+    {
+      "id": "p10-3",
+      "w": 2048,
+      "h": 1088,
+      "context": [
+        "p10-3-tone-guide.png",
+        "../../../chars/gensai-face.png",
+        "../../../chars/souma-face.png"
+      ],
+      "prompt": "Exactly TWO people in same WIDE 1.95:1 memory: Gensai kneels CENTER, round glasses, bald head, white beard, upright giant brush held in same left-side hand; his other hand rests on child Souma head to RIGHT. Same camera, scale, visible bodies and smiles. Child white T-shirt, spiky black hair, no headband. LEFT third is only light workshop wall, shelves and floor, no faces or meaningful hands there. Robe broad shadow is 65% visible flat dotted tone, pale wall has 15% dotted tone. No gradients.",
+      "frameMm": {
+        "w": 150,
+        "h": 77
+      },
+      "compositionSha256": "f1544049be921e32f01b152046721b4428cbc74c23e1091c3c946cb2ab736610"
+    }
+  ]
+}

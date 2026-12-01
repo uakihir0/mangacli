@@ -1,0 +1,61 @@
+mangacli: 1
+engine: 1
+meta:
+  lang: ja
+page:
+  size: [182mm, 400mm]
+  background: black
+  gutterFill: none
+book:
+  pageNumbers:
+    enabled: false
+fonts:
+  brush: catalog:yuji-boku
+pages:
+  - id: bold-outline
+    background: black
+    gutterFill: none
+    layout:
+      area: trim
+      rows: [[1]]
+    panels:
+      - id: samples
+        border: none
+        background: black
+        layers:
+          - text: plain
+            at: [8%, 17%]
+            color: white
+            writing: horizontal
+            fontSize: 3mm
+          - text: 守
+            id: plain
+            at: [50%, 17%]
+            font: brush
+            fontSize: 62mm
+            writing: vertical
+            outline: 1.2mm white
+          - text: bold
+            at: [8%, 50%]
+            color: white
+            writing: horizontal
+            fontSize: 3mm
+          - text: <b>守</b>
+            id: bold
+            at: [50%, 50%]
+            font: brush
+            fontSize: 62mm
+            writing: vertical
+            outline: 1.2mm white
+          - text: workaround
+            at: [10%, 83%]
+            color: white
+            writing: horizontal
+            fontSize: 3mm
+          - text: <b>守</b>
+            id: workaround
+            at: [50%, 83%]
+            font: brush
+            fontSize: 62mm
+            writing: vertical
+            outline: 2mm white

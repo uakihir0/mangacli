@@ -1,0 +1,281 @@
+{
+  "p1-1": {
+    "workflowId": "wf_durable_workflow_64e492b9-cdf8-4409-ae46-f970df834f7c",
+    "id": "p1-1",
+    "model": "NVIDIA RTX Video Super Resolution",
+    "scale": 3,
+    "source": [
+      1024,
+      1472
+    ]
+  },
+  "p3-5": {
+    "workflowId": "wf_durable_workflow_276473bc-270a-4ea6-9eba-4131bfbeda63",
+    "id": "p3-5",
+    "model": "NVIDIA RTX Video Super Resolution",
+    "scale": 2,
+    "source": [
+      912,
+      794
+    ]
+  },
+  "p6-1": {
+    "workflowId": "wf_durable_workflow_bfb0b543-6419-404e-a45b-8787b53d8068",
+    "id": "p6-1",
+    "model": "NVIDIA RTX Video Super Resolution",
+    "scale": 2,
+    "source": [
+      1280,
+      1216
+    ]
+  },
+  "p7-4": {
+    "workflowId": "wf_durable_workflow_091f94fb-42f6-4b08-99c6-258772240cd1",
+    "id": "p7-4",
+    "model": "NVIDIA RTX Video Super Resolution",
+    "scale": 2,
+    "source": [
+      1664,
+      960
+    ]
+  },
+  "p8-1": {
+    "workflowId": "wf_durable_workflow_f2c98126-7d2e-4dfd-8625-e5b68ef7e573",
+    "id": "p8-1",
+    "model": "NVIDIA RTX Video Super Resolution",
+    "scale": 2,
+    "source": [
+      1280,
+      1152
+    ]
+  },
+  "p10-3": {
+    "workflowId": "wf_durable_workflow_c68a37e9-34c5-4ed9-a155-ea54b6fd6be1",
+    "id": "p10-3",
+    "model": "NVIDIA RTX Video Super Resolution",
+    "scale": 2,
+    "source": [
+      1382,
+      896
+    ]
+  },
+  "p11-1": {
+    "workflowId": "wf_durable_workflow_997ee6cf-1f1d-4155-8a4e-3a3abf11dbb4",
+    "id": "p11-1",
+    "model": "NVIDIA RTX Video Super Resolution",
+    "scale": 2,
+    "source": [
+      1728,
+      896
+    ]
+  },
+  "p11-2": {
+    "method": "Aspect-matched Sogni context-edit regeneration",
+    "candidate": "cand/aspect-round1/p11-2.2.png",
+    "selected": "cand/aspect-round1/p11-2.2.png",
+    "dimensions": [
+      1248,
+      1312
+    ],
+    "mouth": [
+      870,
+      445
+    ],
+    "face": [
+      650,
+      230,
+      500,
+      340
+    ],
+    "sha256": "9c663585d24127fd83d83c95091786a88928c639a333e1d8269ce136b0c3b35e",
+    "original": "aspect-before/p11-2.png"
+  },
+  "p12-1": {
+    "workflowId": "wf_durable_workflow_91f92a19-a691-44a4-98cd-1a87e21bd7db",
+    "id": "p12-1",
+    "model": "NVIDIA RTX Video Super Resolution",
+    "scale": 2,
+    "source": [
+      1280,
+      1216
+    ]
+  },
+  "p12-2": {
+    "workflowId": "wf_durable_workflow_283e1c29-2493-4fc3-b197-3871c76048da",
+    "id": "p12-2",
+    "model": "NVIDIA RTX Video Super Resolution",
+    "scale": 2,
+    "source": [
+      1536,
+      1024
+    ]
+  },
+  "p13-1": {
+    "workflowId": "wf_durable_workflow_552afd49-7ace-4458-bcac-731f85e553c2",
+    "id": "p13-1",
+    "model": "NVIDIA RTX Video Super Resolution",
+    "scale": 2,
+    "source": [
+      1280,
+      1216
+    ]
+  },
+  "p13-3": {
+    "method": "Aspect-matched Sogni context-edit regeneration",
+    "candidate": "cand/aspect-round1/p13-3.2.png",
+    "selected": "cand/aspect-round1/p13-3.2.png",
+    "dimensions": [
+      1536,
+      1216
+    ],
+    "mouth": [
+      430,
+      730
+    ],
+    "face": [
+      50,
+      250,
+      720,
+      680
+    ],
+    "sha256": "c83fbd83134140a7990517a994dfc3bb7051977cfc6d182a12a7bb1a575f28ef",
+    "original": "aspect-before/p13-3.png"
+  },
+  "p14-1": {
+    "workflowId": "wf_durable_workflow_b4545d7b-7f18-4505-8860-6da9cbc5bcd0",
+    "id": "p14-1",
+    "model": "NVIDIA RTX Video Super Resolution",
+    "scale": 4,
+    "source": [
+      1472,
+      1024
+    ]
+  },
+  "p14-2": {
+    "method": "Full-size context-edited regeneration, not crop enlargement",
+    "candidate": "cand/quality-round1/p14-2.1.png",
+    "edgeCrop": [
+      36,
+      36,
+      1204,
+      1204
+    ]
+  },
+  "p16-1": {
+    "workflowId": "wf_durable_workflow_19256e93-93c7-402c-9f44-59f21fee716b",
+    "id": "p16-1",
+    "model": "NVIDIA RTX Video Super Resolution",
+    "scale": 2,
+    "source": [
+      1536,
+      1024
+    ]
+  },
+  "p17-1": {
+    "workflowId": "wf_durable_workflow_4348247f-b703-4e3c-99a2-86c658f4f6fe",
+    "id": "p17-1",
+    "model": "NVIDIA RTX Video Super Resolution",
+    "scale": 2,
+    "source": [
+      1536,
+      960
+    ]
+  },
+  "p20-4": {
+    "workflowId": "wf_durable_workflow_4a948a01-a29d-41e0-860f-97a656bd303b",
+    "id": "p20-4",
+    "model": "NVIDIA RTX Video Super Resolution",
+    "scale": 2,
+    "source": [
+      1728,
+      896
+    ]
+  },
+  "p9-1": {
+    "id": "p9-1",
+    "workflowId": "wf_durable_workflow_3b4d33c1-84c9-480d-aece-8fb334dc4f22",
+    "model": "NVIDIA RTX Video Super Resolution",
+    "scale": 2,
+    "source": [
+      1920,
+      832
+    ],
+    "original": "editor-super-resolved/p9-1-original.png"
+  },
+  "p9-4": {
+    "id": "p9-4",
+    "workflowId": "wf_durable_workflow_875c722f-e21c-42c7-819f-7fd25aa4afdf",
+    "model": "NVIDIA RTX Video Super Resolution",
+    "scale": 2,
+    "source": [
+      2048,
+      768
+    ],
+    "original": "editor-super-resolved/p9-4-original.png"
+  },
+  "p10-4": {
+    "method": "Aspect-matched Sogni context-edit regeneration",
+    "candidate": "cand/aspect-round1/p10-4.1.png",
+    "selected": "cand/aspect-round1/p10-4-selected-vsr.png",
+    "dimensions": [
+      3840,
+      1664
+    ],
+    "mouth": [
+      920,
+      1020
+    ],
+    "face": [
+      290,
+      40,
+      1370,
+      1540
+    ],
+    "sha256": "c58ecc4d7e21709135feb51a61d2411ef3dbe2768e75e8b889867c42622eddb9",
+    "edgeCrop": [
+      0,
+      0,
+      1920,
+      832
+    ],
+    "superResolution": {
+      "workflowId": "wf_durable_workflow_ae307737-d4c3-4c3d-9cae-7753ba161521",
+      "model": "NVIDIA RTX Video Super Resolution",
+      "scale": 2,
+      "source": [
+        1920,
+        832
+      ],
+      "candidate": 1,
+      "edgeCrop": [
+        0,
+        0,
+        1920,
+        832
+      ]
+    },
+    "original": "aspect-before/p10-4.png"
+  },
+  "p8-2": {
+    "id": "p8-2",
+    "workflowId": "wf_durable_workflow_831efc18-4481-453a-bb53-a55333050cec",
+    "model": "NVIDIA RTX Video Super Resolution",
+    "scale": 2,
+    "source": [
+      1216,
+      1280
+    ],
+    "original": "editor-super-resolved/p8-2-original.png"
+  },
+  "p8-3": {
+    "id": "p8-3",
+    "workflowId": "wf_durable_workflow_bc849e73-e4bc-4dec-bd79-2b71bb9d7b07",
+    "model": "NVIDIA RTX Video Super Resolution",
+    "scale": 2,
+    "source": [
+      1216,
+      1280
+    ],
+    "original": "editor-super-resolved/p8-3-original.png"
+  }
+}

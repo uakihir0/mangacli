@@ -1,0 +1,34 @@
+mangacli: 1
+page:
+  size: B5
+  bleed: 3mm
+  color: mono
+  gutter:
+    col: 2.5mm
+    row: 5mm
+assets:
+  p10-4:
+    src: art/aspect-before/p10-4.png
+pages:
+  - id: p10
+    number: false
+    panels:
+      - id: p10-4
+        box:
+          - 16mm
+          - 175.5mm
+          - 150mm
+          - 63mm
+        layers:
+          - image: p10-4
+            focus:
+              - 0.5
+              - 0.5
+            id: art-p10-4
+            size:
+              - 62%
+              - 94%
+            at:
+              - 31%
+              - 52%
+            fit: contain

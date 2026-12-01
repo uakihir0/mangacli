@@ -1,0 +1,7 @@
+{
+  "purpose": "Sogni conditioning ONLY; never install the guide as artwork",
+  "originalSha256": "daf3d339414309b8ad17843d466fa4d6dc7b98d67eefe3ec852467887ef5f48f",
+  "guideSha256": "7bb60928ef8d922b464ba5031497d9bd9df6f284de69f1832f54acf0d09e5af2",
+  "changes": "Hand-defined sky-only dense-ink mask excluding moon/monster/figure; three isolated floating-symbol patches in monster ink. Sogni must redraw final continuous artwork.",
+  "candidate4Rejection": "Five-point scatter removed, but sky becomes coarser checkerboard and garbled lower-right text appears; not installed."
+}
