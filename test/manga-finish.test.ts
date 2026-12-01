@@ -1030,6 +1030,30 @@ describe("manga finish filter", () => {
     expect(black / count).toBeLessThan(0.7);
   });
 
+  it("does not extend outline ink along the edge of a soft tone band", async () => {
+    const width = 110;
+    const height = 90;
+    const data = new Uint8Array(width * height * 4);
+    for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
+      const offset = y - 45 - Math.sin(0.55 * (x - 55));
+      const shade = Math.floor(151 + 0.35 * offset + (offset > 0 ? 15 : 0));
+      const i = (y * width + x) * 4;
+      data[i] = data[i + 1] = data[i + 2] = shade;
+      data[i + 3] = 255;
+    }
+    const filter: ImageFilter = { name: "manga", args: [], opts: { paperCutoff: 0.15, lpi: 60 } };
+    const tone = await applyFilters({ data, width, height }, [filter], 0.05);
+    for (let y = 31; y <= 59; y++) {
+      const i = (y * width + 19) * 4;
+      data[i] = data[i + 1] = data[i + 2] = 85;
+    }
+    const withOutline = await applyFilters({ data, width, height }, [filter], 0.05);
+    for (let y = 44; y <= 46; y++) for (let x = 25; x <= 27; x++) {
+      const i = (y * width + x) * 4;
+      expect(withOutline.data[i], `tone band at (${x}, ${y})`).toBe(tone.data[i]);
+    }
+  });
+
   it("uses one monotonic beta gradient across interiors split by a one-pixel rim", async () => {
     const width = 160;
     const height = 200;

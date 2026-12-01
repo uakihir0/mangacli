@@ -771,7 +771,7 @@ function softInkIslands(lines: Uint8Array, large: Uint8Array, sourceSoft: Float3
   for (let i = 0; i < n; i++) if (comp[i] >= 0 && remove[comp[i]]) out[i] = 1;
 }
 
-function promoteThinFeatures(lum: Float32Array, closing: Float32Array, large: Uint8Array, seeds: Uint8Array, softRamp: Uint8Array, w: number, h: number, mmPerPx: number, line: number): Uint8Array {
+function promoteThinFeatures(lum: Float32Array, closing: Float32Array, large: Uint8Array, seeds: Uint8Array, softRamp: Uint8Array, w: number, h: number, mmPerPx: number, line: number, radius: number): Uint8Array {
   const n = w * h;
   const eligible = new Uint8Array(n);
   for (let i = 0; i < n; i++) if (!large[i] && lum[i] >= line && lum[i] < 0.6) eligible[i] = 1;
@@ -788,6 +788,19 @@ function promoteThinFeatures(lum: Float32Array, closing: Float32Array, large: Ui
   const distance = distanceSquared(outside, w, h);
   const maxLineWidth = Math.ceil(0.22 / mmPerPx) + 2;
   const maxRadiusSquared = ((maxLineWidth + 1) / 2) ** 2;
+  const minContrast = 0.025;
+  const hasDarkTrough = (i: number, x: number, y: number) => {
+    const shoulder = lum[i] + minContrast;
+    const horizontal = x >= radius && x + radius < w;
+    const vertical = y >= radius && y + radius < h;
+    const pitch = radius * w;
+    return (horizontal && lum[i - radius] >= shoulder && lum[i + radius] >= shoulder) ||
+      (vertical && lum[i - pitch] >= shoulder && lum[i + pitch] >= shoulder) ||
+      (horizontal && vertical && (
+        (lum[i - pitch - radius] >= shoulder && lum[i + pitch + radius] >= shoulder) ||
+        (lum[i - pitch + radius] >= shoulder && lum[i + pitch - radius] >= shoulder)
+      ));
+  };
   const visited = new Uint8Array(n);
   const stack = new Int32Array(n);
   const promoted = new Uint8Array(n);
@@ -808,7 +821,7 @@ function promoteThinFeatures(lum: Float32Array, closing: Float32Array, large: Ui
         if (xx < 0 || yy < 0 || xx >= w || yy >= h) continue;
         const ni = yy * w + xx;
         if (!eligible[ni] || visited[ni] || distance[ni] > maxRadiusSquared) continue;
-        if (softRamp[ni] && closing[ni] - lum[ni] < 0.025) continue;
+        if (softRamp[ni] && (closing[ni] - lum[ni] < minContrast || !hasDarkTrough(ni, xx, yy))) continue;
         visited[ni] = 1;
         promoted[ni] = 1;
         stack[top++] = ni;
@@ -1569,7 +1582,7 @@ function mangaFilter(data: Uint8Array, w: number, h: number, mmPerPx: number, f:
       if (local <= line + 0.15) strokes[i] = 1;
     }
   }
-  const thinPromotion = promoteThinFeatures(lum01, closing, large, promotedInk, softRamp, w, h, mmPerPx, line);
+  const thinPromotion = promoteThinFeatures(lum01, closing, large, promotedInk, softRamp, w, h, mmPerPx, line, tophatRadius);
   for (let i = 0; i < n; i++) if (thinPromotion[i]) {
     promotedInk[i] = 1;
     sharpInk[i] = 1;
