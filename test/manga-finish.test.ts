@@ -408,17 +408,21 @@ describe("manga finish filter", () => {
   });
 
   it("preserves the full quarter-millimetre rim of a hard black-to-white background edge", async () => {
-    const px = sourcePixels();
-    for (let i = 0; i < px.data.length; i += 4) {
-      const shade = i < px.width * 40 * 4 ? 0 : 255;
-      px.data[i] = px.data[i + 1] = px.data[i + 2] = shade;
+    const width = 240;
+    const height = 240;
+    const data = new Uint8Array(width * height * 4);
+    for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
+      const shade = y < 200 ? 0 : 255;
+      const i = (y * width + x) * 4;
+      data[i] = data[i + 1] = data[i + 2] = shade;
+      data[i + 3] = 255;
     }
-    const out = await applyFilters(px, [{ name: "manga", args: [], opts: { lpi: 60 } }], 0.05);
-    const rimStart = 35 * px.width;
-    const rimEnd = 40 * px.width;
+    const out = await applyFilters({ data, width, height }, [{ name: "manga", args: [], opts: { lpi: 60 } }], 0.05);
+    const rimStart = 195 * width;
+    const rimEnd = 200 * width;
     const ink = out.data.filter((_, i) => i % 4 === 0);
     expect(ink.slice(rimStart, rimEnd).every((v) => v === 0)).toBe(true);
-    expect(ink.slice(30 * px.width, rimStart)).toContain(255);
+    expect(ink.slice(190 * width, rimStart)).toContain(255);
     expect(ink.slice(rimEnd).every((v) => v === 255)).toBe(true);
   });
 
