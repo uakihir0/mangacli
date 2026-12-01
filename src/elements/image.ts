@@ -1,6 +1,7 @@
 // Image elements (spec 5.5).
 import { FILTER_NAMES, parseFilter } from "../render/filters.js";
 import type { ImageFilter } from "../render/ir.js";
+import { MangaRegionTones } from "../schema/schema.js";
 import { type AssetInfo, resolveAssetBlend } from "../render/assets.js";
 import { isObj } from "../load/normalize.js";
 import { parseColor } from "../core/color.js";
@@ -186,6 +187,22 @@ export async function layoutImage(el: RElement, ctx: ElemCtx, defaultBox: Rect, 
     if (ff) parsedFilters.push(ff);
     else ctx.bag.error("SCHEMA_ENUM", `unknown image finish ${JSON.stringify(finishValue)}`, { path: [...el.path, "finish"] });
   }
+  const mergedRegions = p.regions ? { ...info?.regions, ...(p.regions as Record<string, [number, number, number, number]>) } : info?.regions;
+  for (const pf of parsedFilters) {
+    if (pf.name !== "manga" || pf.opts?.regionTones === undefined) continue;
+    const parsed = MangaRegionTones.safeParse(pf.opts.regionTones);
+    if (!parsed.success) {
+      for (const iss of parsed.error.issues.slice(0, 5)) {
+        ctx.bag.error("SCHEMA_TYPE", `finish.regionTones${iss.path.length ? `.${iss.path.join(".")}` : ""}: ${iss.message}`, { path: [...el.path, "finish", "regionTones", ...(iss.path as (string | number)[])], elementId: el.id });
+      }
+      continue;
+    }
+    parsed.data.forEach((entry, idx) => {
+      if (typeof entry.region === "string" && (!mergedRegions || !(entry.region in mergedRegions))) {
+        ctx.bag.warn("FINISH_UNKNOWN_REGION", `unknown finish region "${entry.region}" on asset "${info?.key ?? src ?? el.id}"`, { path: [...el.path, "finish", "regionTones", idx, "region"], elementId: el.id });
+      }
+    });
+  }
   const img: Node = {
     kind: "image",
     assetKey: info!.key,
@@ -196,6 +213,7 @@ export async function layoutImage(el: RElement, ctx: ElemCtx, defaultBox: Rect, 
     lineart: info!.kind === "lineart",
     monoLpi: info!.kind === "photo" ? 65 : 60,
     filters: parsedFilters,
+    ...(p.regions ? { regions: mergedRegions } : {}),
     tag: tag(el, role),
   };
   const outline = Array.isArray(p.outline) ? (p.outline as Obj[]) : [];

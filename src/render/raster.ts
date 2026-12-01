@@ -895,7 +895,7 @@ export class RasterBackend {
       n.sourceRect,
     );
     if (!pix0) return;
-    const filterImage = { sourceRect: n.sourceRect, regions: dev.opts.assets.get(n.assetKey)?.regions };
+    const filterImage = { sourceRect: n.sourceRect, regions: n.regions ?? dev.opts.assets.get(n.assetKey)?.regions };
     const filterMmPerPx = n.dest.w / pix0.width;
     const renderFilters = manga ? mangaOutputFilters(outputFilters, filterMmPerPx) : outputFilters;
     const pix = renderFilters.length ? await applyFilters(pix0, renderFilters, filterMmPerPx, filterImage) : pix0;

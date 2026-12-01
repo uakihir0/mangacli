@@ -908,6 +908,146 @@ function regionMask(entries: unknown, image: MangaFilterContext | undefined, w: 
   return mask;
 }
 
+interface RegionToneMap {
+  mask: Uint8Array;
+  density: Float32Array;
+  isGradient: Uint8Array;
+  hasGradient: boolean;
+}
+
+function regionToneMap(entries: unknown, image: MangaFilterContext | undefined, w: number, h: number): RegionToneMap | null {
+  if (!Array.isArray(entries) || !entries.length) return null;
+  const n = w * h;
+  const mask = new Uint8Array(n);
+  const density = new Float32Array(n);
+  const isGradient = new Uint8Array(n);
+  let hasAny = false;
+  let hasGradient = false;
+  const source = image?.sourceRect;
+  const sx = source ? w / Math.max(1e-9, source.w) : 1;
+  const sy = source ? h / Math.max(1e-9, source.h) : 1;
+  const ox = source?.x ?? 0;
+  const oy = source?.y ?? 0;
+  for (const item of entries) {
+    if (!item || typeof item !== "object") continue;
+    const rec = item as Record<string, unknown>;
+    const rawTone = rec.tone;
+    let flat = true;
+    let from = 0;
+    let to = 0;
+    let dx = 0;
+    let dy = 1;
+    if (typeof rawTone === "number") {
+      if (!Number.isFinite(rawTone)) continue;
+      from = to = clamp01(rawTone);
+    } else if (rawTone === "gradient") {
+      flat = false;
+      from = 0.8;
+      to = 0.4;
+      dx = 0;
+      dy = 1;
+    } else if (rawTone && typeof rawTone === "object") {
+      const g = rawTone as Record<string, unknown>;
+      const f = Number(g.from);
+      const t = Number(g.to);
+      if (!Number.isFinite(f) || !Number.isFinite(t)) continue;
+      from = clamp01(f);
+      to = clamp01(t);
+      const rad = parseAngle((g.angle ?? "180deg") as string | number);
+      if (!Number.isFinite(rad)) continue;
+      dx = Math.sin(rad);
+      dy = -Math.cos(rad);
+      flat = Math.abs(from - to) < 1e-6;
+    } else {
+      continue;
+    }
+    const rawRegion = rec.region;
+    const geom = typeof rawRegion === "string" ? image?.regions?.[rawRegion] : rawRegion;
+    if (!Array.isArray(geom)) continue;
+    const assign = (px: number, py: number, minProj: number, spanProj: number) => {
+      const i = py * w + px;
+      mask[i] = 1;
+      hasAny = true;
+      if (flat) {
+        density[i] = from;
+        isGradient[i] = 0;
+      } else {
+        const srcX = ox + (px + 0.5) / sx;
+        const srcY = oy + (py + 0.5) / sy;
+        const t = spanProj > 1e-9 ? clamp01((srcX * dx + srcY * dy - minProj) / spanProj) : 0.5;
+        density[i] = from + (to - from) * t;
+        isGradient[i] = 1;
+        hasGradient = true;
+      }
+    };
+    if (geom.length >= 4 && !Array.isArray(geom[0])) {
+      const [x, y, width, height] = geom.slice(0, 4).map(Number);
+      if (![x, y, width, height].every(Number.isFinite) || width <= 0 || height <= 0) continue;
+      const corners: [number, number][] = [[x, y], [x + width, y], [x + width, y + height], [x, y + height]];
+      let minProj = Infinity;
+      let maxProj = -Infinity;
+      for (const [cx, cy] of corners) {
+        const p = cx * dx + cy * dy;
+        if (p < minProj) minProj = p;
+        if (p > maxProj) maxProj = p;
+      }
+      const spanProj = maxProj - minProj;
+      const x0 = (x - ox) * sx;
+      const y0 = (y - oy) * sy;
+      const x1 = x0 + width * sx;
+      const y1 = y0 + height * sy;
+      const xa = Math.max(0, Math.ceil(x0 - 0.5));
+      const ya = Math.max(0, Math.ceil(y0 - 0.5));
+      const xb = Math.min(w, Math.ceil(x1 - 0.5));
+      const yb = Math.min(h, Math.ceil(y1 - 0.5));
+      for (let py = ya; py < yb; py++) for (let px = xa; px < xb; px++) assign(px, py, minProj, spanProj);
+      continue;
+    }
+    if (geom.length < 3) continue;
+    const polygon: [number, number][] = [];
+    let minProj = Infinity;
+    let maxProj = -Infinity;
+    let valid = true;
+    for (const point of geom) {
+      if (!Array.isArray(point) || point.length !== 2) {
+        valid = false;
+        break;
+      }
+      const [x, y] = point.map(Number);
+      if (!Number.isFinite(x) || !Number.isFinite(y)) {
+        valid = false;
+        break;
+      }
+      const p = x * dx + y * dy;
+      if (p < minProj) minProj = p;
+      if (p > maxProj) maxProj = p;
+      polygon.push([(x - ox) * sx, (y - oy) * sy]);
+    }
+    if (!valid) continue;
+    const spanProj = maxProj - minProj;
+    const minX = Math.min(...polygon.map(([x]) => x));
+    const maxX = Math.max(...polygon.map(([x]) => x));
+    const minY = Math.min(...polygon.map(([, y]) => y));
+    const maxY = Math.max(...polygon.map(([, y]) => y));
+    const xa = Math.max(0, Math.ceil(minX - 0.5));
+    const xb = Math.min(w, Math.floor(maxX - 0.5) + 1);
+    const ya = Math.max(0, Math.ceil(minY - 0.5));
+    const yb = Math.min(h, Math.floor(maxY - 0.5) + 1);
+    for (let py = ya; py < yb; py++) for (let px = xa; px < xb; px++) {
+      const cx = px + 0.5;
+      const cy = py + 0.5;
+      let inside = false;
+      for (let i = 0, j = polygon.length - 1; i < polygon.length; j = i++) {
+        const [xi, yi] = polygon[i];
+        const [xj, yj] = polygon[j];
+        if ((yi > cy) !== (yj > cy) && cx < ((xj - xi) * (cy - yi)) / (yj - yi) + xi) inside = !inside;
+      }
+      if (inside) assign(px, py, minProj, spanProj);
+    }
+  }
+  return hasAny ? { mask, density, isGradient, hasGradient } : null;
+}
+
 function paperPromotionMask(lum: Float32Array, opaque: Uint8Array, brightDetail: Uint8Array, paper: Uint8Array, large: Uint8Array, closing: Float32Array, mmPerPx: number, line: number, w: number, h: number): { promoted: Uint8Array; paperInk: Uint8Array; paperActive: Uint8Array } {
   const n = w * h;
   const stride = w + 1;
@@ -1496,6 +1636,7 @@ function mangaFilter(data: Uint8Array, w: number, h: number, mmPerPx: number, f:
   const paperCutoff = histogram ? mangaPaperCutoff(histogram, visible) : clamp01(numberOpt("paperCutoff", 9, 0.15));
   const keepMask = regionMask(o.keepBeta, image, w, h);
   const paperMask = regionMask(o.paper, image, w, h);
+  const regionTone = regionToneMap(o.regionTones, image, w, h);
   const lines = new Uint8Array(n);
   for (let i = 0; i < n; i++) lines[i] = data[i * 4 + 3] && lum01[i] < line ? 1 : 0;
   const tophatDiameter = Math.ceil(0.22 / mmPerPx) + 2;
@@ -1700,6 +1841,7 @@ function mangaFilter(data: Uint8Array, w: number, h: number, mmPerPx: number, f:
   const smooth = smoothDensity(lum01, data, w, h);
   const midtone = new Uint8Array(n);
   const density = new Float32Array(n);
+  const gradientPixels = betaTone === "gradient" || regionTone?.hasGradient ? new Uint8Array(n) : null;
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
     const i = y * w + x;
     const alpha = data[i * 4 + 3];
@@ -1713,12 +1855,22 @@ function mangaFilter(data: Uint8Array, w: number, h: number, mmPerPx: number, f:
       continue;
     }
     if (largeTone[i] && rimDistance[i] > rimSq && !strokes[i]) {
-      density[i] = grad ? grad[i] : (betaTone as number);
+      if (regionTone && regionTone.mask[i]) {
+        density[i] = regionTone.density[i];
+        if (gradientPixels && regionTone.isGradient[i]) gradientPixels[i] = 1;
+      } else {
+        density[i] = grad ? grad[i] : (betaTone as number);
+        if (gradientPixels && grad) gradientPixels[i] = 1;
+      }
       continue;
     }
     if (dark[i] || strokes[i]) {
       if (!strokes[i] && softRamp[i] && rimDistance[i] > rimSq) {
-        const cap = betaTone === "gradient" ? 0.8 : betaTone;
+        const cap = regionTone && regionTone.mask[i]
+          ? regionTone.density[i]
+          : betaTone === "gradient"
+            ? 0.8
+            : betaTone;
         density[i] = Math.min(cap, quantize(1 - softLum[i]));
       } else {
         density[i] = 1;
@@ -1748,11 +1900,22 @@ function mangaFilter(data: Uint8Array, w: number, h: number, mmPerPx: number, f:
   }
 
   const target = { mmPerPx, toMm: (x: number, y: number): [number, number] => [(x + 0.5) * mmPerPx, (y + 0.5) * mmPerPx] };
-  const sampler = makeToneSampler({ density: 0, lpi, angle, dot: "round", grain: 0.08, invert: false, offset: [0, 0], seed }, target, (xm, ym) => {
-    const x = Math.min(w - 1, Math.max(0, Math.floor(xm / mmPerPx)));
-    const y = Math.min(h - 1, Math.max(0, Math.floor(ym / mmPerPx)));
-    return density[y * w + x];
-  });
+  const sampler = makeToneSampler(
+    { density: 0, lpi, angle, dot: "round", grain: 0.08, invert: false, offset: [0, 0], seed },
+    target,
+    (xm, ym) => {
+      const x = Math.min(w - 1, Math.max(0, Math.floor(xm / mmPerPx)));
+      const y = Math.min(h - 1, Math.max(0, Math.floor(ym / mmPerPx)));
+      return density[y * w + x];
+    },
+    gradientPixels
+      ? (xm, ym) => {
+          const x = Math.min(w - 1, Math.max(0, Math.floor(xm / mmPerPx)));
+          const y = Math.min(h - 1, Math.max(0, Math.floor(ym / mmPerPx)));
+          return gradientPixels[y * w + x] === 1;
+        }
+      : undefined,
+  );
   const ink = new Uint8Array(n);
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) ink[y * w + x] = sampler(x, y) > 0.5 ? 1 : 0;
 

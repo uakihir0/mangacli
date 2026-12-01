@@ -309,6 +309,39 @@ const balloonProps = {
 
 const Filter = z.union([z.string(), z.record(z.string(), z.unknown())]);
 
+const MangaRegionEntry = z.union([
+  z.string(),
+  z.tuple([z.number(), z.number(), z.number(), z.number()]),
+  z.array(z.tuple([z.number(), z.number()])).min(3),
+]);
+
+const MangaToneRegion = z.union([
+  z.string().min(1),
+  z.tuple([z.number(), z.number(), z.number().positive(), z.number().positive()]),
+  z.array(z.tuple([z.number(), z.number()])).min(3),
+]);
+
+const MangaRegionToneValue = z.union([
+  z.number().min(0).max(1),
+  z.literal("gradient"),
+  z
+    .object({
+      from: z.number().min(0).max(1),
+      to: z.number().min(0).max(1),
+      angle: Angle.optional(),
+    })
+    .strict(),
+]);
+
+export const MangaRegionTones = z.array(
+  z
+    .object({
+      region: MangaToneRegion,
+      tone: MangaRegionToneValue,
+    })
+    .strict(),
+);
+
 const MangaFinish = z.union([
   z.literal("manga"),
   z.literal("none"),
@@ -322,17 +355,10 @@ const MangaFinish = z.union([
       beta: z.number().min(0).max(1).optional(),
       betaMinSize: Length.optional(),
       betaTone: z.union([z.number().min(0.6).max(0.8), z.literal("gradient")]).optional(),
-      paper: z.array(z.union([
-        z.string(),
-        z.tuple([z.number(), z.number(), z.number(), z.number()]),
-        z.array(z.tuple([z.number(), z.number()])).min(3),
-      ])).optional(),
+      paper: z.array(MangaRegionEntry).optional(),
       paperCutoff: z.number().min(0).max(1).optional(),
-      keepBeta: z.array(z.union([
-        z.string(),
-        z.tuple([z.number(), z.number(), z.number(), z.number()]),
-        z.array(z.tuple([z.number(), z.number()])).min(3),
-      ])).optional(),
+      keepBeta: z.array(MangaRegionEntry).optional(),
+      regionTones: MangaRegionTones.optional(),
       cut: z.number().min(0).max(1).optional(),
       grain: z.number().min(0).max(1).optional(),
       seed: z.number().int().min(0).max(4294967295).optional(),
