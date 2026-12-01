@@ -2,12 +2,13 @@ from pathlib import Path
 import hashlib
 import json
 import math
+import sys
 
 import pymupdf
 from PIL import Image, ImageDraw
 
 root = Path(__file__).resolve().parent
-out = root / 'out/editor-a722b86'
+out = root / (sys.argv[1] if len(sys.argv) > 1 else 'out/editor-a722b86')
 out.mkdir(exist_ok=True)
 for folder in ['pdf', 'pages', 'panels', 'tiles']:
     (out / folder).mkdir(exist_ok=True)
@@ -22,7 +23,8 @@ for i, page in enumerate(doc, 1):
     pix.save(path)
     pdf_images.append(Image.open(path).convert('RGB'))
 layout = json.loads((root / 'out/web/manga.layout.json').read_text())
-manifest = {'baseline': 'a722b867ada4ee62aca3fbf55fc3cc2b078793ae', 'pdf': {'path': 'out/hamidashi.pdf', 'sha256': sha(pdf)}, 'pages': [], 'panels': []}
+revision = sys.argv[2] if len(sys.argv) > 2 else 'a722b867ada4ee62aca3fbf55fc3cc2b078793ae'
+manifest = {'baseline': revision, 'pdf': {'path': 'out/hamidashi.pdf', 'sha256': sha(pdf)}, 'pages': [], 'panels': []}
 for n in range(1, 21):
     src = root / 'out/print' / f'manga-{n:03}.png'
     im = Image.open(src)
@@ -34,7 +36,7 @@ for n in range(1, 21):
         w, h = web.size
         web = web.crop((w // 2, 0, w, h) if n == 14 else (0, 0, w // 2, h))
     board = Image.new('RGB', (2000, 1440), 'white')
-    for x, image, label in [(0, web, f'a722b86 PDF p{p}; physical P{n}'), (1000, im.convert('RGB'), f'Final print manga-{n:03}.png; page view')]:
+    for x, image, label in [(0, web, f'{revision[:7]} PDF p{p}; physical P{n}'), (1000, im.convert('RGB'), f'Final print manga-{n:03}.png; page view')]:
         view = image.copy()
         view.thumbnail((990, 1400))
         board.paste(view, (x + (1000 - view.width)//2, 35))

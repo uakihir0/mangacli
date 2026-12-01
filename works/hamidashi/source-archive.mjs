@@ -6,7 +6,7 @@ import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import assert from 'node:assert/strict';
 import YAML from 'yaml';
-const root=dirname(fileURLToPath(import.meta.url)),out=join(root,'out/final-129'),stage=join(out,'source-archive/hamidashi'),cache=join(homedir(),'.cache/mangacli/fonts');
+const root=dirname(fileURLToPath(import.meta.url)),out=join(root,process.argv[2]??'out/final-129'),stage=join(out,'source-archive/hamidashi'),cache=join(homedir(),'.cache/mangacli/fonts');
 const engine=execFileSync('git',['rev-parse','--short','HEAD'],{cwd:root,encoding:'utf8'}).trim();
 mkdirSync(stage,{recursive:true});
 const copy=(src,name)=>{const dest=join(stage,name);mkdirSync(dirname(dest),{recursive:true});copyFileSync(src,dest);};
@@ -15,6 +15,7 @@ for(const a of Object.values(doc.assets)){assert(!a.src.startsWith('/')&&!a.src.
 for(const f of readdirSync(join(root,'art')).filter(f=>f.endsWith('.json')))copy(join(root,'art',f),'art/'+f);
 for(const f of ['letter.mjs','lettering.json','AUDIT.md','storyboard.md','build-prompts.mjs','finish-regions.py','finish-authoring.py','finish-proof.mjs','monster-edge-proof.ts','FINISH-REGION-TONE-SPEC.md','FINISH-REGION-TONE-RESIDUAL.md','final-tone.mjs','render-print.mjs','make-print-pdf.py','make-pdf.py','overview.mjs'])copy(join(root,f),f);
 copy(join(root,'out/lettering-review/art-only.yaml'),'out/lettering-review/art-only.yaml');
+for(const f of ['FINAL-TAIL-RESIDUAL.md','final-editor-review.py','final-gutter-review.py','source-archive.mjs'])copy(join(root,f),f);
 cpSync(join(root,'chars'),join(stage,'chars'),{recursive:true});cpSync(join(root,'fonts'),join(stage,'fonts'),{recursive:true});
 mkdirSync(join(stage,'fonts/catalog'),{recursive:true});for(const f of readdirSync(cache).filter(f=>/\.(ttf|otf|txt)$/.test(f)))copy(join(cache,f),'fonts/catalog/'+f);
 const mapping={};
