@@ -990,6 +990,31 @@ describe("manga finish filter", () => {
     expect(blackRatio(15, 25)).toBeGreaterThan(0.2);
   });
 
+  it.each([0.07056, 25.4 / 600])("does not grow a lamp outline into its soft glow at %s mm/px", async (mmPerPx) => {
+    const width = 192;
+    const height = 176;
+    const data = new Uint8Array(width * height * 4);
+    for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
+      const radius = Math.hypot(x - 96, y - 80);
+      const shade = y === 46 && x >= 80 && x <= 112 ? 94 : Math.max(10, 245 - 2.5 * radius);
+      const i = (y * width + x) * 4;
+      data[i] = data[i + 1] = data[i + 2] = shade;
+      data[i + 3] = 255;
+    }
+    const out = await applyFilters({ data, width, height }, [{ name: "manga", args: [], opts: { paperCutoff: 0.15 } }], mmPerPx);
+    const isBlack = (x: number, y: number) => out.data[(y * width + x) * 4] === 0;
+    for (let x = 84; x <= 108; x++) expect(isBlack(x, 46)).toBe(true);
+    let black = 0;
+    let count = 0;
+    for (let y = 94; y < height; y++) for (let x = 0; x < width; x++) {
+      const radius = Math.hypot(x - 96, y - 80);
+      if (radius < 37 || radius >= 40) continue;
+      black += Number(isBlack(x, y));
+      count++;
+    }
+    expect(black / count).toBeLessThan(0.7);
+  });
+
   it("uses one monotonic beta gradient across interiors split by a one-pixel rim", async () => {
     const width = 160;
     const height = 200;
