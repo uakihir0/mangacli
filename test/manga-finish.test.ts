@@ -362,6 +362,24 @@ describe("manga finish filter", () => {
     expect(black).toBe(0);
   });
 
+  it("preserves a small tone island containing a source mark darker than the line threshold", async () => {
+    const width = 120;
+    const height = 80;
+    const data = new Uint8Array(width * height * 4);
+    for (let i = 0; i < width * height; i++) {
+      data[i * 4] = data[i * 4 + 1] = data[i * 4 + 2] = 240;
+      data[i * 4 + 3] = 255;
+    }
+    for (let y = 37; y < 42; y++) for (let x = 57; x < 62; x++) {
+      const i = (y * width + x) * 4;
+      data[i] = data[i + 1] = data[i + 2] = 55;
+    }
+    const out = await applyFilters({ data, width, height }, [{ name: "manga", args: [], opts: { paper: 0.15, line: 0.3, lpi: 30 } }], 0.05);
+    for (let y = 37; y < 42; y++) for (let x = 57; x < 62; x++) {
+      expect(out.data[(y * width + x) * 4]).toBe(0);
+    }
+  });
+
   it("absorbs a small light tone island into its grey surround instead of making a white hole", async () => {
     const width = 120;
     const height = 80;

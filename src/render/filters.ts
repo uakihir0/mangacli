@@ -462,13 +462,14 @@ function boxMean(src: Float32Array, opaque: Uint8Array, w: number, h: number, ra
 }
 
 /** absorb tiny isolated tone islands into their dominant neighbour */
-function removeToneIslands(density: Float32Array, midtone: Uint8Array, large: Uint8Array, strokes: Uint8Array, w: number, h: number, mmPerPx: number) {
+function removeToneIslands(density: Float32Array, midtone: Uint8Array, large: Uint8Array, strokes: Uint8Array, sourceLum: Float32Array, line: number, w: number, h: number, mmPerPx: number) {
   const n = w * h;
   const minPixels = Math.max(4, Math.ceil(0.5 / (mmPerPx * mmPerPx)));
   const comp = new Int32Array(n).fill(-1);
   const stack = new Int32Array(n);
   const areas: number[] = [];
   const values: number[] = [];
+  const sourceMinima: number[] = [];
   const touchesContour: boolean[] = [];
   const votes: Map<number, number>[] = [];
   for (let start = 0; start < n; start++) {
@@ -477,6 +478,7 @@ function removeToneIslands(density: Float32Array, midtone: Uint8Array, large: Ui
     const dv = density[start];
     areas.push(0);
     values.push(dv);
+    sourceMinima.push(sourceLum[start]);
     touchesContour.push(false);
     votes.push(new Map());
     let top = 0;
@@ -487,6 +489,7 @@ function removeToneIslands(density: Float32Array, midtone: Uint8Array, large: Ui
       const cx = cur % w;
       const cy = Math.floor(cur / w);
       areas[label]++;
+      sourceMinima[label] = Math.min(sourceMinima[label], sourceLum[cur]);
       for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
         if (!dx && !dy) continue;
         const x = cx + dx;
@@ -514,6 +517,10 @@ function removeToneIslands(density: Float32Array, midtone: Uint8Array, large: Ui
   const replace = new Float32Array(areas.length).fill(-1);
   for (let label = 0; label < areas.length; label++) {
     if (!values[label] || areas[label] >= minPixels || touchesContour[label]) continue;
+    if (sourceMinima[label] < line) {
+      replace[label] = 1;
+      continue;
+    }
     let best = 0;
     let bestCount = -1;
     for (const [value, count] of votes[label]) {
@@ -916,7 +923,7 @@ function mangaFilter(data: Uint8Array, w: number, h: number, mmPerPx: number, f:
     density[i] = d < paper ? 0 : quantize(d);
     midtone[i] = 1;
   }
-  removeToneIslands(density, midtone, large, strokes, w, h, mmPerPx);
+  removeToneIslands(density, midtone, large, strokes, lum01, line, w, h, mmPerPx);
 
   const target = { mmPerPx, toMm: (x: number, y: number): [number, number] => [(x + 0.5) * mmPerPx, (y + 0.5) * mmPerPx] };
   const sampler = makeToneSampler({ density: 0, lpi, angle, dot: "round", grain: 0.08, invert: false, offset: [0, 0], seed }, target, (xm, ym) => {
