@@ -198,6 +198,65 @@ describe("manga finish filter", () => {
     expect(black / count).toBeLessThan(0.95);
   });
 
+  it("keeps narrow spiky hair black when it touches a large dark-grey mass", async () => {
+    const width = 120;
+    const height = 80;
+    const data = new Uint8Array(width * height * 4);
+    for (let i = 0; i < width * height; i++) {
+      data[i * 4] = data[i * 4 + 1] = data[i * 4 + 2] = 255;
+      data[i * 4 + 3] = 255;
+    }
+    const fill = (x0: number, y0: number, x1: number, y1: number, shade: number) => {
+      for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) {
+        const i = (y * width + x) * 4;
+        data[i] = data[i + 1] = data[i + 2] = shade;
+      }
+    };
+    fill(50, 10, 110, 70, 20);
+    fill(65, 25, 95, 55, 0);
+    const hair = new Uint8Array(width * height);
+    const markHair = (x0: number, y0: number, x1: number, y1: number) => {
+      for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) hair[y * width + x] = 1;
+    };
+    markHair(10, 20, 50, 22);
+    for (const x of [10, 18, 26, 34, 42]) markHair(x, 22, x + 2, 48);
+    markHair(10, 48, 50, 50);
+    for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
+      const i = y * width + x;
+      if (hair[i]) {
+        fill(x, y, x + 1, y + 1, 0);
+        continue;
+      }
+      let distance = Infinity;
+      for (let dy = -12; dy <= 12; dy++) for (let dx = -12; dx <= 12; dx++) {
+        const xx = x + dx;
+        const yy = y + dy;
+        if (xx < 0 || yy < 0 || xx >= width || yy >= height || !hair[yy * width + xx]) continue;
+        distance = Math.min(distance, Math.hypot(dx, dy));
+      }
+      const shade = Math.ceil(distance * 20);
+      if (distance <= 12 && shade < data[i * 4]) fill(x, y, x + 1, y + 1, shade);
+    }
+    const out = await applyFilters({ data, width, height }, [{ name: "manga", args: [], opts: { line: 0.1, betaMinSize: 1, betaTone: 0.7, lpi: 30, seed: 9 } }], 0.1);
+    let hairPixels = 0;
+    let blackHairPixels = 0;
+    for (let y = 20; y < 50; y++) for (let x = 10; x < 50; x++) {
+      const i = (y * width + x) * 4;
+      if (data[i] !== 0) continue;
+      hairPixels++;
+      if (out.data[i] === 0) blackHairPixels++;
+    }
+    expect(blackHairPixels / hairPixels).toBeGreaterThanOrEqual(0.9);
+    let blackMass = 0;
+    let massPixels = 0;
+    for (let y = 30; y < 50; y++) for (let x = 70; x < 90; x++) {
+      if (out.data[(y * width + x) * 4] === 0) blackMass++;
+      massPixels++;
+    }
+    expect(blackMass / massPixels).toBeGreaterThan(0.5);
+    expect(blackMass / massPixels).toBeLessThan(0.85);
+  });
+
   it("keeps thin strokes attached to a toned beta mass fully black", async () => {
     const px = sourcePixels();
     for (let y = 30; y <= 32; y++) for (let x = 40; x < 90; x++) {

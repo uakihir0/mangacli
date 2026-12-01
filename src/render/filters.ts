@@ -915,7 +915,7 @@ function mangaFilter(data: Uint8Array, w: number, h: number, mmPerPx: number, f:
   // intersect the accepted shape with the original mask so the ridges
   // themselves are not swallowed by the beta shape. Hair gaps are wider than
   // this radius and remain open, so spiky hair is still rejected as a mass.
-  const closeRadius = Math.max(1, tophatRadius);
+  const closeRadius = Math.max(1, tophatRadius - 1);
   const closeInput = new Float32Array(n);
   for (let i = 0; i < n; i++) closeInput[i] = lines[i];
   const closedGray = grayClosing(closeInput, w, h, closeRadius);
