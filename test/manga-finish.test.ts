@@ -362,6 +362,29 @@ describe("manga finish filter", () => {
     expect(black).toBe(0);
   });
 
+  it("absorbs a small light tone island into its grey surround instead of making a white hole", async () => {
+    const width = 120;
+    const height = 80;
+    const image = (withIsland: boolean) => {
+      const data = new Uint8Array(width * height * 4);
+      for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
+        const shade = withIsland && x >= 54 && x < 66 && y >= 34 && y < 46 ? 180 : 100;
+        const i = (y * width + x) * 4;
+        data[i] = data[i + 1] = data[i + 2] = shade;
+        data[i + 3] = 255;
+      }
+      return { data, width, height };
+    };
+    const filter: ImageFilter = { name: "manga", args: [], opts: { lpi: 30, seed: 9 } };
+    const [island, flat] = await Promise.all([
+      applyFilters(image(true), [filter], 0.05),
+      applyFilters(image(false), [filter], 0.05),
+    ]);
+    for (let y = 38; y < 42; y++) for (let x = 58; x < 62; x++) {
+      expect(island.data[(y * width + x) * 4]).toBe(flat.data[(y * width + x) * 4]);
+    }
+  });
+
   it("clears small soft hatch strokes while keeping compact black marks", async () => {
     const width = 120;
     const height = 80;
