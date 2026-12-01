@@ -1540,7 +1540,7 @@ function mangaFilter(data: Uint8Array, w: number, h: number, mmPerPx: number, f:
   for (let i = 0; i < n; i++) invertedClosingInput[i] = 1 - closingInput[i];
   const invertedOpening = grayClosing(invertedClosingInput, w, h, tophatRadius);
   const brightDetail = new Uint8Array(n);
-  for (let i = 0; i < n; i++) if (opaque[i] && lum01[i] - (1 - invertedOpening[i]) >= 0.2) brightDetail[i] = 1;
+  for (let i = 0; i < n; i++) if (opaque[i] && lum01[i] >= line && lum01[i] - (1 - invertedOpening[i]) >= 0.2) brightDetail[i] = 1;
   const gradient = new Float32Array(n);
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
     const i = y * w + x;

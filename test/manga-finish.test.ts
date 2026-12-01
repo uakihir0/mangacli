@@ -80,6 +80,43 @@ describe("manga finish filter", () => {
     }
   });
 
+  it.each([false, true])("keeps ink-dark iris rings black with paper=%s", async (withPaper) => {
+    const width = 96;
+    const height = 96;
+    const center = 48;
+    const radius = 30;
+    const data = new Uint8Array(width * height * 4);
+    for (let i = 0; i < width * height; i++) {
+      data[i * 4] = data[i * 4 + 1] = data[i * 4 + 2] = 255;
+      data[i * 4 + 3] = 255;
+    }
+    const set = (x: number, y: number, value: number) => {
+      const i = (y * width + x) * 4;
+      data[i] = data[i + 1] = data[i + 2] = value;
+    };
+    for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
+      const distance = Math.hypot(x - center, y - center);
+      if (distance <= radius) set(x, y, 8);
+      if (distance >= 14 && distance < 16) set(x, y, 51);
+    }
+    const opts = { betaMinSize: 6, paperCutoff: 0.15, lpi: 30, seed: 9, ...(withPaper ? { paper: [[18, 18, 60, 60]] } : {}) };
+    const out = await applyFilters(
+      { data, width, height },
+      [{ name: "manga", args: [], opts }],
+      0.05,
+    );
+    const valueAt = (x: number, y: number) => out.data[(y * width + x) * 4];
+    let ringPixels = 0;
+    let ringBlack = 0;
+    for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
+      const distance = Math.hypot(x - center, y - center);
+      if (distance < 14 || distance >= 16) continue;
+      ringPixels++;
+      if (valueAt(x, y) === 0) ringBlack++;
+    }
+    expect(ringBlack / ringPixels).toBeGreaterThanOrEqual(0.9);
+  });
+
   it("papers light shading and parallel hatches inside named, rectangular, and polygon regions only", async () => {
     const width = 64;
     const height = 64;
