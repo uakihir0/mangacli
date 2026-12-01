@@ -136,6 +136,36 @@ describe("manga finish filter", () => {
     for (let x = 4; x < 44; x++) expect(out.data[(26 * width + x) * 4]).toBe(0);
   });
 
+  it("keeps a 10 mm dark mass tonal inside paper as it is without paper", async () => {
+    const width = 160;
+    const height = 160;
+    const data = new Uint8Array(width * height * 4);
+    for (let i = 0; i < width * height; i++) {
+      data[i * 4] = data[i * 4 + 1] = data[i * 4 + 2] = 255;
+      data[i * 4 + 3] = 255;
+    }
+    for (let y = 30; y < 130; y++) for (let x = 30; x < 130; x++) {
+      const i = (y * width + x) * 4;
+      data[i] = data[i + 1] = data[i + 2] = 0;
+    }
+    const source = { data, width, height };
+    const opts = { betaMinSize: 6, paperCutoff: 0.15, lpi: 30, tones: [0.3], seed: 9 };
+    const [unpapered, papered] = await Promise.all([
+      applyFilters(source, [{ name: "manga", args: [], opts }], 0.1),
+      applyFilters(source, [{ name: "manga", args: [], opts: { ...opts, paper: [[20, 20, 120, 120]] } }], 0.1),
+    ]);
+    let black = 0;
+    let white = 0;
+    for (let y = 50; y < 110; y++) for (let x = 50; x < 110; x++) {
+      const i = (y * width + x) * 4;
+      expect(papered.data[i]).toBe(unpapered.data[i]);
+      if (papered.data[i] === 0) black++;
+      else if (papered.data[i] === 255) white++;
+    }
+    expect(black).toBeGreaterThan(0);
+    expect(white).toBeGreaterThan(0);
+  });
+
   it("parses string and object filter forms", () => {
     expect(parseFilter("manga")).toEqual({ name: "manga", args: [] });
     expect(parseFilter({ manga: { tones: [0.1, 0.2, 0.3], lpi: 60 } })).toEqual({ name: "manga", args: [], opts: { tones: [0.1, 0.2, 0.3], lpi: 60 } });

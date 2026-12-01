@@ -1460,8 +1460,6 @@ function mangaFilter(data: Uint8Array, w: number, h: number, mmPerPx: number, f:
   const paperCutoff = histogram ? mangaPaperCutoff(histogram, visible) : clamp01(numberOpt("paperCutoff", 9, 0.15));
   const keepMask = regionMask(o.keepBeta, image, w, h);
   const paperMask = regionMask(o.paper, image, w, h);
-  const paperActive = new Uint8Array(n);
-  for (let i = 0; i < n; i++) if (paperMask[i] && !keepMask[i]) paperActive[i] = 1;
   const lines = new Uint8Array(n);
   for (let i = 0; i < n; i++) lines[i] = data[i * 4 + 3] && lum01[i] < line ? 1 : 0;
   const tophatDiameter = Math.ceil(0.22 / mmPerPx) + 2;
@@ -1484,6 +1482,8 @@ function mangaFilter(data: Uint8Array, w: number, h: number, mmPerPx: number, f:
     large[i] = 0;
     largeTone[i] = 0;
   }
+  const paperActive = new Uint8Array(n);
+  for (let i = 0; i < n; i++) if (paperMask[i] && !keepMask[i] && !large[i]) paperActive[i] = 1;
   // Thin strokes inside a dark mass are detail, not the silhouette of a broad
   // non-dark region. Only broad regions with a sharp boundary seed the rim.
   const broad = new Uint8Array(n);
