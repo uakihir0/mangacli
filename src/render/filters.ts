@@ -1371,6 +1371,23 @@ function mangaFilter(data: Uint8Array, w: number, h: number, mmPerPx: number, f:
   const softInk = closedLines;
   softInkIslands(lines, large, softLum, lum01, line, w, h, mmPerPx, inKeep, softInk);
   for (let i = 0; i < n; i++) if (hatchEnvelope[i] && !large[i] && !inKeep(i % w, Math.floor(i / w))) softInk[i] = 1;
+  const softInkCore = Uint8Array.from(softInk);
+  for (let i = 0; i < n; i++) {
+    if (!softInkCore[i]) continue;
+    const x = i % w;
+    const y = Math.floor(i / w);
+    const fringeRadius = tophatRadius;
+    const fringeRadiusSq = fringeRadius * fringeRadius;
+    for (let dy = -fringeRadius; dy <= fringeRadius; dy++) for (let dx = -fringeRadius; dx <= fringeRadius; dx++) {
+      if (dx * dx + dy * dy > fringeRadiusSq) continue;
+      if (!dx && !dy) continue;
+      const xx = x + dx;
+      const yy = y + dy;
+      if (xx < 0 || yy < 0 || xx >= w || yy >= h) continue;
+      const j = yy * w + xx;
+      if (strokes[j] && !large[j] && lum01[j] >= line) softInk[j] = 1;
+    }
+  }
   const protectedSoftInk = Uint8Array.from(softInk);
   for (let i = 0; i < n; i++) if (promotedInk[i] && !protectedSoftInk[i]) softInk[i] = 0;
   const toneSteps = [...new Set([0, ...tones])].sort((a, b) => a - b);

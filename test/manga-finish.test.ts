@@ -752,6 +752,28 @@ describe("manga finish filter", () => {
     }
   });
 
+  it("clears soft fringes with their short hatch cores", async () => {
+    const width = 100;
+    const height = 80;
+    const data = new Uint8Array(width * height * 4);
+    for (let i = 0; i < width * height; i++) {
+      data[i * 4] = data[i * 4 + 1] = data[i * 4 + 2] = 255;
+      data[i * 4 + 3] = 255;
+    }
+    for (const [x0, y] of [[30, 34], [30, 42]]) for (let x = x0; x < x0 + 12; x++) {
+      const core = (y * width + x) * 4;
+      data[core] = data[core + 1] = data[core + 2] = 20;
+      for (const dy of [-1, 1]) {
+        const edge = ((y + dy) * width + x) * 4;
+        data[edge] = data[edge + 1] = data[edge + 2] = 115;
+      }
+    }
+    const out = await applyFilters({ data, width, height }, [{ name: "manga", args: [], opts: { paper: 0.15, line: 0.15, lpi: 30, seed: 9 } }], 0.05);
+    for (let y = 30; y < 47; y++) for (let x = 27; x < 45; x++) {
+      expect(out.data[(y * width + x) * 4]).toBe(255);
+    }
+  });
+
   it("absorbs a small light tone island into its grey surround instead of making a white hole", async () => {
     const width = 120;
     const height = 80;
