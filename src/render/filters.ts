@@ -463,12 +463,13 @@ function boxMean(src: Float32Array, opaque: Uint8Array, w: number, h: number, ra
 }
 
 /** absorb tiny tone islands into their dominant stable neighbour */
-function removeToneIslands(density: Float32Array, midtone: Uint8Array, large: Uint8Array, strokes: Uint8Array, sourceLum: Float32Array, line: number, softInk: Uint8Array, w: number, h: number, mmPerPx: number) {
+function removeToneIslands(density: Float32Array, midtone: Uint8Array, large: Uint8Array, strokes: Uint8Array, brightDetail: Uint8Array, sourceLum: Float32Array, line: number, softInk: Uint8Array, w: number, h: number, mmPerPx: number) {
   const n = w * h;
   const minPixels = Math.max(4, Math.ceil(0.5 / (mmPerPx * mmPerPx)));
   const comp = new Int32Array(n).fill(-1);
   const stack = new Int32Array(n);
   const areas: number[] = [];
+  const brightCounts: number[] = [];
   const values: number[] = [];
   const sourceMinima: number[] = [];
   const touchesContour: boolean[] = [];
@@ -479,6 +480,7 @@ function removeToneIslands(density: Float32Array, midtone: Uint8Array, large: Ui
     const label = areas.length;
     const dv = density[start];
     areas.push(0);
+    brightCounts.push(0);
     values.push(dv);
     sourceMinima.push(sourceLum[start]);
     touchesContour.push(false);
@@ -492,6 +494,7 @@ function removeToneIslands(density: Float32Array, midtone: Uint8Array, large: Ui
       const cx = cur % w;
       const cy = Math.floor(cur / w);
       areas[label]++;
+      brightCounts[label] += brightDetail[cur];
       sourceMinima[label] = Math.min(sourceMinima[label], sourceLum[cur]);
       for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
         if (!dx && !dy) continue;
@@ -527,7 +530,12 @@ function removeToneIslands(density: Float32Array, midtone: Uint8Array, large: Ui
   }
   const replace = new Float32Array(areas.length).fill(-1);
   const eligible = areas.map((area, label) => {
-    if (!values[label] || area >= minPixels || touchesContour[label]) return false;
+    if (!values[label] || area >= minPixels) return false;
+    if (brightCounts[label] * 2 >= area) {
+      replace[label] = 0;
+      return false;
+    }
+    if (touchesContour[label]) return false;
     if (sourceMinima[label] < line) {
       replace[label] = 1;
       return false;
@@ -771,10 +779,10 @@ function softInkIslands(lines: Uint8Array, large: Uint8Array, sourceSoft: Float3
   for (let i = 0; i < n; i++) if (comp[i] >= 0 && remove[comp[i]]) out[i] = 1;
 }
 
-function promoteThinFeatures(lum: Float32Array, large: Uint8Array, seeds: Uint8Array, w: number, h: number, mmPerPx: number, line: number): Uint8Array {
+function promoteThinFeatures(lum: Float32Array, large: Uint8Array, seeds: Uint8Array, brightDetail: Uint8Array, w: number, h: number, mmPerPx: number, line: number): Uint8Array {
   const n = w * h;
   const eligible = new Uint8Array(n);
-  for (let i = 0; i < n; i++) if (!large[i] && lum[i] >= line && lum[i] < 0.6) eligible[i] = 1;
+  for (let i = 0; i < n; i++) if (!large[i] && !brightDetail[i] && lum[i] >= line && lum[i] < 0.6) eligible[i] = 1;
   const outside = new Uint8Array(n);
   for (let i = 0; i < n; i++) outside[i] = eligible[i] ? 0 : 1;
   for (let x = 0; x < w; x++) {
@@ -882,7 +890,7 @@ function regionMask(entries: unknown, image: MangaFilterContext | undefined, w: 
   return mask;
 }
 
-function paperPromotionMask(lum: Float32Array, opaque: Uint8Array, paper: Uint8Array, large: Uint8Array, closing: Float32Array, mmPerPx: number, line: number, w: number, h: number): { promoted: Uint8Array; paperInk: Uint8Array; paperActive: Uint8Array } {
+function paperPromotionMask(lum: Float32Array, opaque: Uint8Array, brightDetail: Uint8Array, paper: Uint8Array, large: Uint8Array, closing: Float32Array, mmPerPx: number, line: number, w: number, h: number): { promoted: Uint8Array; paperInk: Uint8Array; paperActive: Uint8Array } {
   const n = w * h;
   const stride = w + 1;
   const visiblePrefix = new Uint32Array(stride * h);
@@ -934,7 +942,7 @@ function paperPromotionMask(lum: Float32Array, opaque: Uint8Array, paper: Uint8A
   const eligible = new Uint8Array(n);
   const seeds = new Uint8Array(n);
   for (let i = 0; i < n; i++) {
-    if (!opaque[i] || large[i]) continue;
+    if (!opaque[i] || large[i] || brightDetail[i]) continue;
     if (lum[i] < line) {
       seeds[i] = 1;
       eligible[i] = 1;
@@ -1528,6 +1536,11 @@ function mangaFilter(data: Uint8Array, w: number, h: number, mmPerPx: number, f:
   const closingInput = new Float32Array(n);
   for (let i = 0; i < n; i++) closingInput[i] = data[i * 4 + 3] ? lum01[i] : 1;
   const closing = grayClosing(closingInput, w, h, tophatRadius);
+  const invertedClosingInput = new Float32Array(n);
+  for (let i = 0; i < n; i++) invertedClosingInput[i] = 1 - closingInput[i];
+  const invertedOpening = grayClosing(invertedClosingInput, w, h, tophatRadius);
+  const brightDetail = new Uint8Array(n);
+  for (let i = 0; i < n; i++) if (opaque[i] && lum01[i] - (1 - invertedOpening[i]) >= 0.2) brightDetail[i] = 1;
   const gradient = new Float32Array(n);
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
     const i = y * w + x;
@@ -1558,7 +1571,7 @@ function mangaFilter(data: Uint8Array, w: number, h: number, mmPerPx: number, f:
     const local = closing[i];
     const topHat = local - lum01[i];
     const sharp = gradientLocal[i] >= 0.08;
-    if (opaque[i] && lum01[i] >= line && lum01[i] < 0.6 && topHat >= 0.2 && sharp) {
+    if (opaque[i] && !brightDetail[i] && lum01[i] >= line && lum01[i] < 0.6 && topHat >= 0.2 && sharp) {
       promotedInk[i] = 1;
       sharpInk[i] = 1;
       strokes[i] = 1;
@@ -1568,7 +1581,7 @@ function mangaFilter(data: Uint8Array, w: number, h: number, mmPerPx: number, f:
       if (local <= line + 0.15) strokes[i] = 1;
     }
   }
-  const thinPromotion = promoteThinFeatures(lum01, large, promotedInk, w, h, mmPerPx, line);
+  const thinPromotion = promoteThinFeatures(lum01, large, promotedInk, brightDetail, w, h, mmPerPx, line);
   for (let i = 0; i < n; i++) if (thinPromotion[i]) {
     promotedInk[i] = 1;
     sharpInk[i] = 1;
@@ -1594,7 +1607,7 @@ function mangaFilter(data: Uint8Array, w: number, h: number, mmPerPx: number, f:
       const yy = y + dy;
       if (xx < 0 || yy < 0 || xx >= w || yy >= h) continue;
       const j = yy * w + xx;
-      if (hatchInk[j] || large[j] || lum01[j] >= 0.9 || gradientLocal[j] < 0.04) continue;
+      if (hatchInk[j] || large[j] || brightDetail[j] || lum01[j] >= 0.9 || gradientLocal[j] < 0.04) continue;
       promotedInk[j] = 1;
       sharpInk[j] = 1;
       strokes[j] = 1;
@@ -1604,7 +1617,7 @@ function mangaFilter(data: Uint8Array, w: number, h: number, mmPerPx: number, f:
   const grad = betaTone === "gradient" ? betaGradient(gradientMask, largeTone, large, w, h) : null;
   const inKeep = (x: number, y: number) => keepMask[y * w + x] === 1;
   const paperInk = paperCandidates.some(Boolean)
-    ? paperPromotionMask(lum01, opaque, paperCandidates, large, closing, mmPerPx, line, w, h)
+    ? paperPromotionMask(lum01, opaque, brightDetail, paperCandidates, large, closing, mmPerPx, line, w, h)
     : { promoted: new Uint8Array(n), paperInk: new Uint8Array(n), paperActive: new Uint8Array(n) };
   const paperActive = paperInk.paperActive;
   const softInk = closedLines;
@@ -1708,7 +1721,7 @@ function mangaFilter(data: Uint8Array, w: number, h: number, mmPerPx: number, f:
     density[i] = d < paperCutoff ? 0 : quantize(d);
     midtone[i] = 1;
   }
-  removeToneIslands(density, midtone, large, strokes, lum01, line, softInk, w, h, mmPerPx);
+  removeToneIslands(density, midtone, large, strokes, brightDetail, lum01, line, softInk, w, h, mmPerPx);
   paperSmallSoftShadeIslands(density, lum01, closing, gradientLocal, large, strokes, softInk, w, h, mmPerPx);
   for (let i = 0; i < n; i++) if (paperActive[i]) {
     density[i] = 0;
