@@ -7,7 +7,7 @@ import type { AssetRegistry } from "./assets.js";
 import type { DisplayList, GroupNode, ImageNode, Node, Paint, PathNode, ToneSpec } from "./ir.js";
 import { makeBinaryRoundToneSampler, makeToneSampler } from "./screen.js";
 import { distanceSquared } from "./edt.js";
-import { applyFilters, mangaOutputFilters, mangaResolutionBoost, mangaTempScale } from "./filters.js";
+import { applyFilters, computeMangaDensityField, type MangaDensityField, mangaOutputFilters, mangaResolutionBoost, mangaTempScale } from "./filters.js";
 import { MONO_BAND_PIXELS, packBand, type MonoRaster } from "./mono.js";
 import { setImmediate } from "node:timers/promises";
 import { imageInkMask } from "./image-ink.js";
@@ -288,6 +288,7 @@ function drawCropMarks(ctx: SKRSContext2D, trim: { x: number; y: number; w: numb
 }
 
 export class RasterBackend {
+  private mangaFieldCache = new WeakMap<ImageNode, { key: string; field: MangaDensityField }>();
   constructor(private opts: RasterOptions) {}
 
   async render(list: DisplayList, viewport?: { x: number; y?: number; width: number; height?: number }): Promise<RasterResult> {
@@ -911,6 +912,78 @@ export class RasterBackend {
       : sr;
     const filterImage = { sourceRect: extractedRect, regions: n.regions ?? assetInfo?.regions };
     const filterMmPerPx = n.dest.w / pix0.width;
+    const mono = dev.opts.colorMode === "mono";
+    const deferMangaScreen =
+      manga &&
+      boost < 1 &&
+      outputFilters.length > 0 &&
+      outputFilters[outputFilters.length - 1].name === "manga" &&
+      !n.shadow &&
+      !n.outline?.length;
+    if (deferMangaScreen) {
+      const b = nodeBounds({ ...n, outline: undefined }, m);
+      const r = b ? clampRect(b, dev.W, dev.H) : null;
+      if (!r) return;
+      const bx0 = Math.max(r.x, dev.offsetX);
+      const by0 = Math.max(r.y, dev.offsetY);
+      const bx1 = Math.min(r.x + r.w, dev.offsetX + ctx.canvas.width);
+      const by1 = Math.min(r.y + r.h, dev.offsetY + ctx.canvas.height);
+      if (bx1 <= bx0 || by1 <= by0) return;
+      const bandR = { x: bx0, y: by0, w: bx1 - bx0, h: by1 - by0 };
+      const cacheKey = `${pix0.width}x${pix0.height}|${filterMmPerPx}|${outputMmPerPx}|${extractedRect.x},${extractedRect.y},${extractedRect.w},${extractedRect.h}`;
+      let field = this.mangaFieldCache.get(n)?.key === cacheKey ? this.mangaFieldCache.get(n)!.field : undefined;
+      if (!field) {
+        const pre = outputFilters.length > 1 ? await applyFilters(pix0, outputFilters.slice(0, -1), filterMmPerPx, filterImage) : pix0;
+        field = computeMangaDensityField(pre, outputFilters[outputFilters.length - 1], filterMmPerPx, filterImage);
+        this.mangaFieldCache.set(n, { key: cacheKey, field });
+      }
+      const k: Matrix = matMul(mm, [n.dest.w / field.width, 0, 0, n.dest.h / field.height, n.dest.x, n.dest.y]);
+      const invK = invert(k);
+      const off = createCanvas(bandR.w, bandR.h);
+      const octx = off.getContext("2d");
+      const od = octx.createImageData(bandR.w, bandR.h);
+      const dd = od.data;
+      let curDensity = 0;
+      let curGradient = false;
+      const sampler = makeToneSampler(
+        { density: 0, lpi: field.lpi, angle: field.angle, dot: "round", grain: 0.08, invert: false, offset: [0, 0], seed: field.seed },
+        this.target(dev, bandR),
+        () => curDensity,
+        field.gradientPixels ? () => curGradient : undefined,
+      );
+      for (let y = 0; y < bandR.h; y++) {
+        const py = bandR.y + y + 0.5;
+        for (let x = 0; x < bandR.w; x++) {
+          const px = bandR.x + x + 0.5;
+          const fx = invK[0] * px + invK[2] * py + invK[4];
+          const fy = invK[1] * px + invK[3] * py + invK[5];
+          if (fx < 0 || fy < 0 || fx >= field.width || fy >= field.height) continue;
+          const idx = Math.floor(fy) * field.width + Math.floor(fx);
+          const a = field.alpha[idx];
+          if (a === 0) continue;
+          const d = field.density[idx];
+          let ink: boolean;
+          if (d <= 0) ink = false;
+          else if (d >= 1) ink = true;
+          else {
+            curDensity = d;
+            curGradient = field.gradientPixels ? field.gradientPixels[idx] === 1 : false;
+            ink = sampler(x, y) > 0.5;
+          }
+          const j = (y * bandR.w + x) * 4;
+          const v = ink ? 0 : 255;
+          dd[j] = dd[j + 1] = dd[j + 2] = v;
+          dd[j + 3] = mono ? (a > 127 ? 255 : 0) : a;
+        }
+      }
+      octx.putImageData(od, 0, 0);
+      ctx.save();
+      setDeviceM(dev);
+      blit(dev, off, bandR.x, bandR.y);
+      ctx.restore();
+      off.width = off.height = 1;
+      return;
+    }
     const renderFilters = manga ? mangaOutputFilters(outputFilters, filterMmPerPx) : outputFilters;
     const pix = renderFilters.length ? await applyFilters(pix0, renderFilters, filterMmPerPx, filterImage) : pix0;
     const tmp = createCanvas(pix.width, pix.height);
@@ -919,7 +992,6 @@ export class RasterBackend {
     id.data.set(pix.data);
     tctx.putImageData(id, 0, 0);
     const k: Matrix = matMul(mm, [n.dest.w / pix.width, 0, 0, n.dest.h / pix.height, n.dest.x, n.dest.y]);
-    const mono = dev.opts.colorMode === "mono";
     const lineartLike = n.lineart || (n.filters.length > 0 && n.filters[n.filters.length - 1].name === "manga");
     const b = nodeBounds({ ...n, outline: undefined }, m);
     const r = b ? clampRect(b, dev.W, dev.H) : null;

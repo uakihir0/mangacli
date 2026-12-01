@@ -38,6 +38,19 @@ export interface MangaFilterContext {
   regions?: Record<string, [number, number, number, number]>;
 }
 
+export interface MangaDensityField {
+  width: number;
+  height: number;
+  /** resolved per-pixel ink density in [0, 1] (0 = white, 1 = solid black, (0, 1) = halftone) */
+  density: Float32Array;
+  gradientPixels: Uint8Array | null;
+  alpha: Uint8Array;
+  lpi: number;
+  angle: number;
+  seed: number;
+  grain: number;
+}
+
 /** resolution multiplier needed for a clean 60-ish lpi AM screen (six device px per cell) */
 export function mangaResolutionBoost(filters: ImageFilter[], mmPerPx: number): number {
   let boost = 1;
@@ -1601,7 +1614,7 @@ function mangaPaperCutoff(histogram: Uint32Array, visible: number): number {
   return Math.min(0.25, baseline + 0.2 * Math.max(highKey, cast));
 }
 
-function mangaFilter(data: Uint8Array, w: number, h: number, mmPerPx: number, f: ImageFilter, len: LenFn, image?: MangaFilterContext) {
+function computeMangaState(data: Uint8Array, w: number, h: number, mmPerPx: number, f: ImageFilter, len: LenFn, image?: MangaFilterContext) {
   const o = (f.opts ?? {}) as Obj;
   const numberOpt = (key: string, index: number, fallback: number) => {
     const v = o[key] ?? f.args[index];
@@ -1916,6 +1929,91 @@ function mangaFilter(data: Uint8Array, w: number, h: number, mmPerPx: number, f:
     density[i] = 0;
     midtone[i] = 0;
   }
+
+  return {
+    density,
+    gradientPixels,
+    strokes,
+    softInk,
+    large,
+    paperActive,
+    paperInk,
+    opaque,
+    lum01,
+    inKeep,
+    lpi,
+    angle,
+    line,
+    grain,
+    seed,
+  };
+}
+
+/**
+ * Compute the resolved manga ink-density field at the filter's working resolution
+ * without burning in the halftone screen. Used by the rasterizer when `mangaTempScale`
+ * downscales a large image (e.g. a 600 dpi spread) so the halftone screen can run at
+ * native output resolution instead of upscaling a coarse downscaled dot pattern.
+ */
+export function computeMangaDensityField(
+  px: { data: Uint8Array | Uint8ClampedArray; width: number; height: number },
+  f: ImageFilter,
+  mmPerPx: number,
+  image?: MangaFilterContext,
+): MangaDensityField {
+  const data = px.data instanceof Uint8Array ? px.data : new Uint8Array(px.data);
+  const { width: w, height: h } = px;
+  const len: LenFn = (v, fb) => (v === undefined ? fb : typeof v === "number" ? v : toMm(String(v), { units: "mm", dpi: 96, k: 1 })) / mmPerPx;
+  const st = computeMangaState(data, w, h, mmPerPx, f, len, image);
+  const n = w * h;
+  const { density, gradientPixels, strokes, softInk, paperActive, paperInk, opaque, lum01, line } = st;
+  const alpha = new Uint8Array(n);
+  for (let i = 0; i < n; i++) {
+    alpha[i] = data[i * 4 + 3];
+    if (paperActive[i] === 1) {
+      const preservePaperInk = opaque[i] && ((lum01[i] < line && !paperInk.paperInk[i]) || paperInk.promoted[i]);
+      density[i] = preservePaperInk ? 1 : 0;
+      if (gradientPixels) gradientPixels[i] = 0;
+    } else if (softInk[i]) {
+      density[i] = 0;
+      if (gradientPixels) gradientPixels[i] = 0;
+    } else if (strokes[i]) {
+      density[i] = 1;
+      if (gradientPixels) gradientPixels[i] = 0;
+    }
+  }
+  return {
+    width: w,
+    height: h,
+    density,
+    gradientPixels,
+    alpha,
+    lpi: st.lpi,
+    angle: st.angle,
+    seed: st.seed,
+    grain: st.grain,
+  };
+}
+
+function mangaFilter(data: Uint8Array, w: number, h: number, mmPerPx: number, f: ImageFilter, len: LenFn, image?: MangaFilterContext) {
+  const n = w * h;
+  const {
+    density,
+    gradientPixels,
+    strokes,
+    softInk,
+    large,
+    paperActive,
+    paperInk,
+    opaque,
+    lum01,
+    inKeep,
+    lpi,
+    angle,
+    line,
+    grain,
+    seed,
+  } = computeMangaState(data, w, h, mmPerPx, f, len, image);
 
   const target = { mmPerPx, toMm: (x: number, y: number): [number, number] => [(x + 0.5) * mmPerPx, (y + 0.5) * mmPerPx] };
   const sampler = makeToneSampler(
