@@ -1337,13 +1337,6 @@ function mangaFilter(data: Uint8Array, w: number, h: number, mmPerPx: number, f:
   }
   const softHatchInk = parallelSoftHatches(softHatchCandidates, large, lum01, w, h, mmPerPx, 256, Math.PI / 2);
   for (let i = 0; i < n; i++) if (softHatchInk[i]) hatchInk[i] = 1;
-  let hasHatch = false;
-  for (let i = 0; i < n; i++) if (hatchInk[i]) {
-    hasHatch = true;
-    break;
-  }
-  const hatchDistance = hasHatch ? distanceSquared(hatchInk, w, h) : null;
-  const hatchFringeSq = tophatRadius * tophatRadius;
   const sharpSeeds = Uint8Array.from(promotedInk);
   const sharpDistance = distanceSquared(sharpSeeds, w, h);
   for (let i = 0; i < n; i++) {
@@ -1434,23 +1427,43 @@ function mangaFilter(data: Uint8Array, w: number, h: number, mmPerPx: number, f:
   const inKeep = (x: number, y: number) => keepMask?.[y * w + x] === 1;
   const softInk = closedLines;
   softInkIslands(lines, large, softLum, lum01, line, w, h, mmPerPx, inKeep, softInk);
-  for (let i = 0; i < n; i++) if (hatchDistance && hatchDistance[i] <= hatchFringeSq && !large[i] && !inKeep(i % w, Math.floor(i / w)) && (hatchInk[i] || (lum01[i] >= line && !strokes[i]))) softInk[i] = 1;
-  const softInkCore = Uint8Array.from(softInk);
-  for (let i = 0; i < n; i++) {
-    if (!softInkCore[i]) continue;
-    const x = i % w;
-    const y = Math.floor(i / w);
-    const fringeRadius = tophatRadius;
-    const fringeRadiusSq = fringeRadius * fringeRadius;
-    for (let dy = -fringeRadius; dy <= fringeRadius; dy++) for (let dx = -fringeRadius; dx <= fringeRadius; dx++) {
-      if (dx * dx + dy * dy > fringeRadiusSq) continue;
-      if (!dx && !dy) continue;
-      const xx = x + dx;
-      const yy = y + dy;
-      if (xx < 0 || yy < 0 || xx >= w || yy >= h) continue;
-      const j = yy * w + xx;
-      if (strokes[j] && !large[j] && lum01[j] >= line) softInk[j] = 1;
+  const maxFringeDistance = tophatRadius * 2;
+  const nonPaperLuminance = 1 - paper;
+  let hasFringeSeed = false;
+  for (let i = 0; i < n; i++) if ((hatchInk[i] || softInk[i]) && opaque[i] && lum01[i] <= nonPaperLuminance) {
+    hasFringeSeed = true;
+    break;
+  }
+  const fringeDistance = hasFringeSeed ? new Uint8Array(n) : null;
+  if (fringeDistance) {
+    const queue = new Int32Array(n);
+    let head = 0;
+    let tail = 0;
+    for (let i = 0; i < n; i++) if ((hatchInk[i] || softInk[i]) && opaque[i] && lum01[i] <= nonPaperLuminance) {
+      fringeDistance[i] = 1;
+      queue[tail++] = i;
     }
+    const enqueue = (i: number, depth: number) => {
+      if (fringeDistance[i] || !opaque[i] || lum01[i] > nonPaperLuminance) return;
+      fringeDistance[i] = depth + 2;
+      queue[tail++] = i;
+    };
+    while (head < tail) {
+      const current = queue[head++];
+      const depth = fringeDistance[current] - 1;
+      if (depth >= maxFringeDistance) continue;
+      const x = current % w;
+      const y = Math.floor(current / w);
+      if (x > 0) enqueue(current - 1, depth);
+      if (x + 1 < w) enqueue(current + 1, depth);
+      if (y > 0) enqueue(current - w, depth);
+      if (y + 1 < h) enqueue(current + w, depth);
+    }
+  }
+  for (let i = 0; i < n; i++) {
+    if (large[i] || inKeep(i % w, Math.floor(i / w))) continue;
+    const distance = fringeDistance?.[i] ? fringeDistance[i] - 1 : Infinity;
+    if (hatchInk[i] || (distance <= tophatRadius && lum01[i] >= line && !strokes[i]) || (distance <= maxFringeDistance && lum01[i] >= line && strokes[i])) softInk[i] = 1;
   }
   const protectedSoftInk = Uint8Array.from(softInk);
   for (let i = 0; i < n; i++) if (promotedInk[i] && !protectedSoftInk[i]) softInk[i] = 0;

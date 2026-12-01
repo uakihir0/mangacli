@@ -536,6 +536,27 @@ describe("manga finish filter", () => {
     for (let y = 25; y < 55; y++) for (let x = 35; x < 58; x++) expect(out.data[(y * width + x) * 4]).toBe(255);
   });
 
+  it("does not clear a grey contour across a paper gap from a light hatch", async () => {
+    const width = 100;
+    const height = 80;
+    const data = new Uint8Array(width * height * 4);
+    for (let i = 0; i < width * height; i++) {
+      data[i * 4] = data[i * 4 + 1] = data[i * 4 + 2] = 255;
+      data[i * 4 + 3] = 255;
+    }
+    for (const x of [30, 35, 40, 45, 50]) for (let y = 30; y < 50; y++) {
+      const i = (y * width + x) * 4;
+      data[i] = data[i + 1] = data[i + 2] = 204;
+    }
+    for (let y = 30; y < 50; y++) {
+      const i = (y * width + 53) * 4;
+      data[i] = data[i + 1] = data[i + 2] = 115;
+    }
+    const out = await applyFilters({ data, width, height }, [{ name: "manga", args: [], opts: { line: 0.3, paper: 0.15, lpi: 30, seed: 9 } }], 0.05);
+    for (let y = 32; y < 48; y++) expect(out.data[(y * width + 53) * 4]).toBe(0);
+    for (const x of [30, 35, 40, 45, 50]) for (let y = 32; y < 48; y++) expect(out.data[(y * width + x) * 4]).toBe(255);
+  });
+
   it("papers low-contrast parallel hatches inside a light blush patch", async () => {
     const width = 200;
     const height = 160;
