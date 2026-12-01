@@ -1876,7 +1876,12 @@ function mangaFilter(data: Uint8Array, w: number, h: number, mmPerPx: number, f:
     }
     if (dark[i] || strokes[i]) {
       if (!strokes[i] && softRamp[i] && rimDistance[i] > rimSq) {
-        density[i] = Math.min(betaTone === "gradient" ? 0.8 : betaTone, quantize(1 - softLum[i]));
+        if (regionTone && regionTone.mask[i] && !inKeep(x, y)) {
+          density[i] = regionTone.density[i];
+          if (gradientPixels && regionTone.isGradient[i]) gradientPixels[i] = 1;
+        } else {
+          density[i] = Math.min(betaTone === "gradient" ? 0.8 : betaTone, quantize(1 - softLum[i]));
+        }
       } else {
         density[i] = 1;
       }
@@ -1894,7 +1899,14 @@ function mangaFilter(data: Uint8Array, w: number, h: number, mmPerPx: number, f:
         d += rough * cut * 0.05 * (1 - nearest / width);
       }
     }
-    density[i] = d < paperCutoff ? 0 : quantize(d);
+    if (d < paperCutoff) {
+      density[i] = 0;
+    } else if (regionTone && regionTone.mask[i] && !inKeep(x, y) && !brightDetail[i]) {
+      density[i] = regionTone.density[i];
+      if (gradientPixels && regionTone.isGradient[i]) gradientPixels[i] = 1;
+    } else {
+      density[i] = quantize(d);
+    }
     midtone[i] = 1;
   }
   removeToneIslands(density, midtone, large, strokes, brightDetail, lum01, line, softInk, w, h, mmPerPx);

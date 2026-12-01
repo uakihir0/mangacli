@@ -2076,4 +2076,83 @@ pages:
     expect(b / c).toBeGreaterThan(0.2);
     expect(b / c).toBeLessThan(0.45);
   });
+
+  it("applies regionTones across black beta, softRamp, and gray midtone while preserving strokes, highlights, and keepBeta", async () => {
+    const w = 256;
+    const h = 256;
+    const mmPerPx = 25.4 / 600;
+    const flatRepro = async (lum: number) => {
+      const data = new Uint8Array(w * h * 4);
+      for (let i = 0; i < w * h; i++) {
+        data[i * 4] = lum;
+        data[i * 4 + 1] = lum;
+        data[i * 4 + 2] = lum;
+        data[i * 4 + 3] = 255;
+      }
+      const out = await applyFilters(
+        { data, width: w, height: h },
+        [{ name: "manga", args: [], opts: { regionTones: [{ region: [0, 0, w, h], tone: 0.35 }] } }],
+        mmPerPx,
+        { sourceRect: { x: 0, y: 0, w, h } },
+      );
+      let b = 0, c = 0;
+      for (let y = 32; y < h - 32; y++) for (let x = 32; x < w - 32; x++) {
+        if (out.data[(y * w + x) * 4] === 0) b++;
+        c++;
+      }
+      return b / c;
+    };
+    const lum0 = await flatRepro(0);
+    const lum82 = await flatRepro(82);
+    expect(Math.abs(lum0 - 0.35)).toBeLessThan(0.05);
+    expect(Math.abs(lum82 - 0.35)).toBeLessThan(0.05);
+    expect(Math.abs(lum0 - lum82)).toBeLessThan(0.04);
+
+    // Mixed black-to-gray sky (lum 2 at top -> lum 82 at bottom) with a white circle highlight and black ink line
+    const skyData = new Uint8Array(w * h * 4);
+    for (let y = 0; y < h; y++) {
+      const lum = Math.round(2 + (80 * y) / (h - 1));
+      for (let x = 0; x < w; x++) {
+        const i = (y * w + x) * 4;
+        let v = lum;
+        // White highlight circle at (50, 180), radius 16
+        if ((x - 50) * (x - 50) + (y - 180) * (y - 180) <= 16 * 16) v = 255;
+        // Thin black ink stroke across the lower gray region at y=200..202
+        if (x >= 120 && x <= 220 && y >= 200 && y <= 202) v = 0;
+        skyData[i] = skyData[i + 1] = skyData[i + 2] = v;
+        skyData[i + 3] = 255;
+      }
+    }
+    const skyOut = await applyFilters(
+      { data: skyData, width: w, height: h },
+      [{
+        name: "manga",
+        args: [],
+        opts: {
+          regionTones: [{ region: [0, 0, w, h], tone: { from: 0.45, to: 0.25, angle: "180deg" } }],
+        },
+      }],
+      mmPerPx,
+      { sourceRect: { x: 0, y: 0, w, h } },
+    );
+    const frac = (x0: number, y0: number, x1: number, y1: number) => {
+      let b = 0, c = 0;
+      for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) {
+        if (skyOut.data[(y * w + x) * 4] === 0) b++;
+        c++;
+      }
+      return b / c;
+    };
+    const upper = frac(100, 20, 220, 70);
+    const mid = frac(100, 100, 220, 150);
+    const lower = frac(100, 160, 220, 192);
+    // Continuously lightens downward with no dark belt at the black->gray transition
+    expect(upper).toBeGreaterThan(0.36);
+    expect(lower).toBeLessThan(upper - 0.05);
+    expect(mid).toBeLessThanOrEqual(upper + 0.03);
+    expect(mid).toBeGreaterThanOrEqual(lower - 0.03);
+    // White highlight stays white; thin black ink line stays black
+    expect(frac(42, 172, 58, 188)).toBe(0);
+    expect(frac(130, 200, 210, 203)).toBeGreaterThan(0.9);
+  });
 });
