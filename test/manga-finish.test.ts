@@ -140,6 +140,36 @@ describe("manga finish filter", () => {
     for (let x = 10; x < 65; x++) expect(out.data[(20 * width + x) * 4]).toBe(0);
   });
 
+  it("traverses an inactive shadow to promote a grey line on active skin", async () => {
+    const width = 120;
+    const height = 64;
+    const data = new Uint8Array(width * height * 4);
+    for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
+      const i = (y * width + x) * 4;
+      const value = x < 75 ? 102 : 230;
+      data[i] = data[i + 1] = data[i + 2] = value;
+      data[i + 3] = 255;
+    }
+    for (let y = 27; y <= 33; y++) for (let x = 0; x < width; x++) {
+      const i = (y * width + x) * 4;
+      data[i] = data[i + 1] = data[i + 2] = 230;
+    }
+    for (let x = 8; x < 21; x++) {
+      const i = (30 * width + x) * 4;
+      data[i] = data[i + 1] = data[i + 2] = 0;
+    }
+    for (let x = 21; x < 109; x++) {
+      const i = (30 * width + x) * 4;
+      data[i] = data[i + 1] = data[i + 2] = 166;
+    }
+    const out = await applyFilters(
+      { data, width, height },
+      [{ name: "manga", args: [], opts: { paper: [[0, 0, width, height]], paperCutoff: 0.15, lpi: 30 } }],
+      0.05,
+    );
+    for (let x = 92; x < 109; x++) expect(out.data[(30 * width + x) * 4]).toBe(0);
+  });
+
   it("lets keepBeta regions preserve ink where they overlap paper regions", async () => {
     const width = 48;
     const height = 48;
