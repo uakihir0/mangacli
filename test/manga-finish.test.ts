@@ -2221,4 +2221,99 @@ pages:
     expect(outsideRect).toBeGreaterThan(0.5);
     expect(insideRect).toBeLessThan(0.25);
   });
+
+  it("preserves regionTones density at native 600 dpi when mangaTempScale downscales a large image", async () => {
+    // 50mm x 34mm at 600 dpi is ~1181x803 (~948k px). With maxOutputPixels=3_200_000,
+    // mangaTempScale caps the working raster at 100k px (boost ~0.325, matching a 600 dpi spread
+    // hitting the 16M cap). Halftone screening must still run at native 600 dpi rather than
+    // aliasing into a ~50% checkerboard at the downscaled temp resolution.
+    expect(mangaTempScale(1181, 803, 1, 3_200_000)).toBeLessThan(0.4);
+    expect(mangaTempScale(8740, 6213, 1, 200_000_000)).toBeLessThan(0.6);
+
+    const w = 600;
+    const h = 408;
+    const raw = Buffer.alloc(w * h * 4);
+    for (let y = 0; y < h; y++) {
+      // Top half near-black (lum 4), bottom half mid-gray (lum 82)
+      const lum = y < h / 2 ? 4 : 82;
+      for (let x = 0; x < w; x++) {
+        const i = (y * w + x) * 4;
+        raw[i] = raw[i + 1] = raw[i + 2] = lum;
+        raw[i + 3] = 255;
+      }
+    }
+    // White highlight patch in bottom-right, solid keepBeta patch in top-right
+    for (let y = 300; y < 380; y++) for (let x = 460; x < 560; x++) {
+      const i = (y * w + x) * 4;
+      raw[i] = raw[i + 1] = raw[i + 2] = 255;
+    }
+    const png = await sharp(raw, { raw: { width: w, height: h, channels: 4 } }).png().toBuffer();
+    const dataUri = `data:image/png;base64,${png.toString("base64")}`;
+
+    const run = async (toneYaml: string) => {
+      const doc = {
+        mangacli: 1 as const,
+        page: { size: ["50mm", "34mm"] as [string, string], bleed: "0mm" },
+        assets: { img: { src: dataUri } },
+        pages: [{
+          id: "p1",
+          layout: { rows: [{ height: 1, cols: [1] }] },
+          panels: [{
+            id: "a",
+            bleed: ["top", "bottom", "left", "right"] as ("top" | "bottom" | "left" | "right")[],
+            border: "none" as const,
+            layers: [{
+              image: "img",
+              at: ["50%", "50%"] as [string, string],
+              size: ["100%", "100%"] as [string, string],
+              fit: "fill" as const,
+              finish: {
+                style: "manga" as const,
+                keepBeta: [[460, 20, 100, 100]] as [number, number, number, number][],
+                regionTones: [{ region: [0, 0, w, h] as [number, number, number, number], tone: JSON.parse(toneYaml) }],
+              },
+            }],
+          }],
+        }],
+      };
+      const res = await render(doc, {
+        dpi: 600,
+        colorMode: "mono",
+        format: "png",
+        crop: "trim",
+        limits: { maxOutputPixels: 3_200_000 },
+      });
+      const { data, info } = await sharp(res.pages[0]!.data).raw().toBuffer({ resolveWithObject: true });
+      const frac = (sx: number, sy: number, sw: number, sh: number) => {
+        const x0 = Math.round((sx / w) * info.width);
+        const y0 = Math.round((sy / h) * info.height);
+        const x1 = Math.round(((sx + sw) / w) * info.width);
+        const y1 = Math.round(((sy + sh) / h) * info.height);
+        let b = 0, c = 0;
+        for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) {
+          if (data[(y * info.width + x) * info.channels] === 0) b++;
+          c++;
+        }
+        return b / c;
+      };
+      return { frac };
+    };
+
+    const flat = await run("0.35");
+    expect(flat.frac(40, 40, 200, 100)).toBeGreaterThan(0.32);
+    expect(flat.frac(40, 40, 200, 100)).toBeLessThan(0.38);
+    expect(flat.frac(40, 240, 200, 100)).toBeGreaterThan(0.32);
+    expect(flat.frac(40, 240, 200, 100)).toBeLessThan(0.38);
+    // keepBeta stays solid black, white highlight stays white
+    expect(flat.frac(480, 40, 60, 60)).toBeGreaterThan(0.99);
+    expect(flat.frac(480, 320, 60, 60)).toBeLessThan(0.01);
+
+    const grad = await run('{"from":0.46,"to":0.26,"angle":"180deg"}');
+    const upper = grad.frac(40, 20, 200, 60);
+    const lower = grad.frac(40, 330, 200, 60);
+    expect(upper).toBeGreaterThan(0.41);
+    expect(upper).toBeLessThan(0.48);
+    expect(lower).toBeGreaterThan(0.23);
+    expect(lower).toBeLessThan(0.31);
+  });
 });
