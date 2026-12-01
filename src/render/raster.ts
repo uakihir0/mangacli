@@ -935,7 +935,9 @@ export class RasterBackend {
       const cacheKey = `${pix0.width}x${pix0.height}|${filterMmPerPx}|${outputMmPerPx}|${extractedRect.x},${extractedRect.y},${extractedRect.w},${extractedRect.h}`;
       let field = this.mangaFieldCache.get(n)?.key === cacheKey ? this.mangaFieldCache.get(n)!.field : undefined;
       if (!field) {
-        const pre = outputFilters.length > 1 ? await applyFilters(pix0, outputFilters.slice(0, -1), filterMmPerPx, filterImage) : pix0;
+        const pre = outputFilters.length > 1
+          ? await applyFilters(pix0, mangaOutputFilters(outputFilters.slice(0, -1), filterMmPerPx), filterMmPerPx, filterImage)
+          : pix0;
         field = computeMangaDensityField(pre, outputFilters[outputFilters.length - 1], filterMmPerPx, filterImage);
         this.mangaFieldCache.set(n, { key: cacheKey, field });
       }
