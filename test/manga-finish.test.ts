@@ -170,6 +170,22 @@ describe("manga finish filter", () => {
     for (let x = 92; x < 109; x++) expect(out.data[(30 * width + x) * 4]).toBe(0);
   });
 
+  it("clears a uniform threshold-luminance field consistently across columns", async () => {
+    const width = 160;
+    const height = 64;
+    const data = new Uint8Array(width * height * 4);
+    for (let i = 0; i < width * height; i++) {
+      data[i * 4] = data[i * 4 + 1] = data[i * 4 + 2] = 153;
+      data[i * 4 + 3] = 255;
+    }
+    const out = await applyFilters(
+      { data, width, height },
+      [{ name: "manga", args: [], opts: { paper: [[0, 0, width, height]], paperCutoff: 0.15, lpi: 30 } }],
+      0.05,
+    );
+    for (let i = 0; i < width * height; i++) expect(out.data[i * 4]).toBe(255);
+  });
+
   it("lets keepBeta regions preserve ink where they overlap paper regions", async () => {
     const width = 48;
     const height = 48;

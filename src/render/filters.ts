@@ -887,7 +887,7 @@ function paperPromotionMask(lum: Float32Array, opaque: Uint8Array, paper: Uint8A
   const stride = w + 1;
   const visiblePrefix = new Uint32Array(stride * h);
   const greyPrefix = new Uint32Array(stride * h);
-  const luminancePrefix = new Float32Array(stride * h);
+  const luminancePrefix = new Float64Array(stride * h);
   for (let y = 0; y < h; y++) {
     const row = y * stride;
     let visible = 0;
