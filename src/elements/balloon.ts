@@ -879,7 +879,7 @@ function applyTails(contour: ShapeContour, tails: Obj[], tc: TailCtx): TailResul
         { x: face.x, y: face.y }, { x: face.x + face.w, y: face.y },
         { x: face.x + face.w, y: face.y + face.h }, { x: face.x, y: face.y + face.h },
       ], clearance) }] : obstacles;
-      const boundary = speaker && ctx.panelPoly
+      const boundary = speaker && ctx.panelPoly && plan.props.clip !== "none"
         ? [offsetPolygon(ctx.panelPoly, -clearance).map(p => [p.x, p.y] as [number, number])]
         : frame;
       return { boundary, avoid };

@@ -12,8 +12,8 @@ function paths(node: Node, id: string): PathNode[] {
   if (node.kind === "group") return node.children.flatMap(n => paths(n, id));
   return node.kind === "path" && node.tag?.elementId === id ? [node] : [];
 }
-async function scene(tail = "to: [90mm, 35mm]", obstacle = "52.5mm, 35mm", as = "say", first = false, pageLayer = false, neighborSize = "4mm, 4mm", sourceProps = "", mouth?: [number, number], sourceSize = "20mm, 20mm", face?: [number, number, number, number]) {
-  const source = `- { balloon: "", id: source, as: ${as}, hand: clean, ${sourceProps} size: [${sourceSize}], at: [40mm, 35mm]${mouth ? ", who: hero" : ""}${tail ? `, tail: { ${tail} }` : ""} }`;
+async function scene(tail = "to: [90mm, 35mm]", obstacle = "52.5mm, 35mm", as = "say", first = false, pageLayer = false, neighborSize = "4mm, 4mm", sourceProps = "", mouth?: [number, number], sourceSize = "20mm, 20mm", face?: [number, number, number, number], sourceAt = "40mm, 35mm") {
+  const source = `- { balloon: "", id: source, as: ${as}, hand: clean, ${sourceProps} size: [${sourceSize}], at: [${sourceAt}]${mouth ? ", who: hero" : ""}${tail ? `, tail: { ${tail} }` : ""} }`;
   const neighbor = `- { balloon: "", id: neighbor, hand: clean, size: [${neighborSize}], minSize: [0mm, 0mm], padding: 0mm, at: [${obstacle}], tail: none }`;
   const figure = '- { image: art, at: [0mm, 0mm], anchor: top-left, size: [160mm, 80mm], fit: fill }';
   const layers = [...(mouth ? [figure] : []), ...(first ? [neighbor, source] : [source, neighbor])].map(s => `${pageLayer ? "      " : "          "}${s}`).join("\n");
@@ -87,6 +87,15 @@ describe("tail avoidance", () => {
     const routed = await render("");
     expect(routed.source).toEqual(none.source);
     expect(routed.warnings).toContainEqual(expect.objectContaining({ code: "BALLOON_TAIL_NO_SPEAKER_ROUTE", severity: "warning", elementId: "source" }));
+  });
+
+  it("keeps a speaker-facing retry at the panel edge when clip is none", async () => {
+    const routed = await scene("", "100mm, 65mm", "say", false, false, "4mm, 4mm", "clip: none,", [40, 0.05], "20mm, 20mm", undefined, "40mm, 10.1mm");
+    const { frame, tails } = routed.edit!;
+    const { root, tip } = tails![0];
+    expect(tip.y).toBeLessThan(frame.y + 0.05);
+    expect((tip.x - root.x) * (frame.x + 40 - root.x) + (tip.y - root.y) * (frame.y + 0.05 - root.y)).toBeGreaterThan(0);
+    expect(routed.warnings).toEqual([]);
   });
 
   it("routes a negative direction whose alternative root rounds to zero", async () => {
