@@ -789,17 +789,21 @@ function promoteThinFeatures(lum: Float32Array, closing: Float32Array, large: Ui
   const maxLineWidth = Math.ceil(0.22 / mmPerPx) + 2;
   const maxRadiusSquared = ((maxLineWidth + 1) / 2) ** 2;
   const minContrast = 0.025;
+  const reachesShoulder = (x: number, y: number, dx: number, dy: number, shoulder: number) => {
+    for (let step = 1; step <= radius; step++) {
+      x += dx;
+      y += dy;
+      if (x < 0 || x >= w || y < 0 || y >= h) return false;
+      if (lum[y * w + x] >= shoulder) return true;
+    }
+    return false;
+  };
   const hasDarkTrough = (i: number, x: number, y: number) => {
     const shoulder = lum[i] + minContrast;
-    const horizontal = x >= radius && x + radius < w;
-    const vertical = y >= radius && y + radius < h;
-    const pitch = radius * w;
-    return (horizontal && lum[i - radius] >= shoulder && lum[i + radius] >= shoulder) ||
-      (vertical && lum[i - pitch] >= shoulder && lum[i + pitch] >= shoulder) ||
-      (horizontal && vertical && (
-        (lum[i - pitch - radius] >= shoulder && lum[i + pitch + radius] >= shoulder) ||
-        (lum[i - pitch + radius] >= shoulder && lum[i + pitch - radius] >= shoulder)
-      ));
+    return (reachesShoulder(x, y, -1, 0, shoulder) && reachesShoulder(x, y, 1, 0, shoulder)) ||
+      (reachesShoulder(x, y, 0, -1, shoulder) && reachesShoulder(x, y, 0, 1, shoulder)) ||
+      (reachesShoulder(x, y, -1, -1, shoulder) && reachesShoulder(x, y, 1, 1, shoulder)) ||
+      (reachesShoulder(x, y, 1, -1, shoulder) && reachesShoulder(x, y, -1, 1, shoulder));
   };
   const visited = new Uint8Array(n);
   const stack = new Int32Array(n);
