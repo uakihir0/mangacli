@@ -427,6 +427,24 @@ describe("manga finish filter", () => {
     expect(shadesAt(auto, 114, 118)).toEqual(new Set([0]));
   });
 
+  it("caps the automatic paper cutoff at 0.25", async () => {
+    const width = 120;
+    const height = 80;
+    const data = new Uint8Array(width * height * 4);
+    for (let i = 0; i < width * height; i++) {
+      data[i * 4] = data[i * 4 + 1] = data[i * 4 + 2] = 255;
+      data[i * 4 + 3] = 255;
+    }
+    for (let y = 0; y < height; y++) for (let x = 0; x < 24; x++) {
+      const i = (y * width + x) * 4;
+      data[i] = data[i + 1] = data[i + 2] = 80;
+    }
+    const out = await applyFilters({ data, width, height }, [{ name: "manga", args: [], opts: { lpi: 30, seed: 9 } }], 0.05);
+    let black = 0;
+    for (let y = 10; y < 70; y++) for (let x = 4; x < 20; x++) if (out.data[(y * width + x) * 4] === 0) black++;
+    expect(black).toBeGreaterThan(0);
+  });
+
   it("keeps a dark image's white cutoff when it only has a small highlight", async () => {
     const px = sourcePixels();
     for (let i = 0; i < px.data.length; i += 4) {

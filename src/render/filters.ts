@@ -683,7 +683,7 @@ function mangaPaperCutoff(histogram: Uint32Array, visible: number): number {
   if (highlights < visible * 0.45) return baseline;
   const highKey = clamp01((white / visible - 0.4) / 0.08);
   const cast = clamp01((250 - whitePoint) / 30);
-  return baseline + 0.2 * Math.max(highKey, cast);
+  return Math.min(0.25, baseline + 0.2 * Math.max(highKey, cast));
 }
 
 function mangaFilter(data: Uint8Array, w: number, h: number, mmPerPx: number, f: ImageFilter, len: LenFn, image?: MangaFilterContext) {
