@@ -462,126 +462,8 @@ function boxMean(src: Float32Array, opaque: Uint8Array, w: number, h: number, ra
   return out;
 }
 
-function sourceInkEdges(sharpInk: Uint8Array, large: Uint8Array, w: number, h: number, mmPerPx: number, radius: number): Uint8Array {
-  const n = w * h;
-  const minPixels = Math.max(4, Math.ceil(0.5 / (mmPerPx * mmPerPx)));
-  const comp = new Int32Array(n).fill(-1);
-  const stack = new Int32Array(n);
-  const centerX: number[] = [];
-  const centerY: number[] = [];
-  const angles: number[] = [];
-  const candidates: boolean[] = [];
-  for (let start = 0; start < n; start++) {
-    if (!sharpInk[start] || large[start] || comp[start] >= 0) continue;
-    const label = centerX.length;
-    let top = 0;
-    let area = 0;
-    let sumX = 0;
-    let sumY = 0;
-    let sumXX = 0;
-    let sumYY = 0;
-    let sumXY = 0;
-    comp[start] = label;
-    stack[top++] = start;
-    while (top) {
-      const cur = stack[--top];
-      const x = cur % w;
-      const y = Math.floor(cur / w);
-      area++;
-      sumX += x;
-      sumY += y;
-      sumXX += x * x;
-      sumYY += y * y;
-      sumXY += x * y;
-      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
-        if (!dx && !dy) continue;
-        const xx = x + dx;
-        const yy = y + dy;
-        if (xx < 0 || yy < 0 || xx >= w || yy >= h) continue;
-        const ni = yy * w + xx;
-        if (!sharpInk[ni] || large[ni] || comp[ni] >= 0) continue;
-        comp[ni] = label;
-        stack[top++] = ni;
-      }
-    }
-    const meanX = sumX / area;
-    const meanY = sumY / area;
-    const varianceX = sumXX / area - meanX * meanX;
-    const varianceY = sumYY / area - meanY * meanY;
-    const covariance = sumXY / area - meanX * meanY;
-    const trace = varianceX + varianceY;
-    const spread = Math.sqrt(Math.max(0, (varianceX - varianceY) ** 2 + 4 * covariance * covariance));
-    const major = (trace + spread) / 2;
-    const minor = Math.max(0, (trace - spread) / 2);
-    centerX.push(meanX);
-    centerY.push(meanY);
-    angles.push(Math.atan2(2 * covariance, varianceX - varianceY) / 2);
-    candidates.push(area >= 3 && area < minPixels && Math.sqrt(major / Math.max(0.25, minor)) >= 2.5 && Math.sqrt(12 * minor + 1) <= 2.5);
-  }
-  const parent = new Int32Array(centerX.length).fill(-1);
-  const cells = new Map<string, number[]>();
-  const clusterRadius = Math.max(3, Math.round(0.4 / mmPerPx));
-  for (let i = 0; i < candidates.length; i++) if (candidates[i]) {
-    parent[i] = i;
-    const key = `${Math.floor(centerX[i] / clusterRadius)},${Math.floor(centerY[i] / clusterRadius)}`;
-    const cell = cells.get(key) ?? [];
-    cell.push(i);
-    cells.set(key, cell);
-  }
-  const find = (i: number): number => {
-    while (parent[i] !== i) {
-      parent[i] = parent[parent[i]];
-      i = parent[i];
-    }
-    return i;
-  };
-  const union = (a: number, b: number) => {
-    const ra = find(a);
-    const rb = find(b);
-    if (ra === rb) return;
-    parent[rb] = ra;
-  };
-  const radiusSquared = clusterRadius * clusterRadius;
-  for (let i = 0; i < candidates.length; i++) if (candidates[i]) {
-    const cx = Math.floor(centerX[i] / clusterRadius);
-    const cy = Math.floor(centerY[i] / clusterRadius);
-    for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
-      for (const j of cells.get(`${cx + dx},${cy + dy}`) ?? []) {
-        if (j <= i) continue;
-        const ddx = centerX[i] - centerX[j];
-        const ddy = centerY[i] - centerY[j];
-        if (ddx * ddx + ddy * ddy > radiusSquared) continue;
-        let da = Math.abs(angles[i] - angles[j]) % Math.PI;
-        if (da > Math.PI / 2) da = Math.PI - da;
-        if (da <= Math.PI / 12) union(i, j);
-      }
-    }
-  }
-  const sizes = new Int32Array(centerX.length);
-  for (let i = 0; i < candidates.length; i++) if (candidates[i]) sizes[find(i)]++;
-  const hatch = new Uint8Array(centerX.length);
-  for (let i = 0; i < candidates.length; i++) if (candidates[i] && sizes[find(i)] >= 3) hatch[i] = 1;
-  const out = new Uint8Array(n);
-  const dilateRadius = Math.max(1, Math.min(3, radius));
-  const dilateRadiusSquared = dilateRadius * dilateRadius;
-  for (let i = 0; i < n; i++) {
-    if (comp[i] < 0 || hatch[comp[i]]) continue;
-    const x = i % w;
-    const y = Math.floor(i / w);
-    for (let dy = -dilateRadius; dy <= dilateRadius; dy++) for (let dx = -dilateRadius; dx <= dilateRadius; dx++) {
-      if (dx * dx + dy * dy > dilateRadiusSquared) continue;
-      const xx = x + dx;
-      const yy = y + dy;
-      if (xx < 0 || yy < 0 || xx >= w || yy >= h) continue;
-      const ni = yy * w + xx;
-      if (!large[ni]) out[ni] = 1;
-    }
-  }
-  return out;
-}
-
 /** absorb tiny tone islands into their dominant stable neighbour */
-function removeToneIslands(density: Float32Array, midtone: Uint8Array, large: Uint8Array, strokes: Uint8Array, sourceLum: Float32Array, line: number, softInk: Uint8Array, sourceLinks: Uint8Array, w: number, h: number, mmPerPx: number) {
+function removeToneIslands(density: Float32Array, midtone: Uint8Array, large: Uint8Array, strokes: Uint8Array, sourceLum: Float32Array, line: number, softInk: Uint8Array, w: number, h: number, mmPerPx: number) {
   const n = w * h;
   const minPixels = Math.max(4, Math.ceil(0.5 / (mmPerPx * mmPerPx)));
   const comp = new Int32Array(n).fill(-1);
@@ -590,7 +472,6 @@ function removeToneIslands(density: Float32Array, midtone: Uint8Array, large: Ui
   const values: number[] = [];
   const sourceMinima: number[] = [];
   const touchesContour: boolean[] = [];
-  const touchesNearBlack: boolean[] = [];
   const adjacent: Map<number, number>[] = [];
   const external: Map<number, number>[] = [];
   for (let start = 0; start < n; start++) {
@@ -601,7 +482,6 @@ function removeToneIslands(density: Float32Array, midtone: Uint8Array, large: Ui
     values.push(dv);
     sourceMinima.push(sourceLum[start]);
     touchesContour.push(false);
-    touchesNearBlack.push(false);
     adjacent.push(new Map());
     external.push(new Map());
     let top = 0;
@@ -613,7 +493,6 @@ function removeToneIslands(density: Float32Array, midtone: Uint8Array, large: Ui
       const cy = Math.floor(cur / w);
       areas[label]++;
       sourceMinima[label] = Math.min(sourceMinima[label], sourceLum[cur]);
-      if (sourceLinks[cur]) touchesNearBlack[label] = true;
       for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
         if (!dx && !dy) continue;
         const x = cx + dx;
@@ -625,9 +504,8 @@ function removeToneIslands(density: Float32Array, midtone: Uint8Array, large: Ui
             comp[ni] = label;
             stack[top++] = ni;
           }
-        } else {
-          if (large[ni] || (strokes[ni] && !softInk[ni])) touchesContour[label] = true;
-          else if (sourceLinks[ni]) touchesNearBlack[label] = true;
+        } else if (large[ni] || (strokes[ni] && !softInk[ni])) {
+          touchesContour[label] = true;
         }
       }
     }
@@ -650,7 +528,7 @@ function removeToneIslands(density: Float32Array, midtone: Uint8Array, large: Ui
   const replace = new Float32Array(areas.length).fill(-1);
   const eligible = areas.map((area, label) => {
     if (!values[label] || area >= minPixels || touchesContour[label]) return false;
-    if (sourceMinima[label] < line || touchesNearBlack[label]) {
+    if (sourceMinima[label] < line) {
       replace[label] = 1;
       return false;
     }
@@ -1410,8 +1288,6 @@ function mangaFilter(data: Uint8Array, w: number, h: number, mmPerPx: number, f:
       if (local <= line + 0.15) strokes[i] = 1;
     }
   }
-  const sourceLinks = sourceInkEdges(sharpInk, large, w, h, mmPerPx, tophatRadius);
-
   const thinPromotion = promoteThinFeatures(lum01, large, promotedInk, w, h, mmPerPx, line);
   for (let i = 0; i < n; i++) if (thinPromotion[i]) {
     promotedInk[i] = 1;
@@ -1556,7 +1432,7 @@ function mangaFilter(data: Uint8Array, w: number, h: number, mmPerPx: number, f:
     density[i] = d < paper ? 0 : quantize(d);
     midtone[i] = 1;
   }
-  removeToneIslands(density, midtone, large, strokes, lum01, line, softInk, sourceLinks, w, h, mmPerPx);
+  removeToneIslands(density, midtone, large, strokes, lum01, line, softInk, w, h, mmPerPx);
   paperSmallSoftShadeIslands(density, lum01, closing, gradientLocal, large, strokes, softInk, w, h, mmPerPx);
 
   const target = { mmPerPx, toMm: (x: number, y: number): [number, number] => [(x + 0.5) * mmPerPx, (y + 0.5) * mmPerPx] };

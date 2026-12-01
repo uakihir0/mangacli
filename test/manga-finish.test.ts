@@ -879,6 +879,30 @@ describe("manga finish filter", () => {
     expect(black).toBeGreaterThan(0);
   });
 
+  it("keeps a small grey patch tonal across a two-pixel paper gap from a contour", async () => {
+    const width = 100;
+    const height = 80;
+    const data = new Uint8Array(width * height * 4);
+    for (let i = 0; i < width * height; i++) {
+      data[i * 4] = data[i * 4 + 1] = data[i * 4 + 2] = 255;
+      data[i * 4 + 3] = 255;
+    }
+    for (let y = 20; y < 60; y++) {
+      const i = (y * width + 40) * 4;
+      data[i] = data[i + 1] = data[i + 2] = 0;
+    }
+    for (let y = 32; y < 44; y++) for (let x = 43; x < 55; x++) {
+      const i = (y * width + x) * 4;
+      data[i] = data[i + 1] = data[i + 2] = 180;
+    }
+    const out = await applyFilters({ data, width, height }, [{ name: "manga", args: [], opts: { betaMinSize: 1, line: 0.15, lpi: 30, seed: 9 } }], 0.05);
+    let black = 0;
+    for (let y = 32; y < 44; y++) for (let x = 43; x < 55; x++) {
+      if (out.data[(y * width + x) * 4] === 0) black++;
+    }
+    expect(black / (12 * 12)).toBeLessThan(0.95);
+  });
+
   it("keeps a dark image's white cutoff when it only has a small highlight", async () => {
     const px = sourcePixels();
     for (let i = 0; i < px.data.length; i += 4) {
