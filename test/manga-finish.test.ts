@@ -287,6 +287,26 @@ describe("manga finish filter", () => {
     for (let x = 250; x < 330; x++) expect(out.data[(120 * width + x) * 4]).toBe(0);
   });
 
+  it("keeps a one-pixel black stroke leaving a beta mass black over grey", async () => {
+    const width = 160;
+    const height = 100;
+    const data = new Uint8Array(width * height * 4);
+    for (let i = 0; i < width * height; i++) {
+      data[i * 4] = data[i * 4 + 1] = data[i * 4 + 2] = 179;
+      data[i * 4 + 3] = 255;
+    }
+    for (let y = 25; y < 75; y++) for (let x = 20; x < 70; x++) {
+      const i = (y * width + x) * 4;
+      data[i] = data[i + 1] = data[i + 2] = 0;
+    }
+    for (let x = 60; x < 145; x++) {
+      const i = (50 * width + x) * 4;
+      data[i] = data[i + 1] = data[i + 2] = 0;
+    }
+    const out = await applyFilters({ data, width, height }, [{ name: "manga", args: [], opts: { betaMinSize: 1, lpi: 30, seed: 9 } }], 0.05);
+    for (let x = 85; x < 140; x++) expect(out.data[(50 * width + x) * 4]).toBe(0);
+  });
+
   it("preserves the full width of an ink fold inside dark grey tone", async () => {
     const px = sourcePixels();
     for (let y = 0; y < px.height; y++) for (let x = 0; x < px.width; x++) {
@@ -380,6 +400,119 @@ describe("manga finish filter", () => {
       expect(black / count).toBeLessThan(0.95);
       expect(black / count).toBeGreaterThan(0.2);
     }
+  });
+
+  it.each([
+    ["white", 255],
+    ["grey", 179],
+  ] as const)("promotes a sharp grey line on %s to black ink", async (_name, background) => {
+    const width = 100;
+    const height = 80;
+    const data = new Uint8Array(width * height * 4);
+    for (let i = 0; i < width * height; i++) {
+      data[i * 4] = data[i * 4 + 1] = data[i * 4 + 2] = background;
+      data[i * 4 + 3] = 255;
+    }
+    for (let x = 20; x < 80; x++) {
+      const i = (40 * width + x) * 4;
+      data[i] = data[i + 1] = data[i + 2] = 115;
+    }
+    const out = await applyFilters({ data, width, height }, [{ name: "manga", args: [], opts: { line: 0.15, lpi: 30, seed: 9 } }], 0.05);
+    for (let x = 22; x < 78; x++) expect(out.data[(40 * width + x) * 4]).toBe(0);
+  });
+
+  it("leaves low-contrast soft hatching on white as paper", async () => {
+    const width = 100;
+    const height = 80;
+    const data = new Uint8Array(width * height * 4);
+    for (let i = 0; i < width * height; i++) {
+      data[i * 4] = data[i * 4 + 1] = data[i * 4 + 2] = 255;
+      data[i * 4 + 3] = 255;
+    }
+    for (const x of [30, 35, 40, 45, 50, 55]) for (let y = 30; y < 50; y++) {
+      const i = (y * width + x) * 4;
+      data[i] = data[i + 1] = data[i + 2] = 204;
+    }
+    const out = await applyFilters({ data, width, height }, [{ name: "manga", args: [], opts: { paper: 0.15, line: 0.15, lpi: 30, seed: 9 } }], 0.05);
+    for (let y = 25; y < 55; y++) for (let x = 25; x < 61; x++) expect(out.data[(y * width + x) * 4]).toBe(255);
+  });
+
+  it("fills a weak segment of a sharp grey line from its strong neighbors", async () => {
+    const width = 100;
+    const height = 80;
+    const data = new Uint8Array(width * height * 4);
+    for (let i = 0; i < width * height; i++) {
+      data[i * 4] = data[i * 4 + 1] = data[i * 4 + 2] = 179;
+      data[i * 4 + 3] = 255;
+    }
+    for (let x = 20; x < 80; x++) {
+      const i = (40 * width + x) * 4;
+      const value = x >= 45 && x < 50 ? 138 : 115;
+      data[i] = data[i + 1] = data[i + 2] = value;
+    }
+    const out = await applyFilters({ data, width, height }, [{ name: "manga", args: [], opts: { line: 0.3, paper: 0.15, lpi: 30, seed: 9 } }], 0.05);
+    for (let x = 20; x < 80; x++) expect(out.data[(40 * width + x) * 4]).toBe(0);
+  });
+
+  it("leaves a cluster of sharp grey parallel hatches on paper", async () => {
+    const width = 100;
+    const height = 80;
+    const data = new Uint8Array(width * height * 4);
+    for (let i = 0; i < width * height; i++) {
+      data[i * 4] = data[i * 4 + 1] = data[i * 4 + 2] = 255;
+      data[i * 4 + 3] = 255;
+    }
+    for (const x of [40, 44, 48, 52]) for (let y = 30; y < 50; y++) {
+      const i = (y * width + x) * 4;
+      data[i] = data[i + 1] = data[i + 2] = 115;
+    }
+    const out = await applyFilters({ data, width, height }, [{ name: "manga", args: [], opts: { line: 0.3, paper: 0.15, lpi: 30, seed: 9 } }], 0.05);
+    for (let y = 25; y < 55; y++) for (let x = 35; x < 58; x++) expect(out.data[(y * width + x) * 4]).toBe(255);
+  });
+
+  it("papers low-contrast parallel hatches inside a light blush patch", async () => {
+    const width = 200;
+    const height = 160;
+    const data = new Uint8Array(width * height * 4);
+    for (let i = 0; i < width * height; i++) {
+      data[i * 4] = data[i * 4 + 1] = data[i * 4 + 2] = 255;
+      data[i * 4 + 3] = 255;
+    }
+    for (let y = 20; y < 130; y++) for (let x = 20; x < 180; x++) {
+      const i = (y * width + x) * 4;
+      data[i] = data[i + 1] = data[i + 2] = 199;
+    }
+    for (let x = 25; x < 175; x += 6) for (let y = 25; y < 125; y++) {
+      const i = (y * width + x) * 4;
+      data[i] = data[i + 1] = data[i + 2] = 174;
+    }
+    const out = await applyFilters({ data, width, height }, [{ name: "manga", args: [], opts: { line: 0.3, paper: 0.15, lpi: 30, seed: 9 } }], 0.1);
+    for (let y = 25; y < 125; y++) for (let x = 25; x < 175; x++) expect(out.data[(y * width + x) * 4]).toBe(255);
+  });
+
+  it("papers a light hatch cluster with mixed stroke angles", async () => {
+    const width = 100;
+    const height = 80;
+    const data = new Uint8Array(width * height * 4);
+    for (let i = 0; i < width * height; i++) {
+      data[i * 4] = data[i * 4 + 1] = data[i * 4 + 2] = 255;
+      data[i * 4 + 3] = 255;
+    }
+    for (let y = 20; y < 60; y++) for (let x = 20; x < 80; x++) {
+      const i = (y * width + x) * 4;
+      data[i] = data[i + 1] = data[i + 2] = 199;
+    }
+    for (let y = 32; y <= 48; y++) {
+      const i = (y * width + 44) * 4;
+      data[i] = data[i + 1] = data[i + 2] = 174;
+    }
+    for (let offset = 0; offset <= 8; offset++) {
+      const up = (31 + offset) * width + 48 + offset;
+      const down = (52 - offset) * width + 48 + offset;
+      for (const i of [up, down]) data[i * 4] = data[i * 4 + 1] = data[i * 4 + 2] = 174;
+    }
+    const out = await applyFilters({ data, width, height }, [{ name: "manga", args: [], opts: { line: 0.3, paper: 0.15, lpi: 30, seed: 9 } }], 0.05);
+    for (let y = 31; y <= 52; y++) for (let x = 44; x <= 56; x++) expect(out.data[(y * width + x) * 4], `at ${x},${y}`).toBe(255);
   });
 
   it("keeps a smooth dark-to-light ramp out of solid black", async () => {
@@ -482,6 +615,29 @@ describe("manga finish filter", () => {
     let black = 0;
     for (let y = 34; y < 46; y++) for (let x = 54; x < 66; x++) if (out.data[(y * width + x) * 4] === 0) black++;
     expect(black).toBe(0);
+  });
+
+  it("preserves nearby near-black marks with different orientations", async () => {
+    const width = 120;
+    const height = 80;
+    const data = new Uint8Array(width * height * 4);
+    for (let i = 0; i < width * height; i++) {
+      data[i * 4] = data[i * 4 + 1] = data[i * 4 + 2] = 255;
+      data[i * 4 + 3] = 255;
+    }
+    for (let x = 40; x < 45; x++) {
+      const i = (40 * width + x) * 4;
+      data[i] = data[i + 1] = data[i + 2] = 30;
+    }
+    for (let y = 45; y < 50; y++) {
+      const i = (y * width + 50) * 4;
+      data[i] = data[i + 1] = data[i + 2] = 30;
+    }
+    const out = await applyFilters({ data, width, height }, [{ name: "manga", args: [], opts: { betaMinSize: 1, line: 0.3, lpi: 30, seed: 9 } }], 0.05);
+    for (let x = 40; x < 45; x++) {
+      expect(out.data[(40 * width + x) * 4]).toBe(0);
+    }
+    for (let y = 45; y < 50; y++) expect(out.data[(y * width + 50) * 4]).toBe(0);
   });
 
   it("keeps near-black mouth lines and their light edge from becoming paper", async () => {

@@ -694,30 +694,113 @@ function removeToneIslands(density: Float32Array, midtone: Uint8Array, large: Ui
   }
 }
 
-function softInkIslands(lines: Uint8Array, large: Uint8Array, sourceSoft: Float32Array, w: number, h: number, mmPerPx: number, isKept: (x: number, y: number) => boolean, out: Uint8Array) {
+function paperSmallSoftShadeIslands(density: Float32Array, sourceLum: Float32Array, closing: Float32Array, gradientLocal: Float32Array, large: Uint8Array, strokes: Uint8Array, softInk: Uint8Array, w: number, h: number, mmPerPx: number) {
+  const n = w * h;
+  const candidates = new Uint8Array(n);
+  for (let i = 0; i < n; i++) {
+    const topHat = closing[i] - sourceLum[i];
+    if (!large[i] && !softInk[i] && sourceLum[i] >= 0.52 && sourceLum[i] < 0.9 && topHat >= 0.02 && topHat <= 0.4) candidates[i] = 1;
+  }
+  const maxPixels = 0.5 / (mmPerPx * mmPerPx);
+  const comp = new Int32Array(n).fill(-1);
+  const stack = new Int32Array(n);
+  for (let start = 0; start < n; start++) {
+    if (!candidates[start] || comp[start] >= 0) continue;
+    let top = 0;
+    let area = 0;
+    let sumLum = 0;
+    let sumX = 0;
+    let sumY = 0;
+    let sumXX = 0;
+    let sumYY = 0;
+    let sumXY = 0;
+    let sumGradient = 0;
+    let minLum = 1;
+    let maxLum = 0;
+    let touchesInk = false;
+    const members: number[] = [];
+    const label = start;
+    comp[start] = label;
+    stack[top++] = start;
+    while (top) {
+      const cur = stack[--top];
+      const x = cur % w;
+      const y = Math.floor(cur / w);
+      const lum = sourceLum[cur];
+      members.push(cur);
+      area++;
+      sumLum += lum;
+      sumX += x;
+      sumY += y;
+      sumXX += x * x;
+      sumYY += y * y;
+      sumXY += x * y;
+      sumGradient += gradientLocal[cur];
+      minLum = Math.min(minLum, lum);
+      maxLum = Math.max(maxLum, lum);
+      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+        if (!dx && !dy) continue;
+        const xx = x + dx;
+        const yy = y + dy;
+        if (xx < 0 || yy < 0 || xx >= w || yy >= h) continue;
+        const ni = yy * w + xx;
+        if (large[ni]) touchesInk = true;
+        if (!candidates[ni] || comp[ni] >= 0) continue;
+        comp[ni] = label;
+        stack[top++] = ni;
+      }
+    }
+    const meanX = sumX / area;
+    const meanY = sumY / area;
+    const varianceX = sumXX / area - meanX * meanX;
+    const varianceY = sumYY / area - meanY * meanY;
+    const covariance = sumXY / area - meanX * meanY;
+    const trace = varianceX + varianceY;
+    const spread = Math.sqrt(Math.max(0, (varianceX - varianceY) ** 2 + 4 * covariance * covariance));
+    const major = (trace + spread) / 2;
+    const minor = Math.max(0.25, (trace - spread) / 2);
+    if (area > maxPixels || touchesInk || sumLum / area < 0.55 || maxLum - minLum > 0.35 || sumGradient / area >= 0.18 || Math.sqrt(major / minor) >= 2.5) continue;
+    for (const i of members) {
+      density[i] = 0;
+      strokes[i] = 0;
+    }
+  }
+}
+
+function softInkIslands(lines: Uint8Array, large: Uint8Array, sourceSoft: Float32Array, sourceLum: Float32Array, line: number, w: number, h: number, mmPerPx: number, isKept: (x: number, y: number) => boolean, out: Uint8Array) {
   const n = w * h;
   out.fill(0);
   const comp = new Int32Array(n).fill(-1);
   const stack = new Int32Array(n);
   const areas: number[] = [];
   const sourceSums: number[] = [];
+  const sourceMinima: number[] = [];
   const sumX: number[] = [];
   const sumY: number[] = [];
   const sumXX: number[] = [];
   const sumYY: number[] = [];
   const sumXY: number[] = [];
   const protectedComp: boolean[] = [];
+  const candidate: boolean[] = [];
+  const centerX: number[] = [];
+  const centerY: number[] = [];
+  const angles: number[] = [];
   for (let start = 0; start < n; start++) {
     if (!lines[start] || comp[start] >= 0) continue;
     const label = areas.length;
     areas.push(0);
     sourceSums.push(0);
+    sourceMinima.push(sourceLum[start]);
     sumX.push(0);
     sumY.push(0);
     sumXX.push(0);
     sumYY.push(0);
     sumXY.push(0);
     protectedComp.push(false);
+    candidate.push(false);
+    centerX.push(0);
+    centerY.push(0);
+    angles.push(0);
     let top = 0;
     comp[start] = label;
     stack[top++] = start;
@@ -727,6 +810,7 @@ function softInkIslands(lines: Uint8Array, large: Uint8Array, sourceSoft: Float3
       const y = Math.floor(cur / w);
       areas[label]++;
       sourceSums[label] += sourceSoft[cur];
+      sourceMinima[label] = Math.min(sourceMinima[label], sourceLum[cur]);
       sumX[label] += x;
       sumY[label] += y;
       sumXX[label] += x * x;
@@ -760,9 +844,252 @@ function softInkIslands(lines: Uint8Array, large: Uint8Array, sourceSoft: Float3
     const major = (trace + spread) / 2;
     const minor = Math.max(0.25, (trace - spread) / 2);
     if (Math.sqrt(major / minor) < 2.5 || sourceSums[label] / area < 0.68) continue;
-    remove[label] = 1;
+    candidate[label] = true;
+    centerX[label] = meanX;
+    centerY[label] = meanY;
+    angles[label] = Math.atan2(2 * covariance, varianceX - varianceY) / 2;
   }
+  const parent = new Int32Array(areas.length).fill(-1);
+  const cells = new Map<string, number[]>();
+  const clusterRadius = Math.max(3, Math.round(0.6 / mmPerPx));
+  for (let i = 0; i < candidate.length; i++) if (candidate[i]) {
+    parent[i] = i;
+    const key = `${Math.floor(centerX[i] / clusterRadius)},${Math.floor(centerY[i] / clusterRadius)}`;
+    const cell = cells.get(key) ?? [];
+    cell.push(i);
+    cells.set(key, cell);
+  }
+  const find = (i: number): number => {
+    while (parent[i] !== i) {
+      parent[i] = parent[parent[i]];
+      i = parent[i];
+    }
+    return i;
+  };
+  const radiusSquared = clusterRadius * clusterRadius;
+  for (let i = 0; i < candidate.length; i++) if (candidate[i]) {
+    const cx = Math.floor(centerX[i] / clusterRadius);
+    const cy = Math.floor(centerY[i] / clusterRadius);
+    for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+      for (const j of cells.get(`${cx + dx},${cy + dy}`) ?? []) {
+        if (j <= i) continue;
+        const ddx = centerX[i] - centerX[j];
+        const ddy = centerY[i] - centerY[j];
+        if (ddx * ddx + ddy * ddy > radiusSquared) continue;
+        if (sourceMinima[i] < line || sourceMinima[j] < line) {
+          let angleDifference = Math.abs(angles[i] - angles[j]) % Math.PI;
+          angleDifference = Math.min(angleDifference, Math.PI - angleDifference);
+          if (angleDifference > Math.PI / 12) continue;
+        }
+        const a = find(i);
+        const b = find(j);
+        if (a !== b) parent[b] = a;
+      }
+    }
+  }
+  const sizes = new Int32Array(areas.length);
+  for (let i = 0; i < candidate.length; i++) if (candidate[i]) sizes[find(i)]++;
+  for (let i = 0; i < candidate.length; i++) if (candidate[i] && sizes[find(i)] >= 2) remove[i] = 1;
   for (let i = 0; i < n; i++) if (comp[i] >= 0 && remove[comp[i]]) out[i] = 1;
+}
+
+function promoteThinFeatures(lum: Float32Array, large: Uint8Array, seeds: Uint8Array, w: number, h: number, mmPerPx: number, line: number): Uint8Array {
+  const n = w * h;
+  const eligible = new Uint8Array(n);
+  for (let i = 0; i < n; i++) if (!large[i] && lum[i] >= line && lum[i] < 0.6) eligible[i] = 1;
+  const distance = distanceSquared(eligible, w, h);
+  const labels = new Int32Array(n).fill(-1);
+  const stack = new Int32Array(n);
+  const members: number[] = [];
+  const promoted = new Uint8Array(n);
+  const maxLineWidth = Math.ceil(0.22 / mmPerPx) + 2;
+  let label = 0;
+  for (let start = 0; start < n; start++) {
+    if (!eligible[start] || labels[start] >= 0) continue;
+    let top = 0;
+    let hasSeed = false;
+    let maxDistance = 0;
+    labels[start] = label;
+    stack[top++] = start;
+    members.length = 0;
+    while (top) {
+      const cur = stack[--top];
+      members.push(cur);
+      hasSeed ||= seeds[cur] === 1;
+      maxDistance = Math.max(maxDistance, distance[cur]);
+      const x = cur % w;
+      const y = Math.floor(cur / w);
+      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+        if (!dx && !dy) continue;
+        const xx = x + dx;
+        const yy = y + dy;
+        if (xx < 0 || yy < 0 || xx >= w || yy >= h) continue;
+        const ni = yy * w + xx;
+        if (!eligible[ni] || labels[ni] >= 0) continue;
+        labels[ni] = label;
+        stack[top++] = ni;
+      }
+    }
+    if (hasSeed && 2 * Math.sqrt(maxDistance) - 1 <= maxLineWidth) for (const i of members) promoted[i] = 1;
+    label++;
+  }
+  return promoted;
+}
+
+function parallelSoftHatches(candidates: Uint8Array, large: Uint8Array, lum: Float32Array, w: number, h: number, mmPerPx: number, maxPatchAreaMm2 = 16, maxAngleDifference = Math.PI / 12): Uint8Array {
+  const n = w * h;
+  const comp = new Int32Array(n).fill(-1);
+  const stack = new Int32Array(n);
+  const areas: number[] = [];
+  const centersX: number[] = [];
+  const centersY: number[] = [];
+  const angles: number[] = [];
+  const minXs: number[] = [];
+  const maxXs: number[] = [];
+  const minYs: number[] = [];
+  const maxYs: number[] = [];
+  const eligible: boolean[] = [];
+  for (let start = 0; start < n; start++) {
+    if (!candidates[start] || large[start] || comp[start] >= 0) continue;
+    const label = areas.length;
+    let top = 0;
+    let area = 0;
+    let sumX = 0;
+    let sumY = 0;
+    let sumXX = 0;
+    let sumYY = 0;
+    let sumXY = 0;
+    let minX = w;
+    let maxX = -1;
+    let minY = h;
+    let maxY = -1;
+    comp[start] = label;
+    stack[top++] = start;
+    while (top) {
+      const cur = stack[--top];
+      const x = cur % w;
+      const y = Math.floor(cur / w);
+      area++;
+      sumX += x;
+      sumY += y;
+      sumXX += x * x;
+      sumYY += y * y;
+      sumXY += x * y;
+      minX = Math.min(minX, x);
+      maxX = Math.max(maxX, x);
+      minY = Math.min(minY, y);
+      maxY = Math.max(maxY, y);
+      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+        if (!dx && !dy) continue;
+        const xx = x + dx;
+        const yy = y + dy;
+        if (xx < 0 || yy < 0 || xx >= w || yy >= h) continue;
+        const ni = yy * w + xx;
+        if (!candidates[ni] || large[ni] || comp[ni] >= 0) continue;
+        comp[ni] = label;
+        stack[top++] = ni;
+      }
+    }
+    const meanX = sumX / area;
+    const meanY = sumY / area;
+    const varianceX = sumXX / area - meanX * meanX;
+    const varianceY = sumYY / area - meanY * meanY;
+    const covariance = sumXY / area - meanX * meanY;
+    const trace = varianceX + varianceY;
+    const spread = Math.sqrt(Math.max(0, (varianceX - varianceY) ** 2 + 4 * covariance * covariance));
+    const major = (trace + spread) / 2;
+    const minor = Math.max(0.25, (trace - spread) / 2);
+    areas.push(area);
+    centersX.push(meanX);
+    centersY.push(meanY);
+    angles.push(Math.atan2(2 * covariance, varianceX - varianceY) / 2);
+    minXs.push(minX);
+    maxXs.push(maxX);
+    minYs.push(minY);
+    maxYs.push(maxY);
+    const length = Math.sqrt(12 * major + 1);
+    const thickness = Math.sqrt(12 * minor + 1);
+    eligible.push(area * mmPerPx * mmPerPx <= 2 && length >= 6 && thickness <= 3.5 && length / thickness >= 2.5);
+  }
+  const parent = new Int32Array(areas.length).fill(-1);
+  const cells = new Map<string, number[]>();
+  const clusterRadius = Math.max(3, Math.round(0.6 / mmPerPx));
+  for (let i = 0; i < eligible.length; i++) if (eligible[i]) {
+    parent[i] = i;
+    const key = `${Math.floor(centersX[i] / clusterRadius)},${Math.floor(centersY[i] / clusterRadius)}`;
+    const cell = cells.get(key) ?? [];
+    cell.push(i);
+    cells.set(key, cell);
+  }
+  const find = (i: number): number => {
+    while (parent[i] !== i) {
+      parent[i] = parent[parent[i]];
+      i = parent[i];
+    }
+    return i;
+  };
+  const sizes = new Int32Array(areas.length);
+  for (let i = 0; i < eligible.length; i++) if (eligible[i]) {
+    const cx = Math.floor(centersX[i] / clusterRadius);
+    const cy = Math.floor(centersY[i] / clusterRadius);
+    for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+      for (const j of cells.get(`${cx + dx},${cy + dy}`) ?? []) {
+        if (j <= i) continue;
+        const ddx = centersX[i] - centersX[j];
+        const ddy = centersY[i] - centersY[j];
+        if (ddx * ddx + ddy * ddy > clusterRadius * clusterRadius) continue;
+        let da = Math.abs(angles[i] - angles[j]) % Math.PI;
+        if (da > Math.PI / 2) da = Math.PI - da;
+        if (da <= maxAngleDifference) {
+          let a = find(i);
+          let b = find(j);
+          if (a !== b) parent[b] = a;
+        }
+      }
+    }
+  }
+  for (let i = 0; i < eligible.length; i++) if (eligible[i]) sizes[find(i)]++;
+  const clusters = new Map<number, { minX: number; maxX: number; minY: number; maxY: number }>();
+  for (let i = 0; i < eligible.length; i++) if (eligible[i] && sizes[find(i)] >= 3) {
+    const root = find(i);
+    const bounds = clusters.get(root) ?? { minX: w, maxX: -1, minY: h, maxY: -1 };
+    bounds.minX = Math.min(bounds.minX, minXs[i]);
+    bounds.maxX = Math.max(bounds.maxX, maxXs[i]);
+    bounds.minY = Math.min(bounds.minY, minYs[i]);
+    bounds.maxY = Math.max(bounds.maxY, maxYs[i]);
+    clusters.set(root, bounds);
+  }
+  const radiusSquared = clusterRadius * clusterRadius;
+  for (let i = 0; i < eligible.length; i++) if (!eligible[i] && areas[i] * mmPerPx * mmPerPx <= 2) {
+    const cx = Math.floor(centersX[i] / clusterRadius);
+    const cy = Math.floor(centersY[i] / clusterRadius);
+    for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+      for (const j of cells.get(`${cx + dx},${cy + dy}`) ?? []) {
+        if (sizes[find(j)] < 3) continue;
+        const ddx = centersX[i] - centersX[j];
+        const ddy = centersY[i] - centersY[j];
+        if (ddx * ddx + ddy * ddy > radiusSquared) continue;
+        const bounds = clusters.get(find(j));
+        if (!bounds) continue;
+        bounds.minX = Math.min(bounds.minX, minXs[i]);
+        bounds.maxX = Math.max(bounds.maxX, maxXs[i]);
+        bounds.minY = Math.min(bounds.minY, minYs[i]);
+        bounds.maxY = Math.max(bounds.maxY, maxYs[i]);
+        break;
+      }
+    }
+  }
+  const out = new Uint8Array(n);
+  const maxPatchArea = maxPatchAreaMm2 / (mmPerPx * mmPerPx);
+  for (const bounds of clusters.values()) {
+    const patchArea = (bounds.maxX - bounds.minX + 1) * (bounds.maxY - bounds.minY + 1);
+    if (patchArea > maxPatchArea) continue;
+    let sumLum = 0;
+    for (let y = bounds.minY; y <= bounds.maxY; y++) for (let x = bounds.minX; x <= bounds.maxX; x++) sumLum += lum[y * w + x];
+    if (sumLum / patchArea < 0.68) continue;
+    for (let y = bounds.minY; y <= bounds.maxY; y++) for (let x = bounds.minX; x <= bounds.maxX; x++) out[y * w + x] = 1;
+  }
+  return out;
 }
 
 /** per-component vertical gradient density (0.8 at the top to 0.4 at the bottom) */
@@ -988,18 +1315,74 @@ function mangaFilter(data: Uint8Array, w: number, h: number, mmPerPx: number, f:
   }
   const strokes = new Uint8Array(n);
   const sharpInk = new Uint8Array(n);
+  const promotedInk = new Uint8Array(n);
   for (let i = 0; i < n; i++) {
-    if (!dark[i] || !lines[i]) continue;
     const local = closing[i];
     const topHat = local - lum01[i];
     const sharp = gradientLocal[i] >= 0.08;
-    if (topHat >= 0.045 && lum01[i] <= local * 0.55 && sharp) {
+    if (lum01[i] >= line && lum01[i] < 0.6 && topHat >= 0.2 && sharp) {
+      promotedInk[i] = 1;
+      sharpInk[i] = 1;
+      strokes[i] = 1;
+    }
+    if (dark[i] && lines[i] && topHat >= 0.045 && lum01[i] <= local * 0.55 && sharp) {
       sharpInk[i] = 1;
       if (local <= line + 0.15) strokes[i] = 1;
     }
   }
   const sourceLinks = sourceInkEdges(sharpInk, large, w, h, mmPerPx, tophatRadius);
 
+  const thinPromotion = promoteThinFeatures(lum01, large, promotedInk, w, h, mmPerPx, line);
+  for (let i = 0; i < n; i++) if (thinPromotion[i]) {
+    promotedInk[i] = 1;
+    sharpInk[i] = 1;
+    strokes[i] = 1;
+  }
+  const hatchInk = parallelSoftHatches(promotedInk, large, lum01, w, h, mmPerPx);
+  const softHatchCandidates = new Uint8Array(n);
+  for (let i = 0; i < n; i++) {
+    const topHat = closing[i] - lum01[i];
+    if (!large[i] && lum01[i] >= 0.6 && lum01[i] < 0.98 && topHat >= 0.02 && topHat <= 0.45 && gradientLocal[i] >= 0.02) softHatchCandidates[i] = 1;
+  }
+  const softHatchInk = parallelSoftHatches(softHatchCandidates, large, lum01, w, h, mmPerPx, 256, Math.PI / 2);
+  for (let i = 0; i < n; i++) if (softHatchInk[i]) hatchInk[i] = 1;
+  const hatchEnvelope = Uint8Array.from(hatchInk);
+  const hatchGap = Math.max(3, Math.round(0.6 / mmPerPx));
+  const hatchMargin = Math.max(tophatRadius, Math.round(0.5 / mmPerPx));
+  for (let y = 0; y < h; y++) {
+    let start = -1;
+    let last = -1;
+    const fill = (end: number) => {
+      if (start < 0) return;
+      for (let x = Math.max(0, start - hatchMargin); x <= Math.min(w - 1, end + hatchMargin); x++) hatchEnvelope[y * w + x] = 1;
+    };
+    for (let x = 0; x < w; x++) if (hatchInk[y * w + x]) {
+      if (last >= 0 && x - last > hatchGap) {
+        fill(last);
+        start = x;
+      } else if (start < 0) start = x;
+      last = x;
+    }
+    fill(last);
+  }
+  const sharpSeeds = Uint8Array.from(promotedInk);
+  const sharpDistance = distanceSquared(sharpSeeds, w, h);
+  for (let i = 0; i < n; i++) {
+    if (!sharpSeeds[i] || hatchInk[i] || sharpDistance[i] > 4) continue;
+    const x = i % w;
+    const y = Math.floor(i / w);
+    for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+      if (!dx && !dy) continue;
+      const xx = x + dx;
+      const yy = y + dy;
+      if (xx < 0 || yy < 0 || xx >= w || yy >= h) continue;
+      const j = yy * w + xx;
+      if (hatchInk[j] || large[j] || lum01[j] >= 0.9 || gradientLocal[j] < 0.04) continue;
+      promotedInk[j] = 1;
+      sharpInk[j] = 1;
+      strokes[j] = 1;
+    }
+  }
   const sr = image?.sourceRect;
   const sx = sr ? w / Math.max(1e-9, sr.w) : 1;
   const sy = sr ? h / Math.max(1e-9, sr.h) : 1;
@@ -1028,8 +1411,10 @@ function mangaFilter(data: Uint8Array, w: number, h: number, mmPerPx: number, f:
     return false;
   };
   const softInk = closedLines;
-  softInkIslands(lines, large, softLum, w, h, mmPerPx, inKeep, softInk);
-
+  softInkIslands(lines, large, softLum, lum01, line, w, h, mmPerPx, inKeep, softInk);
+  for (let i = 0; i < n; i++) if (hatchEnvelope[i] && !large[i] && !inKeep(i % w, Math.floor(i / w))) softInk[i] = 1;
+  const protectedSoftInk = Uint8Array.from(softInk);
+  for (let i = 0; i < n; i++) if (promotedInk[i] && !protectedSoftInk[i]) softInk[i] = 0;
   const toneSteps = [...new Set([0, ...tones])].sort((a, b) => a - b);
   const boundaries: number[] = [];
   for (let i = 0; i + 1 < toneSteps.length; i++) boundaries.push((toneSteps[i] + toneSteps[i + 1]) / 2);
@@ -1090,6 +1475,7 @@ function mangaFilter(data: Uint8Array, w: number, h: number, mmPerPx: number, f:
     midtone[i] = 1;
   }
   removeToneIslands(density, midtone, large, strokes, lum01, line, softInk, sourceLinks, w, h, mmPerPx);
+  paperSmallSoftShadeIslands(density, lum01, closing, gradientLocal, large, strokes, softInk, w, h, mmPerPx);
 
   const target = { mmPerPx, toMm: (x: number, y: number): [number, number] => [(x + 0.5) * mmPerPx, (y + 0.5) * mmPerPx] };
   const sampler = makeToneSampler({ density: 0, lpi, angle, dot: "round", grain: 0.08, invert: false, offset: [0, 0], seed }, target, (xm, ym) => {
@@ -1131,7 +1517,7 @@ function mangaFilter(data: Uint8Array, w: number, h: number, mmPerPx: number, f:
   }
 
   for (let i = 0; i < n; i++) {
-    const v = (strokes[i] && !softInk[i]) || ink[i] ? 0 : 255;
+    const v = !softInk[i] && (strokes[i] || ink[i]) ? 0 : 255;
     const j = i * 4;
     data[j] = data[j + 1] = data[j + 2] = v;
   }
