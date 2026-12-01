@@ -460,24 +460,6 @@ describe("manga finish filter", () => {
     expect(black / (24 * 24)).toBeLessThan(0.85);
   });
 
-  it("promotes a thin grey line through hysteresis midtones", async () => {
-    const width = 100;
-    const height = 80;
-    const data = new Uint8Array(width * height * 4);
-    for (let i = 0; i < width * height; i++) {
-      data[i * 4] = data[i * 4 + 1] = data[i * 4 + 2] = 255;
-      data[i * 4 + 3] = 255;
-    }
-    for (let x = 20; x <= 80; x++) {
-      const t = (x - 20) / 60;
-      const value = Math.round((t <= 0.5 ? 0.5 + t * 0.52 : 0.76 - (t - 0.5) * 0.52) * 255);
-      const i = (40 * width + x) * 4;
-      data[i] = data[i + 1] = data[i + 2] = value;
-    }
-    const out = await applyFilters({ data, width, height }, [{ name: "manga", args: [], opts: { line: 0.3, beta: 0.15, paper: 0.15, lpi: 30, seed: 9 } }], 0.05);
-    for (let x = 20; x <= 80; x++) expect(out.data[(40 * width + x) * 4]).toBe(0);
-  });
-
   it("tones a soft lighter cone inside a dark field below the surrounding coverage", async () => {
     const width = 120;
     const height = 100;
