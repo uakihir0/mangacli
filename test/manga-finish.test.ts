@@ -1784,3 +1784,296 @@ describe("finish sugar", () => {
     expect(element.find((f) => f.name === "manga")?.opts?.lpi).toBe(63);
   });
 });
+
+describe("manga finish regionTones", () => {
+  it("validates regionTones schema strictly", () => {
+    const base = { mangacli: 1, pages: [{ panels: [] }] };
+    const valid = {
+      style: "manga",
+      regionTones: [
+        { region: "sky", tone: 0.35 },
+        { region: [0, 0, 100, 80], tone: "gradient" },
+        { region: [[0, 0], [100, 0], [50, 80]], tone: { from: 0.5, to: 0.25, angle: "180deg" } },
+      ],
+    };
+    expect(Document.safeParse({ ...base, page: { finish: valid } }).success).toBe(true);
+    const invalids = [
+      [{ region: "sky", tone: 1.2 }],
+      [{ region: "sky", tone: -0.1 }],
+      [{ region: "sky", tone: "bogus" }],
+      [{ region: "sky", tone: { from: 0.5 } }],
+      [{ region: "sky", tone: { from: 0.5, to: 1.5 } }],
+      [{ region: "sky", tone: { from: 0.5, to: 0.2, extra: true } }],
+      [{ region: "", tone: 0.4 }],
+      [{ region: [0, 0, 0, 10], tone: 0.4 }],
+      [{ region: [0, 0, 10, -5], tone: 0.4 }],
+      [{ region: [[0, 0], [10, 10]], tone: 0.4 }],
+      [{ region: "sky", tone: 0.4, unknown: 1 }],
+    ];
+    for (const regionTones of invalids) {
+      expect(Document.safeParse({ ...base, page: { finish: { style: "manga", regionTones } } }).success).toBe(false);
+    }
+  });
+
+  it("reports unknown named regionTones in strict validation instead of ignoring them", async () => {
+    const png = await sharp({ create: { width: 200, height: 200, channels: 3, background: "#000000" } }).png().toBuffer();
+    const yaml = `mangacli: 1
+page:
+  size: [40mm, 40mm]
+  bleed: 0
+  color: mono
+assets:
+  art:
+    src: art.png
+    regions:
+      sky: [0, 0, 200, 100]
+pages:
+  - number: false
+    panels:
+      - border: { style: none }
+        layers:
+          - type: image
+            src: art
+            fit: fill
+            finish:
+              style: manga
+              regionTones:
+                - region: missing-region
+                  tone: 0.35
+`;
+    const r = await render({ yaml }, { profile: "preview", layoutOnly: true, strict: true, throwOnError: false, assets: { art: png } });
+    expect(r.diagnostics.some((d) => d.code === "FINISH_UNKNOWN_REGION" && d.severity === "error")).toBe(true);
+
+    const okYaml = yaml.replace("missing-region", "sky");
+    const ok = await render({ yaml: okYaml }, { profile: "preview", layoutOnly: true, strict: true, throwOnError: false, assets: { art: png } });
+    expect(ok.diagnostics.filter((d) => d.code === "FINISH_UNKNOWN_REGION")).toEqual([]);
+  });
+
+  it("gives two non-kept masses distinct tones while keepBeta stays black and highlights stay white", async () => {
+    const width = 240;
+    const height = 160;
+    const data = new Uint8Array(width * height * 4);
+    data.fill(255);
+    const paint = (x0: number, y0: number, x1: number, y1: number, v: number) => {
+      for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) {
+        const i = (y * width + x) * 4;
+        data[i] = data[i + 1] = data[i + 2] = v;
+      }
+    };
+    // Left mass (sky), middle mass (monster), right mass (shadow)
+    paint(10, 20, 80, 140, 0);
+    paint(90, 20, 150, 140, 0);
+    paint(160, 20, 230, 140, 0);
+    // White highlight inside monster
+    paint(110, 50, 130, 70, 255);
+
+    const out = await applyFilters(
+      { data, width, height },
+      [{
+        name: "manga",
+        args: [],
+        opts: {
+          betaMinSize: 1,
+          lpi: 30,
+          seed: 9,
+          keepBeta: ["monster"],
+          regionTones: [
+            { region: "sky", tone: 0.35 },
+            { region: [155, 15, 80, 130], tone: 0.65 },
+          ],
+        },
+      }],
+      0.05,
+      {
+        sourceRect: { x: 0, y: 0, w: width, h: height },
+        regions: {
+          sky: [5, 15, 80, 130],
+          monster: [85, 15, 70, 130],
+        },
+      },
+    );
+
+    const blackFrac = (x0: number, y0: number, x1: number, y1: number) => {
+      let b = 0, c = 0;
+      for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) {
+        if (out.data[(y * width + x) * 4] === 0) b++;
+        c++;
+      }
+      return b / c;
+    };
+    const skyFrac = blackFrac(20, 35, 70, 125);
+    const monsterFrac = blackFrac(98, 80, 142, 125);
+    const highlightFrac = blackFrac(114, 54, 126, 66);
+    const shadowFrac = blackFrac(170, 35, 220, 125);
+    expect(skyFrac).toBeGreaterThan(0.25);
+    expect(skyFrac).toBeLessThan(0.45);
+    expect(shadowFrac).toBeGreaterThan(0.55);
+    expect(shadowFrac).toBeLessThan(0.75);
+    expect(shadowFrac).toBeGreaterThan(skyFrac + 0.15);
+    expect(monsterFrac).toBe(1);
+    expect(highlightFrac).toBe(0);
+  });
+
+  it("enforces keepBeta > paper > regionTones precedence and last-wins among overlapping regionTones", async () => {
+    const width = 160;
+    const height = 160;
+    const data = new Uint8Array(width * height * 4);
+    data.fill(255);
+    // Large black mass on top half, light-gray face patch on bottom half
+    for (let y = 10; y < 80; y++) for (let x = 10; x < 150; x++) {
+      const i = (y * width + x) * 4;
+      data[i] = data[i + 1] = data[i + 2] = 0;
+    }
+    for (let y = 95; y < 145; y++) for (let x = 20; x < 140; x++) {
+      const i = (y * width + x) * 4;
+      data[i] = data[i + 1] = data[i + 2] = 200;
+    }
+    const out = await applyFilters(
+      { data, width, height },
+      [{
+        name: "manga",
+        args: [],
+        opts: {
+          betaMinSize: 1,
+          lpi: 30,
+          seed: 9,
+          keepBeta: [[10, 10, 45, 70]],
+          paper: [[20, 95, 120, 50]],
+          regionTones: [
+            { region: [0, 0, 160, 160], tone: 0.7 },
+            { region: [60, 0, 100, 160], tone: 0.3 },
+          ],
+        },
+      }],
+      0.05,
+    );
+    const blackFrac = (x0: number, y0: number, x1: number, y1: number) => {
+      let b = 0, c = 0;
+      for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) {
+        if (out.data[(y * width + x) * 4] === 0) b++;
+        c++;
+      }
+      return b / c;
+    };
+    // Left part of black mass: keepBeta overrides regionTones -> pure black
+    expect(blackFrac(18, 22, 48, 68)).toBe(1);
+    // Right part of black mass: second regionTones (0.3) overrides first (0.7)
+    expect(blackFrac(75, 22, 138, 68)).toBeLessThan(0.42);
+    expect(blackFrac(75, 22, 138, 68)).toBeGreaterThan(0.2);
+    // Bottom bright area: paper keeps it white despite overlapping regionTones
+    expect(blackFrac(30, 105, 130, 135)).toBe(0);
+  });
+
+  it("evaluates directional region gradients in source coordinates across crops without horizontal banding", async () => {
+    const width = 200;
+    const height = 240;
+    const makeBlack = (w: number, h: number) => {
+      const d = new Uint8Array(w * h * 4);
+      d.fill(255);
+      for (let y = 10; y < h - 10; y++) for (let x = 10; x < w - 10; x++) {
+        const i = (y * w + x) * 4;
+        d[i] = d[i + 1] = d[i + 2] = 0;
+      }
+      return d;
+    };
+    // Test smooth vertical gradient at web-like cell size (~6 px/cell at 60 lpi, mmPerPx=0.0706)
+    const full = await applyFilters(
+      { data: makeBlack(width, height), width, height },
+      [{
+        name: "manga",
+        args: [],
+        opts: {
+          betaMinSize: 1,
+          lpi: 60,
+          seed: 9,
+          regionTones: [{ region: [10, 10, 180, 220], tone: { from: 0.75, to: 0.3, angle: "180deg" } }],
+        },
+      }],
+      0.0706,
+      { sourceRect: { x: 0, y: 0, w: width, h: height } },
+    );
+    const bandFrac = (y0: number, y1: number) => {
+      let b = 0, c = 0;
+      for (let y = y0; y < y1; y++) for (let x = 30; x < 170; x++) {
+        if (full.data[(y * width + x) * 4] === 0) b++;
+        c++;
+      }
+      return b / c;
+    };
+    const bands: number[] = [];
+    for (let y = 24; y <= 200; y += 22) bands.push(bandFrac(y, y + 22));
+    expect(bands[0]).toBeGreaterThan(0.6);
+    expect(bands[bands.length - 1]).toBeLessThan(0.42);
+    // No abrupt horizontal cliff between adjacent 22px bands
+    for (let i = 1; i < bands.length; i++) {
+      expect(Math.abs(bands[i] - bands[i - 1])).toBeLessThan(0.11);
+    }
+
+    // Cropped right half of a horizontal gradient stays in the [0.5, 1.0] portion of [0.2, 0.8]
+    const cropped = await applyFilters(
+      { data: makeBlack(100, 120), width: 100, height: 120 },
+      [{
+        name: "manga",
+        args: [],
+        opts: {
+          betaMinSize: 1,
+          lpi: 30,
+          seed: 9,
+          regionTones: [{ region: [0, 0, 200, 120], tone: { from: 0.2, to: 0.8, angle: "90deg" } }],
+        },
+      }],
+      0.05,
+      { sourceRect: { x: 100, y: 0, w: 100, h: 120 } },
+    );
+    let leftB = 0, leftC = 0, rightB = 0, rightC = 0;
+    for (let y = 25; y < 95; y++) {
+      for (let x = 20; x < 45; x++) { if (cropped.data[(y * 100 + x) * 4] === 0) leftB++; leftC++; }
+      for (let x = 60; x < 85; x++) { if (cropped.data[(y * 100 + x) * 4] === 0) rightB++; rightC++; }
+    }
+    expect(leftB / leftC).toBeGreaterThan(0.45);
+    expect(rightB / rightC).toBeGreaterThan(leftB / leftC + 0.08);
+  });
+
+  it("supports px-suffixed named regions and aligns regionTones when crop is clamped at asset edge", async () => {
+    const png = await sharp({ create: { width: 200, height: 200, channels: 3, background: "#000000" } }).png().toBuffer();
+    const yaml = `mangacli: 1
+page:
+  size: [40mm, 40mm]
+  bleed: 0
+  color: mono
+assets:
+  art:
+    src: art.png
+    regions:
+      all: ["0px", "0px", "200px", "200px"]
+pages:
+  - number: false
+    panels:
+      - border: { style: none }
+        layers:
+          - type: image
+            src: art
+            fit: fill
+            crop: [100, 0, 200, 200]
+            finish:
+              style: manga
+              betaMinSize: 1mm
+              regionTones:
+                - region: all
+                  tone: 0.3
+`;
+    const res = await render({ yaml }, { profile: "web", format: "png", assets: { art: png } });
+    const raw = await sharp(res.pages[0]!.data).grayscale().raw().toBuffer({ resolveWithObject: true });
+    const { data, info } = raw;
+    // Measure right-edge band inside the image: if crop clamping was missed, right half would fall outside [0..200] and stay at default 0.7
+    let b = 0, c = 0;
+    for (let y = Math.round(info.height * 0.25); y < Math.round(info.height * 0.75); y++) {
+      for (let x = Math.round(info.width * 0.7); x < Math.round(info.width * 0.85); x++) {
+        if (data[y * info.width + x]! < 128) b++;
+        c++;
+      }
+    }
+    expect(b / c).toBeGreaterThan(0.2);
+    expect(b / c).toBeLessThan(0.45);
+  });
+});

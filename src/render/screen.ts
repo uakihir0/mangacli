@@ -246,11 +246,23 @@ export function makeBinaryRoundToneSampler(
   };
 }
 
+const BAYER4 = [
+  0, 8, 2, 10,
+  12, 4, 14, 6,
+  3, 11, 1, 9,
+  15, 7, 13, 5,
+];
+
 /**
  * Compute coverage (0..1) for device pixel (px,py) of a tone.
  * densityAt overrides density (e.g. from an image luminance) — evaluated per cell center when gradient.
  */
-export function makeToneSampler(spec: ToneSpec, target: ScreenTarget, densityOverride?: (x: number, y: number) => number) {
+export function makeToneSampler(
+  spec: ToneSpec,
+  target: ScreenTarget,
+  densityOverride?: (x: number, y: number) => number,
+  ditherCell?: (x: number, y: number) => boolean,
+) {
   const tab = table(spec.dot);
   let c = 25.4 / Math.max(1, spec.lpi);
   // snap the cell to the device grid for 0°/90° and 45° screens: a fractional cell beats
@@ -296,7 +308,12 @@ export function makeToneSampler(spec: ToneSpec, target: ScreenTarget, densityOve
     if (d <= 0.0005) return 0;
     if (d >= 0.9995) return 1;
     // skip unprintably small dots
- const cellNow = c / target.mmPerPx;
+    const cellNow = c / target.mmPerPx;
+    if (ditherCell && ditherCell(x, y)) {
+      const step = Math.min(0.2, 6 / Math.max(1, cellNow * cellNow));
+      const bayer = (BAYER4[((cy & 3) << 2) | (cx & 3)] + 0.5) / 16 - 0.5;
+      d = Math.min(0.9994, Math.max(0.0006, d + bayer * step));
+    }
     if (spec.dot === "round" && d < 0.5 && 2 * cellNow * Math.sqrt(d / Math.PI) < dotMinPx * 0.5) return 0;
     const T = tab[Math.min(1024, Math.max(0, Math.round(d * 1024)))];
     return spot(spec.dot, u, v) < T ? 1 : 0;

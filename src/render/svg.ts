@@ -177,7 +177,21 @@ export async function renderSvg(list: DisplayList, o: SvgOptions): Promise<strin
     const h = Math.max(1, manga ? Math.round(baseH * boost) : Math.min(im.sourceRect.h, Math.round(baseH)));
     const px0 = await o.assets.pixels(im.assetKey, w, h, im.sourceRect);
     if (!px0) return "";
-    const filterImage = { sourceRect: im.sourceRect, regions: o.assets.get(im.assetKey)?.regions };
+    const assetInfo = o.assets.get(im.assetKey);
+    const sr = im.sourceRect;
+    const extractedRect = assetInfo
+      ? (() => {
+          const left = Math.max(0, Math.round(sr.x));
+          const top = Math.max(0, Math.round(sr.y));
+          return {
+            x: left,
+            y: top,
+            w: Math.max(1, Math.min(Math.max(1, Math.round(sr.w)), assetInfo.width - left)),
+            h: Math.max(1, Math.min(Math.max(1, Math.round(sr.h)), assetInfo.height - top)),
+          };
+        })()
+      : sr;
+    const filterImage = { sourceRect: extractedRect, regions: im.regions ?? assetInfo?.regions };
     const filterMmPerPx = im.dest.w / px0.width;
     const renderFilters = manga ? mangaOutputFilters(outputFilters, filterMmPerPx) : outputFilters;
     const px1 = renderFilters.length ? await applyFilters(px0, renderFilters, filterMmPerPx, filterImage) : px0;

@@ -94,6 +94,7 @@ export interface ImageNode {
   lineart: boolean;
   monoLpi: number;
   filters: ImageFilter[];
+  regions?: Record<string, [number, number, number, number]>;
   flipX?: boolean;
   flipY?: boolean;
   /** silhouette outlines (largest first): width mm */
